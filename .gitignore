@@ -1,4 +1,5 @@
 .venv
+.managed-python
 __pycache__
 *.egg-info/
 *.pyc
