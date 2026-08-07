@@ -1,11 +1,9 @@
-"""Official-contract endpoint-only uniform-p1 DiT submission.
+"""Arbitrary-time uniform-p1 DiT submission for the official contract.
 
-The official evaluator calls the model before providing answer labels to the
-custom loss and forbids a nested model call from that loss.  Training therefore
-uses the label-independent p1 endpoint: ``forward`` draws a complete uniform
-answer canvas, denoises it once, and returns those internal logits through its
-auxiliary value.  The custom loss only constructs clean answer/EOS/PAD targets
-and evaluates the constant-pi objective.  Inference retains adaptive p1
+Training defers the label-dependent objective through ``auxiliary``: the outer
+model call returns placeholder public logits plus the model and prompt inputs;
+the custom loss receives labels, builds and corrupts the clean answer canvas,
+and performs the single real denoising call. Inference retains adaptive p1
 sampling and the evaluator-logit adapter.
 """
 
@@ -38,6 +36,7 @@ MLP_RATIO = 4
 T_EPS = 1e-4
 MIN_LOSS_WEIGHT = 0.1
 MAX_LOSS_WEIGHT = 1.0
+PAD_CORRUPTION_RATE = 0.5
 LEARNING_RATE = 4.641589e-4
 WEIGHT_DECAY = 0.03
 BETAS = (0.9, 0.98)
@@ -461,45 +460,14 @@ class GIDDModel(nn.Module):
             attention_mask = torch.ones_like(input_ids, dtype=torch.bool)
 
         if self.training:
-            # Exact official-contract path: the model is invoked once before
-            # labels become available. At the uniform-p1 endpoint the noisy
-            # canvas is independent of the clean answer, so it can be sampled
-            # here without target leakage. The loss consumes these already
-            # computed internal logits and never calls the model.
-            noisy, packed_attention_mask, generation_mask = self._pack_prompt(
-                input_ids, attention_mask
-            )
-            prior = self._sample_prior(noisy.shape, device=noisy.device)
-            noisy = torch.where(generation_mask, prior, noisy)
-            time = torch.full(
-                (input_ids.shape[0],),
-                1 - T_EPS,
-                device=input_ids.device,
-                dtype=torch.float32,
-            )
-            internal_logits = self._denoise_sequence(
-                noisy, packed_attention_mask, time
-            )
+            # Labels are unavailable during the official runner's model call.
+            # Carry only submission-local references and inputs; do not cache
+            # batch state. The loss performs the one label-dependent denoising.
             logits = torch.zeros(
-                input_ids.shape[0],
-                input_ids.shape[1],
-                self.external_vocab_size,
-                device=input_ids.device,
-                dtype=torch.float32,
+                input_ids.shape[0], input_ids.shape[1], self.external_vocab_size,
+                device=input_ids.device, dtype=torch.float32,
             )
-            auxiliary = (
-                internal_logits,
-                noisy,
-                time,
-                generation_mask,
-                attention_mask.to(torch.long).sum(dim=1),
-                self.pi,
-                self.eos_id,
-                self.pad_id,
-                self.mask_id,
-                self.canvas_length,
-            )
-            return logits, auxiliary
+            return logits, (self, input_ids, attention_mask)
 
         sampled, generation_mask = self._adaptive_sample(input_ids, attention_mask)
         return (
@@ -510,60 +478,73 @@ class GIDDModel(nn.Module):
         )
 
 
+def _sample_low_discrepancy_time(batch: int, device: torch.device) -> Tensor:
+    time = torch.arange(batch, device=device, dtype=torch.float32) / max(batch, 1)
+    time = (time + torch.rand(1, device=device, dtype=torch.float32)).fmod(1.0)
+    return (1 - 2 * T_EPS) * time + T_EPS
+
+
+def _token_corruption_probability(
+    model: GIDDModel, clean: Tensor, time: Tensor
+) -> Tensor:
+    """Use the uniform-p1 slower schedule for clean PAD tokens."""
+    base_time = time[:, None].expand_as(clean)
+    pad_time = -torch.expm1(PAD_CORRUPTION_RATE * torch.log1p(-base_time))
+    return torch.where(clean.eq(model.pad_id), pad_time, base_time)
+
+
 def _stable_constant_pi_loss(
+    model: GIDDModel,
     logits: Tensor,
     clean: Tensor,
     noisy: Tensor,
     time: Tensor,
     loss_mask: Tensor,
-    pi: Tensor,
-    mask_id: int,
 ) -> Tensor:
-    """Current PDiff no-mask p1 GiddLossConstantPi."""
-
+    """Arbitrary-time no-mask p1 GiddLossConstantPi."""
     if not bool(loss_mask.any().item()):
         raise ValueError("constant-pi loss requires supervised suffix tokens")
     clean_tokens = clean[loss_mask]
     noisy_tokens = noisy[loss_mask]
     supported = (
         clean_tokens.ge(ANSWER_TOKEN_START)
-        & clean_tokens.lt(mask_id)
+        & clean_tokens.lt(model.mask_id)
         & noisy_tokens.ge(ANSWER_TOKEN_START)
-        & noisy_tokens.lt(mask_id)
+        & noisy_tokens.lt(model.mask_id)
     )
     if not bool(supported.all().item()):
         raise ValueError("constant-pi loss received a token outside pi support")
 
-    # Slice away structural-zero output dimensions before log-softmax. Keeping
-    # them as -inf produces finite values but NaN gradients through log-softmax.
     calculation_logits = logits.float()[loss_mask][
-        ..., ANSWER_TOKEN_START:mask_id
+        ..., ANSWER_TOKEN_START : model.mask_id
     ]
     clean_on_support = clean_tokens - ANSWER_TOKEN_START
     noisy_on_support = noisy_tokens - ANSWER_TOKEN_START
-    token_time = time[:, None].expand_as(clean)[loss_mask]
+    base_time = time[:, None].expand_as(clean)[loss_mask]
+    token_time = _token_corruption_probability(model, clean, time)[loss_mask]
 
     time64 = token_time.to(torch.float64)
-    alpha_ratio = 1 / (1 - time64)
+    pad_rate = torch.where(
+        clean_tokens.eq(model.pad_id), PAD_CORRUPTION_RATE, 1.0
+    ).to(torch.float64)
+    alpha_ratio = pad_rate / (1 - base_time.to(torch.float64))
     is_clean = noisy_tokens.eq(clean_tokens).to(torch.float64)
-    pi_values = pi[clean_tokens].to(torch.float64)
+    pi_values = model.pi[clean_tokens].to(torch.float64)
     weight_changed = 1 / time64
     weight_clean = pi_values / (1 - time64 + time64 * pi_values)
     elbo_weights = (
         is_clean * weight_clean + (1 - is_clean) * weight_changed
     ) * alpha_ratio
     loss_weights = elbo_weights.clamp(MIN_LOSS_WEIGHT, MAX_LOSS_WEIGHT)
-    # Retain exact structural zeros outside the answer/EOS/PAD support.
     loss_weights.masked_fill_(elbo_weights == 0, 0)
     loss_weights = loss_weights.to(torch.float32)
 
     log_prediction = F.log_softmax(calculation_logits, dim=-1)
     log_clean = torch.full_like(log_prediction, -torch.inf)
     log_clean.scatter_(-1, clean_on_support.unsqueeze(-1), 0.0)
-
     log_one_minus_time = torch.log1p(-token_time.float())[:, None]
     log_time = token_time.float().log()[:, None]
-    log_pi = pi[ANSWER_TOKEN_START:mask_id].float().log()[None, :]
+    log_pi = model.pi[ANSWER_TOKEN_START : model.mask_id].float().log()[None, :]
     log_q = torch.logaddexp(log_clean + log_one_minus_time, log_time + log_pi)
     log_p = torch.logaddexp(
         log_prediction + log_one_minus_time, log_time + log_pi
@@ -578,50 +559,24 @@ def _stable_constant_pi_loss(
     active = loss_weights.ne(0) | elbo_weights.ne(0)
     active_log_ratio = torch.where(active, log_ratio, torch.zeros_like(log_ratio))
     importance = torch.expm1(active_log_ratio) - active_log_ratio
-    per_token = loss_weights * (kl + importance)
-    return per_token.mean()
+    return (loss_weights * (kl + importance)).mean()
 
 
 def token_training_loss(batch: TokenLossBatch) -> Tensor:
-    (
-        internal_logits,
-        noisy,
-        time,
-        generation_mask,
-        prompt_lengths,
-        pi,
-        eos_id,
-        pad_id,
-        mask_id,
-        canvas_length,
-    ) = batch.auxiliary
-    valid_mask = batch.valid_mask.to(device=batch.labels.device, dtype=torch.bool)
-    target_lengths = valid_mask.sum(dim=1)
-    target_positions = torch.arange(
-        batch.labels.shape[1], device=batch.labels.device
-    )[None]
-    if not torch.equal(valid_mask, target_positions < target_lengths[:, None]):
-        raise ValueError("answer labels must be left aligned")
-    if bool(target_lengths.add(1).gt(canvas_length).any().item()):
-        raise ValueError("answer plus EOS exceeds the configured canvas length")
-
-    clean = noisy.clone()
-    clean[generation_mask] = pad_id
-    row, source = valid_mask.nonzero(as_tuple=True)
-    if row.numel() > 0:
-        destination = prompt_lengths[row] + source
-        clean[row, destination] = batch.labels[row, source]
-    rows = torch.arange(clean.shape[0], device=clean.device)
-    clean[rows, prompt_lengths + target_lengths] = eos_id
-    return _stable_constant_pi_loss(
-        internal_logits,
-        clean,
-        noisy,
-        time,
-        generation_mask,
-        pi,
-        mask_id,
+    model, prompt, prompt_mask = batch.auxiliary
+    clean, attention_mask, generation_mask, loss_mask = model._clean_sequence(
+        prompt, prompt_mask, batch.labels, batch.valid_mask
     )
+    time = _sample_low_discrepancy_time(clean.shape[0], clean.device)
+    corruption_probability = _token_corruption_probability(model, clean, time)
+    replace_with_uniform = generation_mask & (
+        torch.rand(clean.shape, device=clean.device, dtype=torch.float32)
+        < corruption_probability
+    )
+    uniform_draw = model._sample_prior(clean.shape, device=clean.device)
+    noisy = torch.where(replace_with_uniform, uniform_draw, clean)
+    logits = model._denoise_sequence(noisy, attention_mask, time)
+    return _stable_constant_pi_loss(model, logits, clean, noisy, time, loss_mask)
 
 
 def build_model(spec: ModelSpec) -> GIDDModel:

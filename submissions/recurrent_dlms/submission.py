@@ -9,6 +9,7 @@ group is reused for multiple latent reasoning iterations per denoiser call.
 from __future__ import annotations
 
 import math
+from typing import NamedTuple
 
 import torch
 import torch.nn.functional as F
@@ -43,7 +44,6 @@ MAX_STEPS = 100_000
 LR_MIN_FACTOR = 0.1
 TRAIN_BATCH_SIZE = 256
 EVAL_BATCH_SIZE = 256
-GRADIENT_ACCUMULATION_STEPS = 1
 CANVAS_LENGTH = 5
 SAMPLING_STEPS = None
 INFERENCE_SAMPLER = "ancestral"
@@ -356,9 +356,19 @@ class GIDDModel(nn.Module):
         if attention_mask is None: attention_mask = torch.ones_like(input_ids, dtype=torch.bool)
         if self.training:
             public_logits = torch.zeros(input_ids.shape[0], input_ids.shape[1], self.external_vocab_size, device=input_ids.device)
-            return public_logits, (self, input_ids, attention_mask)
+            return public_logits, DeferredTrainingObjective(self, input_ids, attention_mask)
         sampled, generation_mask = self._sample(input_ids, attention_mask)
         return self._sampled_tokens_to_logits(sampled, generation_mask, input_ids, attention_mask), (sampled, generation_mask)
+class DeferredTrainingObjective(NamedTuple):
+    """Immutable label-aware objective captured by the participant model forward."""
+
+    model: GIDDModel
+    prompt: Tensor
+    prompt_mask: Tensor
+
+    def compute(self, labels: Tensor, valid_mask: Tensor):
+        return _compute_training_objective(self, labels, valid_mask)
+
 def sample_low_discrepancy_time(batch: int, device: torch.device):
     time_values = torch.arange(batch, device=device, dtype=torch.float32) / max(batch, 1)
     time_values = (time_values + torch.rand(1, device=device)).fmod(1.0)
@@ -422,9 +432,9 @@ def stable_constant_pi_loss(model, logits, clean, noisy, time_values, loss_mask,
     terms = {"elbo_weights": full(elbo_weights), "loss_weights": full(loss_weights), "effective_loss_weights": full(effective_loss_weights), "kl": full(kl), "importance": full(importance), "per_token": full(per_token)}
     return (loss, terms) if return_terms else loss
 
-def training_objective(batch: TokenLossBatch):
-    model, prompt, prompt_mask = batch.auxiliary
-    clean, packed_attention, generation_mask, loss_mask = model._clean_sequence(prompt, prompt_mask, batch.labels, batch.valid_mask)
+def _compute_training_objective(deferred: DeferredTrainingObjective, labels: Tensor, valid_mask: Tensor):
+    model, prompt, prompt_mask = deferred.model, deferred.prompt, deferred.prompt_mask
+    clean, packed_attention, generation_mask, loss_mask = model._clean_sequence(prompt, prompt_mask, labels, valid_mask)
     time_values = sample_low_discrepancy_time(clean.shape[0], clean.device)
     corruption_probability = token_corruption_probability(model, clean, time_values)
     replace_mask = generation_mask & (torch.rand(clean.shape, device=clean.device, dtype=torch.float32) < corruption_probability)
@@ -457,6 +467,9 @@ def training_objective(batch: TokenLossBatch):
     }
     return loss, debug
 
+def training_objective(batch: TokenLossBatch):
+    return batch.auxiliary.compute(batch.labels, batch.valid_mask)
+
 def token_training_loss(batch: TokenLossBatch): return training_objective(batch)[0]
 def build_model(spec: ModelSpec):
     built = GIDDModel(spec, ENDPOINT); assert_model_state(built, spec); return built
@@ -481,5 +494,4 @@ def build_optimizer(model, spec: OptimizerSpec):
 SUBMISSION = Submission(
     build_model=build_model, build_optimizer=build_optimizer, token_training_loss=token_training_loss,
     batch_size=TRAIN_BATCH_SIZE, eval_batch_size=EVAL_BATCH_SIZE, max_steps=MAX_STEPS,
-    gradient_accumulation_steps=GRADIENT_ACCUMULATION_STEPS,
 )

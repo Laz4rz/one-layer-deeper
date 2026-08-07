@@ -514,7 +514,5 @@ SUBMISSION = Submission(
     build_model=build_model,
     build_optimizer=build_optimizer,
     token_training_loss=token_training_loss,
-    batch_size=TRAIN_BATCH_SIZE,
-    eval_batch_size=EVAL_BATCH_SIZE,
     max_steps=MAX_STEPS,
 )

@@ -45,7 +45,6 @@ MAX_STEPS = 100_000
 LR_MIN_FACTOR = 0.1
 TRAIN_BATCH_SIZE = 256
 EVAL_BATCH_SIZE = 256
-GRADIENT_ACCUMULATION_STEPS = 1
 
 # Squaring-mod benchmark answers use only decimal digit IDs 7--16. IDs 0--6
 # are conditioning/control symbols and must not enter the completion process.
@@ -639,5 +638,4 @@ SUBMISSION = Submission(
     batch_size=TRAIN_BATCH_SIZE,
     eval_batch_size=EVAL_BATCH_SIZE,
     max_steps=MAX_STEPS,
-    gradient_accumulation_steps=GRADIENT_ACCUMULATION_STEPS,
 )
