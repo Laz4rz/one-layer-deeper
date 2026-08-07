@@ -25,13 +25,19 @@ fi
 export PATH="${VENV_DIR}/bin:${PATH}"
 export PYTHONPATH="${REPO_DIR}${PYTHONPATH:+:${PYTHONPATH}}"
 export PYTHONUNBUFFERED=1
-export WANDB_MODE=disabled
+export WANDB_MODE="${WANDB_MODE:-disabled}"
+export WANDB_PROJECT="${WANDB_PROJECT:-one-layer-deeper}"
+export WANDB_RUN_GROUP="${WANDB_RUN_GROUP:-${RUN_DIR##*/}}"
+export WANDB_CONSOLE="${WANDB_CONSOLE:-off}"
 
 export JOB_SCRATCH="/scratch/${USER}/${SLURM_JOB_ID}"
 export XDG_CACHE_HOME="${JOB_SCRATCH}/xdg"
 export TRITON_CACHE_DIR="${JOB_SCRATCH}/triton"
 export TORCHINDUCTOR_CACHE_DIR="${JOB_SCRATCH}/torchinductor"
 export TMPDIR="${JOB_SCRATCH}/tmp"
+export WANDB_CACHE_DIR="${JOB_SCRATCH}/wandb-cache"
+export WANDB_CONFIG_DIR="${JOB_SCRATCH}/wandb-config"
+export WANDB_DIR="${WANDB_DIR:-${RUN_DIR}/wandb}"
 
 mkdir -p \
     "${DATA_WORKDIR}" \
@@ -42,6 +48,9 @@ mkdir -p \
     "${RUN_DIR}/results" \
     "${RUN_DIR}/status" \
     "${RUN_DIR}/submissions/baseline_adamw" \
+    "${WANDB_DIR}" \
+    "${WANDB_CACHE_DIR}" \
+    "${WANDB_CONFIG_DIR}" \
     "${XDG_CACHE_HOME}" \
     "${TRITON_CACHE_DIR}" \
     "${TORCHINDUCTOR_CACHE_DIR}" \
@@ -53,6 +62,9 @@ install -m 0755 \
 install -m 0755 \
     "${REPO_DIR}/scripts/slurm/run-baseline-worker.sh" \
     "${RUN_DIR}/run-baseline-worker.sh"
+install -m 0755 \
+    "${REPO_DIR}/scripts/slurm/log-result-to-wandb.py" \
+    "${RUN_DIR}/log-result-to-wandb.py"
 install -m 0644 \
     "${REPO_DIR}/scripts/slurm/configs/"*.env \
     "${REPO_DIR}/scripts/slurm/configs/vanilla-all.txt" \

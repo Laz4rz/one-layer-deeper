@@ -1,0 +1,33 @@
+panel	series	x	x_unit	mean_percent	seed_sem_pp	competition_compatible
+unique_support	p0	75	unique_prompts	0.8750000000000001	0.18477964855069542	True
+unique_support	p0	150	unique_prompts	1.1666666666666667	0.3600411499115478	True
+unique_support	p0	300	unique_prompts	1.2916666666666667	0.3218508396182352	True
+unique_support	p0	600	unique_prompts	2.291666666666667	0.7945852633548781	True
+unique_support	p1	75	unique_prompts	1.3385416666666667	0.12965158750867078	True
+unique_support	p1	150	unique_prompts	1.4583333333333333	0.19338750438394886	True
+unique_support	p1	300	unique_prompts	2.203125	0.1716644333053211	True
+unique_support	p1	600	unique_prompts	3.2031250000000004	0.31565250155212	True
+training_time_heldout	p0	60	seconds	2.3333333333333335	0.894944649643723	True
+training_time_heldout	p0	300	seconds	1.7083333333333335	0.48769582961331776	False
+training_time_heldout	p0	900	seconds	2.2083333333333335	0.4583333333333333	False
+training_time_heldout	p1	60	seconds	2.8229166666666665	0.12281068877657915	True
+training_time_heldout	p1	300	seconds	2.5677083333333335	0.3932090456588747	False
+training_time_heldout	p1	900	seconds	2.5520833333333335	0.4776924786582542	False
+training_time_train	p0	60	seconds	2.9166666666666665	0.3080704585113727	True
+training_time_train	p0	300	seconds	41.583333333333336	21.07970983355005	False
+training_time_train	p0	900	seconds	98.70833333333333	0.1249999999999998	False
+training_time_train	p1	60	seconds	4.630208333333333	0.718844347672398	True
+training_time_train	p1	300	seconds	98.97916666666666	0.5197906229114421	False
+training_time_train	p1	900	seconds	98.91666666666666	0.6792965962970378	False
+mixed_step_knee	aggregate_strict	600	optimizer_steps	2.71875	0.2953022423752516	False
+mixed_step_knee	mean_nonreuse_strict	600	optimizer_steps	2.68306761173609		False
+mixed_step_knee	aggregate_strict	800	optimizer_steps	3.1302083333333335	0.21098571979717806	False
+mixed_step_knee	mean_nonreuse_strict	800	optimizer_steps	3.140439723320158		False
+mixed_step_knee	aggregate_strict	1000	optimizer_steps	3.088541666666667	0.22604806698568106	False
+mixed_step_knee	mean_nonreuse_strict	1000	optimizer_steps	2.934260033444816		False
+mixed_step_knee	aggregate_strict	1200	optimizer_steps	2.9427083333333335	0.3023077471027388	False
+mixed_step_knee	mean_nonreuse_strict	1200	optimizer_steps	2.7631166387959865		False
+mixed_step_knee	aggregate_strict	1800	optimizer_steps	3.8072916666666665	0.18069739354071332	False
+mixed_step_knee	mean_nonreuse_strict	1800	optimizer_steps	2.1005149741562783		False
+mixed_step_knee	aggregate_strict	3000	optimizer_steps	2.25	0.3663153304139703	False
+mixed_step_knee	mean_nonreuse_strict	3000	optimizer_steps	0.4865888187899058		False

@@ -1,0 +1,3 @@
+endpoint	variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate
+p1	lr-1p668101e-4	8	512	8	512	512	1	1.668101e-4
+p1	lr-4p641589e-5	8	512	8	512	512	1	4.641589e-5

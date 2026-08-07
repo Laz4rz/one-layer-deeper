@@ -1,0 +1,37 @@
+question	role	root	exists	slurm_job_id	array_exit_status_files	array_nonzero_or_invalid	worker_exit_status_files	worker_nonzero_or_invalid	wrapper_status_warning	checkpoint_files	result_json_files	offline_wandb_runs	log_files	checksum_entries	checksum_missing_paths	audit_ok
+replicated E1 p0/p1 screen	training	e1-replicated-screen-seed-blocked-20260805	True	18684	4	0	32	0	False	32	32	32	76	106	0	True
+replicated E1 p0/p1 screen	evaluation	e1-replicated-eval-20260805-064223	True	18688	4	0	32	0	False	32	33	32	76	169	0	True
+E1 longer training	training	e1-training-time-scaling-20260805-064601	True	18692	4	0	24	0	False	24	24	24	60	82	0	True
+E1 longer training	evaluation	e1-training-time-eval-20260805-0702	True	18696	4	0	24	0	False	24	26	24	60	129	0	True
+E1 unique-data curve	training	e1-data-size-scaling-balanced-20260805-0708	True	18704	4	0	32	0	False	32	32	32	76	182	0	True
+E1 unique-data curve	evaluation	e1-data-size-eval-balanced-20260805-0708	True	18708	4	0	32	0	False	32	33	32	76	169	0	True
+correct-canvas harder-task transfer	training	transfer-task-screen-20260805-0711	True	18712	4	0	32	0	False	32	32	32	76	106	0	True
+correct-canvas harder-task transfer	evaluation	transfer-task-eval-20260805-0720	True	18717	4	0	32	0	False	32	33	32	76	169	0	True
+p0 fixed-step WD replication	training	e1-p0-fixed-step-weight-decay-20260805-1118	True	18805	4	0	32	0	False	32	32	32	76	106	0	True
+p0 fixed-step WD replication	evaluation	e1-p0-fixed-step-weight-decay-eval-20260805-1120	True	18811	4	0	32	0	False	32	34	32	76	169	0	True
+p0 fixed-step architecture	training	e1-p0-fixed-step-architecture-20260805-121212	True	18863	4	0	32	0	False	32	32	32	76	106	0	True
+p0 fixed-step architecture	evaluation	e1-p0-fixed-step-architecture-eval-20260805-1215	True	18867	4	0	32	0	False	32	34	32	76	169	0	True
+final E1 60-second p0/p1 reference	training	e1-final-competition-validation-20260805-125624	True	18903	4	4	8	0	True	8	8	8	28	34	0	True
+final E1 60-second p0/p1 reference	evaluation	e1-final-competition-validation-eval-20260805-125902	True	18907	4	0	8	0	False	8	10	8	28	49	0	True
+final E1 fresh-seed confirmation	training	e1-final-competition-confirmation-20260805-130132	True	18911	4	4	8	0	True	8	8	8	28	34	0	True
+final E1 fresh-seed confirmation	evaluation	e1-final-competition-confirmation-eval-20260805-130304	True	18915	4	0	8	0	False	8	14	8	28	49	0	True
+E1 answer-length response curve	training	e1-length-resampling-20260805-1323	True	18919	4	0	32	0	False	32	32	32	76	182	0	True
+E1 answer-length response curve	evaluation	e1-length-resampling-eval-20260805-1320	True	18923	4	0	32	0	False	32	34	32	76	169	0	True
+p1 mild fresh-seed confirmation	training	e1-p1-length-resampling-confirmation-20260805-1330	True	18927	4	0	8	0	False	8	8	8	28	110	0	True
+p1 mild fresh-seed confirmation	evaluation	e1-p1-length-resampling-confirmation-eval-20260805-1335	True	18931	4	0	8	0	False	8	11	8	28	49	0	True
+p1 mild eight-seed call saturation	evaluation	p1-mild-length-saturation-e1-20260805-1345	True	18935	1	0	8	0	False	8	10	8	11	40	0	True
+p1 cycle-aware length control	training	e1-p1-cycle-aware-length-20260805-1410	True	18940	4	0	12	0	False	12	12	12	36	141	0	True
+p1 cycle-aware length control	evaluation	e1-p1-cycle-aware-length-eval-20260805-1415	True	18944	4	0	12	0	False	12	14	12	36	69	0	True
+compute-matched E1+E2 trajectory	training	e1-cross-task-compute-matched-20260805-1041	True	18797	4	0	32	0	False	32	32	32	76	143	0	True
+compute-matched E1+E2 trajectory	evaluation	e1-cross-task-compute-matched-eval-20260805-1114	True	18801	4	0	32	0	False	32	34	32	76	169	0	True
+E1+E2 fit transition	training	e1-p1-mixed-fit-transition-20260805-113425	True	18830	4	0	32	0	False	32	32	32	76	124	0	True
+E1+E2 fit transition	evaluation	e1-p1-mixed-fit-transition-eval-20260805-1138	True	18836	4	0	32	0	False	32	34	32	76	169	0	True
+E1+E2 architecture	training	e1-p1-mixed-fixed-step-architecture-20260805-114404	True	18840	5	0	36	0	False	36	36	36	87	137	0	True
+E1+E2 architecture	evaluation	e1-p1-mixed-fixed-step-architecture-eval-20260805-1151	True	18848	5	0	36	0	False	36	38	36	87	190	0	True
+selected p1 inference saturation	evaluation	p1-selected-saturation-e1-20260805-120538	True	18861	2	0	12	0	False	12	14	12	18	57	0	True
+final E1+E2 low-LR screen	training	e1-p1-mixed-lr-refinement-20260805-123921	True	18887	4	0	32	0	False	32	32	32	76	124	0	True
+final E1+E2 low-LR screen	evaluation	e1-p1-mixed-lr-refinement-eval-20260805-124203	True	18891	4	0	32	0	False	32	34	32	76	169	0	True
+final E1+E2 knee	training	e1-p1-mixed-lr-step-knee-20260805-124502	True	18895	4	0	24	0	False	24	24	24	60	100	0	True
+final E1+E2 knee	evaluation	e1-p1-mixed-lr-step-knee-eval-20260805-124702	True	18899	4	0	24	0	False	24	26	24	60	129	0	True
+M1 x-disjoint diagnostic	training	m1-p1-x-disjoint-architecture-lr-20260805-0856	True	18749	4	0	32	0	False	32	32	32	76	106	0	True
+M1 x-disjoint diagnostic	evaluation	m1-p1-x-disjoint-architecture-lr-eval-20260805-0907	True	18753	4	0	32	0	False	32	34	32	76	169	0	True

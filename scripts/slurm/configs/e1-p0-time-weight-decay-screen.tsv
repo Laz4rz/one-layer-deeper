@@ -1,0 +1,9 @@
+endpoint	variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate	warmup_steps	lr_min_factor	weight_decay	min_loss_weight	time_conditioning
+p0	control	2	256	4	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1
+p0	time-wd0	2	256	4	64	64	1	1.291550e-3	0	1.0	0.0	0.1	1
+p0	time-wd01	2	256	4	64	64	1	1.291550e-3	0	1.0	0.1	0.1	1
+p0	time-wd03	2	256	4	64	64	1	1.291550e-3	0	1.0	0.3	0.1	1
+p0	time-wd10	2	256	4	64	64	1	1.291550e-3	0	1.0	1.0	0.1	1
+p0	time-wd03-low-floor	2	256	4	64	64	1	1.291550e-3	0	1.0	0.3	0.01	1
+p0	no-time-wd03	2	256	4	64	64	1	1.291550e-3	0	1.0	0.3	0.1	0
+p0	time-wd03-low-lr	2	256	4	64	64	1	4.641589e-4	0	1.0	0.3	0.1	1

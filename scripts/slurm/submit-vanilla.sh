@@ -3,7 +3,7 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-repo_dir="$(cd "${script_dir}/../.." && pwd)"
+repo_dir="${REPO_DIR:-/admin/home/mikolaj/src/diff_old/one-layer-deeper}"
 run_root="${RUN_ROOT:-/fsx/mikolaj/runs/one-layer-deeper}"
 data_workdir="${DATA_WORKDIR:-/fsx/mikolaj/data/one-layer-deeper}"
 venv_dir="${VENV_DIR:-${repo_dir}/.venv}"
@@ -25,10 +25,12 @@ mkdir -p \
     "${run_dir}/logs" \
     "${run_dir}/results" \
     "${run_dir}/status" \
-    "${run_dir}/submissions/baseline_adamw"
+    "${run_dir}/submissions/baseline_adamw" \
+    "${run_dir}/wandb"
 
 cp "${script_dir}/baseline-node.sbatch" "${run_dir}/baseline-node.sbatch"
 cp "${script_dir}/run-baseline-worker.sh" "${run_dir}/run-baseline-worker.sh"
+cp "${script_dir}/log-result-to-wandb.py" "${run_dir}/log-result-to-wandb.py"
 cp "${script_dir}/configs/"*.env "${run_dir}/configs/"
 cp "${script_dir}/configs/vanilla-all.txt" "${run_dir}/configs/vanilla-all.txt"
 cp "${repo_dir}/benchmark/manifests/h100_easy_"*.json "${run_dir}/benchmark/manifests/"
@@ -37,7 +39,9 @@ cp \
     "${repo_dir}/submissions/baseline_adamw/submission.py" \
     "${run_dir}/submissions/baseline_adamw/submission.py"
 
-chmod +x "${run_dir}/run-baseline-worker.sh"
+chmod +x \
+    "${run_dir}/log-result-to-wandb.py" \
+    "${run_dir}/run-baseline-worker.sh"
 
 job_id="$(sbatch \
     --parsable \

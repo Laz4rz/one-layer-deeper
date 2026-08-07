@@ -1,0 +1,3 @@
+variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate
+e1-stable	4	128	2	512	512	1	1.291550e-3
+m1-xl	8	512	8	512	512	1	1.668101e-4

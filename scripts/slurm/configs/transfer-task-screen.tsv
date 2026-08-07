@@ -1,0 +1,5 @@
+task	manifest	budget_seconds	canvas_length
+e2	benchmark/manifests/h100_easy_e2.json	60	4
+e3	benchmark/manifests/h100_easy_e3.json	60	5
+e5	benchmark/manifests/h100_easy_e5.json	60	5
+m1	benchmark/manifests/h100_medium_m1.json	600	6

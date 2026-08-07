@@ -1,0 +1,5 @@
+variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate
+xl	8	512	8	512	512	1	1.668101e-4
+wide768	8	768	12	512	512	1	1.668101e-4
+xxl	12	768	12	512	512	1	1.668101e-4
+giant	16	1024	16	512	512	1	1.668101e-4

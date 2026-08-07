@@ -19,8 +19,10 @@ for ((index = slot; index < ${#run_ids[@]}; index += worker_count)); do
     run_id="${run_ids[index]}"
     config_file="${RUN_DIR}/configs/${run_id}.env"
     log_file="${RUN_DIR}/logs/${run_id}.log"
+    wandb_log_file="${RUN_DIR}/logs/${run_id}.wandb.log"
     result_file="${RUN_DIR}/results/${run_id}.json"
     status_file="${RUN_DIR}/status/${run_id}.exit-code"
+    wandb_status_file="${RUN_DIR}/status/${run_id}.wandb-exit-code"
 
     if [[ ! -f "${config_file}" ]]; then
         echo "Missing run config: ${config_file}" >&2
@@ -45,7 +47,8 @@ for ((index = slot; index < ${#run_ids[@]}; index += worker_count)); do
         "${python_bin}" -m benchmark.runner \
             --manifest "${manifest_path}" \
             --submission-file "${submission_path}" \
-            --include-structured-metrics
+            --include-structured-metrics \
+            --checkpoint-dir "${RUN_DIR}/checkpoints/${run_id}"
     } >"${log_file}" 2>&1
     run_status=$?
     set -e
@@ -53,6 +56,22 @@ for ((index = slot; index < ${#run_ids[@]}; index += worker_count)); do
     printf '%s\n' "${run_status}" >"${status_file}"
     if [[ "${run_status}" -eq 0 ]]; then
         sed -n 's/^RESULT_JSON=//p' "${log_file}" | tail -n 1 >"${result_file}"
+        if [[ "${WANDB_MODE:-disabled}" != "disabled" ]]; then
+            set +e
+            "${python_bin}" "${RUN_DIR}/log-result-to-wandb.py" \
+                --run-id "${run_id}" \
+                --result "${result_file}" \
+                --log "${log_file}" \
+                --manifest "${manifest_path}" \
+                --submission "${submission_path}" \
+                >"${wandb_log_file}" 2>&1
+            wandb_status=$?
+            set -e
+            printf '%s\n' "${wandb_status}" >"${wandb_status_file}"
+            if [[ "${wandb_status}" -ne 0 ]]; then
+                echo "W&B replay failed for ${run_id}; log=${wandb_log_file}" >&2
+            fi
+        fi
         echo "Completed ${run_id}; log=${log_file}"
     else
         worker_status=1

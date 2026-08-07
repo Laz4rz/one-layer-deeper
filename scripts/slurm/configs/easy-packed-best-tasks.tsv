@@ -1,0 +1,6 @@
+task	manifest	canvas_length	condition_model_max_length
+e1	benchmark/manifests/h100_easy_e1.json	4	13
+e2	benchmark/manifests/h100_easy_e2.json	4	13
+e3	benchmark/manifests/h100_easy_e3.json	5	13
+e4	benchmark/manifests/h100_easy_e4.json	5	15
+e5	benchmark/manifests/h100_easy_e5.json	5	13

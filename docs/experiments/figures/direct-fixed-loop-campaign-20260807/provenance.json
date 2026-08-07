@@ -1,0 +1,28 @@
+{
+  "definitions": {
+    "heldout_accuracy": "equal-weight mean of public ID-test and OOD strict accuracy",
+    "selection_caveat": "public ID/OOD results informed configuration selection; these are not independent hidden-test estimates",
+    "strict_accuracy": "exact answer equality",
+    "whiskers": "one sample standard deviation across training seeds 17, 31, and 53"
+  },
+  "generated_by": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/scripts/analysis/plot-direct-fixed-loop-conference.py",
+  "source_artifacts": {
+    "diffusion_best": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/current-contract-scaling-grid-20260806-050626-eval/results/scaling/best-overall.tsv",
+      "sha256": "c81507138b8a757fa08172646842a4eb675002c1cfefd06911c9040341556585"
+    },
+    "diffusion_runs": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/current-contract-scaling-grid-20260806-050626-eval/results/scaling/runs.tsv",
+      "sha256": "dcabab2274f43b4906c4c7ba7a80fccdbd38baa8d1b9e58983a6f69c5bf61b62"
+    },
+    "stage_c_finalists": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/configs/stage-c-finalists.tsv",
+      "sha256": "b7d5c8ae3b26d849e7bf38b4086a735516f6e7ee3c1f77b3a50228fc99a8ea9b"
+    },
+    "stage_c_seed_results": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/analysis/seed-results.tsv",
+      "sha256": "3e97707f61acd06614a35c54c8355820644a8177e8c94a8e1d807f18eccd63fe"
+    }
+  },
+  "title": "Direct fixed-loop recurrent campaign conference figure pack"
+}

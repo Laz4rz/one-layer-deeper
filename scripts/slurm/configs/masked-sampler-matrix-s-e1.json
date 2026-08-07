@@ -1,0 +1,87 @@
+{
+  "manifest": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/benchmark/manifests/h100_easy_e1.json",
+  "seed": 74,
+  "epsilon": 0.0001,
+  "score_splits": [
+    "test",
+    "ood"
+  ],
+  "split_groups": [
+    {
+      "name": "train_diagnostic",
+      "splits": [
+        "train"
+      ],
+      "timeout_seconds": 30,
+      "stop_sampler_on_timeout": false
+    },
+    {
+      "name": "scored",
+      "splits": [
+        "test",
+        "ood"
+      ],
+      "timeout_seconds": 30,
+      "stop_sampler_on_timeout": true
+    }
+  ],
+  "samplers": {
+    "parallel_argmax": {
+      "budgets": [
+        1
+      ]
+    },
+    "left_to_right": {
+      "budgets": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "right_to_left": {
+      "budgets": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "adaptive": {
+      "budgets": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ancestral": {
+      "budgets": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "p0-s-lr4p2e-4-e1",
+      "checkpoint": "/fsx/mikolaj/runs/one-layer-deeper/p0-size-lr-sweep-e1-20260804/checkpoints/p0-s-lr4p2e-4-e1/seed-74.pt",
+      "submission_file": "/fsx/mikolaj/runs/one-layer-deeper/p0-size-lr-sweep-e1-20260804/submissions/p0-s-lr4p2e-4-e1/submission.py",
+      "samplers": [
+        "parallel_argmax",
+        "left_to_right",
+        "right_to_left",
+        "adaptive",
+        "ancestral"
+      ],
+      "metadata": {
+        "size": "S",
+        "layers": 2,
+        "width": 128,
+        "learning_rate": 0.00042
+      }
+    }
+  ]
+}

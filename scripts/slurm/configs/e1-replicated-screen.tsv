@@ -1,0 +1,9 @@
+endpoint	variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate	warmup_steps	lr_min_factor
+p0	best-gidd-small	4	128	2	64	64	1	1.291550e-3	0	1.0
+p0	heldout-accuracy-mid	2	256	4	64	64	1	1.291550e-3	0	1.0
+p0	heldout-accuracy-large	8	512	8	512	1024	2	1.668101e-4	0	1.0
+p0	best-gidd-small-warmup30	4	128	2	64	64	1	1.291550e-3	30	0.1
+p1	stable-small	2	128	2	64	64	1	4.641589e-4	0	1.0
+p1	accuracy-loss-pareto	8	256	4	64	64	1	1.668101e-4	0	1.0
+p1	accuracy-mid	4	128	2	512	512	1	1.291550e-3	0	1.0
+p1	stable-small-warmup30	2	128	2	64	64	1	4.641589e-4	30	0.1

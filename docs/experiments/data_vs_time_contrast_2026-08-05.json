@@ -1,0 +1,693 @@
+{
+  "contract": {
+    "unique_support": "75 to 600 unique E1 prompts at 600 physical rows and 60 seconds",
+    "training_time": "60 to 300/900 seconds on the same 600 unique E1 prompts",
+    "inference_unit": "four paired training seeds per endpoint and contrast"
+  },
+  "rows": [
+    {
+      "endpoint": "p0",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_strict_exact_accuracy",
+      "mean": 1.4166666666666667,
+      "seed_sem": 0.9267126287562377,
+      "unit": "percentage_points",
+      "positive_seed_count": 3,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.47222222222222227,
+      "seed_sem_per_resource_doubling": 0.3089042095854126,
+      "seed_values": [
+        1.9999999999999998,
+        3.6666666666666674,
+        -0.6666666666666667,
+        0.6666666666666667
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "train_strict_exact_accuracy",
+      "mean": -95.625,
+      "seed_sem": 1.1713694897347657,
+      "unit": "percentage_points",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -31.875,
+      "seed_sem_per_resource_doubling": 0.39045649657825526,
+      "seed_values": [
+        -96.33333333333334,
+        -97.33333333333334,
+        -96.66666666666667,
+        -92.16666666666666
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_normalized_edit_accuracy",
+      "mean": 1.6597222222222165,
+      "seed_sem": 0.5299207225823671,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.5532407407407388,
+      "seed_sem_per_resource_doubling": 0.17664024086078903,
+      "seed_values": [
+        2.0416666666666554,
+        0.12500000000000566,
+        1.916666666666661,
+        2.5555555555555443
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_length_exact_accuracy",
+      "mean": 13.458333333333334,
+      "seed_sem": 5.641026551573353,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 4.486111111111112,
+      "seed_sem_per_resource_doubling": 1.8803421838577845,
+      "seed_values": [
+        15.333333333333332,
+        8.666666666666668,
+        28.166666666666668,
+        1.6666666666666663
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_gidd_loss",
+      "mean": -0.9908052312675864,
+      "seed_sem": 0.11907294795062323,
+      "unit": "loss",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.3302684104225288,
+      "seed_sem_per_resource_doubling": 0.03969098265020774,
+      "seed_values": [
+        -0.9171769730746746,
+        -0.9268448445945978,
+        -1.3345204824581742,
+        -0.7846786249428988
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "final_training_loss",
+      "mean": 0.18375895088606597,
+      "seed_sem": 0.010858423138755104,
+      "unit": "loss",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.06125298362868866,
+      "seed_sem_per_resource_doubling": 0.0036194743795850345,
+      "seed_values": [
+        0.15427268017083406,
+        0.18126178719103336,
+        0.20347345005993134,
+        0.19602788612246513
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_strict_exact_accuracy",
+      "mean": -0.6249999999999999,
+      "seed_sem": 0.8426561840065285,
+      "unit": "percentage_points",
+      "positive_seed_count": 2,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.2691728487958706,
+      "seed_sem_per_resource_doubling": 0.3629122649671915,
+      "seed_values": [
+        6.938893903907228e-16,
+        -0.8333333333333334,
+        -2.8333333333333335,
+        1.1666666666666667
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "train_strict_exact_accuracy",
+      "mean": 38.666666666666664,
+      "seed_sem": 21.231200834830066,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 16.652826912171196,
+      "seed_sem_per_resource_doubling": 9.143780499309562,
+      "seed_values": [
+        59.66666666666667,
+        4.833333333333332,
+        1.833333333333333,
+        88.33333333333333
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_normalized_edit_accuracy",
+      "mean": -3.0555555555555567,
+      "seed_sem": 0.9939373836584199,
+      "unit": "percentage_points",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -1.3159561496687016,
+      "seed_sem_per_resource_doubling": 0.42806553133448183,
+      "seed_values": [
+        -0.2500000000000002,
+        -4.6944444444444455,
+        -4.194444444444445,
+        -3.0833333333333353
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_length_exact_accuracy",
+      "mean": -9.333333333333336,
+      "seed_sem": 6.98212002188447,
+      "unit": "percentage_points",
+      "positive_seed_count": 1,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -4.019647875351669,
+      "seed_sem_per_resource_doubling": 3.0070354190805277,
+      "seed_values": [
+        -17.500000000000004,
+        -0.5000000000000004,
+        -24.5,
+        5.166666666666664
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_gidd_loss",
+      "mean": 0.20054894941858947,
+      "seed_sem": 0.10750857818910159,
+      "unit": "loss",
+      "positive_seed_count": 3,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.08637173126083313,
+      "seed_sem_per_resource_doubling": 0.04630142441784653,
+      "seed_values": [
+        0.20728147868067026,
+        0.11527738440781832,
+        -0.01345645822584629,
+        0.4930933928117156
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "final_training_loss",
+      "mean": -0.07939248811453581,
+      "seed_sem": 0.02217056263649544,
+      "unit": "loss",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.03419248351805105,
+      "seed_sem_per_resource_doubling": 0.009548341606836428,
+      "seed_values": [
+        -0.1215091422200203,
+        -0.03195774555206299,
+        -0.05155237019062042,
+        -0.11255069449543953
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_strict_exact_accuracy",
+      "mean": -0.12499999999999994,
+      "seed_sem": 1.2254534308210618,
+      "unit": "percentage_points",
+      "positive_seed_count": 1,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.03199475310122692,
+      "seed_sem_per_resource_doubling": 0.31366463964937086,
+      "seed_values": [
+        -0.16666666666666635,
+        0.0,
+        -3.166666666666667,
+        2.8333333333333335
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "train_strict_exact_accuracy",
+      "mean": 95.79166666666666,
+      "seed_sem": 0.4159716425519977,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 24.51864579324024,
+      "seed_sem_per_resource_doubling": 0.10647128000450393,
+      "seed_values": [
+        95.16666666666667,
+        95.0,
+        96.33333333333334,
+        96.66666666666666
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_normalized_edit_accuracy",
+      "mean": -2.7395833333333335,
+      "seed_sem": 1.9722497308331932,
+      "unit": "percentage_points",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.7012183388018903,
+      "seed_sem_per_resource_doubling": 0.5048131455357544,
+      "seed_values": [
+        -0.7499999999999951,
+        -0.9444444444444478,
+        -8.652777777777775,
+        -0.611111111111115
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_length_exact_accuracy",
+      "mean": -13.20833333333333,
+      "seed_sem": 10.660235691578306,
+      "unit": "percentage_points",
+      "positive_seed_count": 1,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -3.3807789110296453,
+      "seed_sem_per_resource_doubling": 2.7285728716234803,
+      "seed_values": [
+        -22.83333333333333,
+        -2.3333333333333317,
+        -37.83333333333333,
+        10.166666666666668
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_gidd_loss",
+      "mean": 0.7704475636128336,
+      "seed_sem": 0.05401122236692605,
+      "unit": "loss",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.19720223660187555,
+      "seed_sem_per_resource_doubling": 0.013824605794602119,
+      "seed_values": [
+        0.6169173019006848,
+        0.7743425136432052,
+        0.8346711043268442,
+        0.8558593345806003
+      ]
+    },
+    {
+      "endpoint": "p0",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "final_training_loss",
+      "mean": -0.17570392714696936,
+      "seed_sem": 0.00621503237064813,
+      "unit": "loss",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.044972830143865994,
+      "seed_sem_per_resource_doubling": 0.0015907874097201603,
+      "seed_values": [
+        -0.1788254037965089,
+        -0.17487578059080988,
+        -0.1895649335347116,
+        -0.15954959066584706
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_strict_exact_accuracy",
+      "mean": 1.8645833333333335,
+      "seed_sem": 0.4056263018583229,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.6215277777777778,
+      "seed_sem_per_resource_doubling": 0.13520876728610762,
+      "seed_values": [
+        2.0625,
+        0.6666666666666667,
+        2.375,
+        2.354166666666667
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "train_strict_exact_accuracy",
+      "mean": -94.68229166666667,
+      "seed_sem": 0.9103465441466868,
+      "unit": "percentage_points",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -31.56076388888889,
+      "seed_sem_per_resource_doubling": 0.3034488480488956,
+      "seed_values": [
+        -92.5625,
+        -93.77083333333334,
+        -96.3125,
+        -96.08333333333334
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_normalized_edit_accuracy",
+      "mean": 1.3515624999999982,
+      "seed_sem": 0.651770618142212,
+      "unit": "percentage_points",
+      "positive_seed_count": 3,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.45052083333333276,
+      "seed_sem_per_resource_doubling": 0.21725687271407068,
+      "seed_values": [
+        0.5138888888888887,
+        -0.0347222222222221,
+        2.4392361111111094,
+        2.487847222222217
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_length_exact_accuracy",
+      "mean": 12.593750000000007,
+      "seed_sem": 3.373097243124497,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 4.197916666666669,
+      "seed_sem_per_resource_doubling": 1.1243657477081657,
+      "seed_values": [
+        15.812500000000007,
+        2.79166666666667,
+        17.937500000000007,
+        13.833333333333343
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "heldout_gidd_loss",
+      "mean": -5.005400464171544,
+      "seed_sem": 0.29699344826267,
+      "unit": "loss",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -1.6684668213905145,
+      "seed_sem_per_resource_doubling": 0.09899781608755666,
+      "seed_values": [
+        -5.104148752987385,
+        -4.251414032652974,
+        -5.697399848140776,
+        -4.96863922290504
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "unique_support_75_to_600",
+      "resource_multiplier": 8,
+      "metric": "final_training_loss",
+      "mean": 0.26757935900241137,
+      "seed_sem": 0.0032626349457612995,
+      "unit": "loss",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 0.08919311966747046,
+      "seed_sem_per_resource_doubling": 0.0010875449819204332,
+      "seed_values": [
+        0.26516645471565425,
+        0.26937117893248796,
+        0.2755876879673451,
+        0.2601921143941581
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_strict_exact_accuracy",
+      "mean": -0.25520833333333326,
+      "seed_sem": 0.49082842562628526,
+      "unit": "percentage_points",
+      "positive_seed_count": 1,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.10991224659164717,
+      "seed_sem_per_resource_doubling": 0.21138829695331093,
+      "seed_values": [
+        1.1250000000000002,
+        -0.2500000000000002,
+        -1.0625,
+        -0.8333333333333331
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "train_strict_exact_accuracy",
+      "mean": 94.34895833333333,
+      "seed_sem": 0.4513655175573482,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 40.63388463280997,
+      "seed_sem_per_resource_doubling": 0.1943925475346144,
+      "seed_values": [
+        93.22916666666667,
+        95.4375,
+        94.41666666666666,
+        94.31250000000001
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_normalized_edit_accuracy",
+      "mean": -0.9648437499999961,
+      "seed_sem": 0.8790865584366467,
+      "unit": "percentage_points",
+      "positive_seed_count": 1,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.41553558532862367,
+      "seed_sem_per_resource_doubling": 0.37860197323607975,
+      "seed_values": [
+        1.4392361111111085,
+        -0.8611111111111014,
+        -2.630208333333328,
+        -1.8072916666666634
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_length_exact_accuracy",
+      "mean": -8.083333333333337,
+      "seed_sem": 2.2649164760578913,
+      "unit": "percentage_points",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -3.4813021777599293,
+      "seed_sem_per_resource_doubling": 0.9754464322323312,
+      "seed_values": [
+        -4.937500000000017,
+        -11.77083333333333,
+        -12.166666666666659,
+        -3.458333333333341
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "heldout_gidd_loss",
+      "mean": 4.699223592877388,
+      "seed_sem": 0.37242867150983616,
+      "unit": "loss",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 2.0238454425977173,
+      "seed_sem_per_resource_doubling": 0.1603962983737026,
+      "seed_values": [
+        4.321782105602324,
+        4.626947933807969,
+        5.765399223193526,
+        4.082765108905733
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_300s",
+      "resource_multiplier": 5,
+      "metric": "final_training_loss",
+      "mean": -0.2537203072279226,
+      "seed_sem": 0.002207061093358545,
+      "unit": "loss",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.10927138863024555,
+      "seed_sem_per_resource_doubling": 0.0009505294751453578,
+      "seed_values": [
+        -0.251163465436548,
+        -0.25683250499423593,
+        -0.24885590933263302,
+        -0.25802934914827347
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_strict_exact_accuracy",
+      "mean": -0.27083333333333326,
+      "seed_sem": 0.5529016472045291,
+      "unit": "percentage_points",
+      "positive_seed_count": 2,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.06932196505265834,
+      "seed_sem_per_resource_doubling": 0.1415196135325647,
+      "seed_values": [
+        0.9583333333333333,
+        -0.4999999999999998,
+        0.1250000000000001,
+        -1.6666666666666667
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "train_strict_exact_accuracy",
+      "mean": 94.28645833333333,
+      "seed_sem": 1.3588693716942406,
+      "unit": "percentage_points",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 24.133375641312966,
+      "seed_sem_per_resource_doubling": 0.3478135203534128,
+      "seed_values": [
+        90.375,
+        94.66666666666667,
+        95.5625,
+        96.54166666666667
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_normalized_edit_accuracy",
+      "mean": -0.8394097222222181,
+      "seed_sem": 0.8723808617657649,
+      "unit": "percentage_points",
+      "positive_seed_count": 2,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.21485365450615482,
+      "seed_sem_per_resource_doubling": 0.22329288225944985,
+      "seed_values": [
+        0.3541666666666665,
+        -2.177083333333324,
+        0.9513888888888933,
+        -2.4861111111111085
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_length_exact_accuracy",
+      "mean": -7.192708333333334,
+      "seed_sem": 0.8955658111531922,
+      "unit": "percentage_points",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -1.8410314180331,
+      "seed_sem_per_resource_doubling": 0.2292272561099713,
+      "seed_values": [
+        -7.666666666666666,
+        -8.31249999999999,
+        -8.250000000000002,
+        -4.541666666666677
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "heldout_gidd_loss",
+      "mean": 5.08941338583827,
+      "seed_sem": 0.17563371908963354,
+      "unit": "loss",
+      "positive_seed_count": 4,
+      "seed_count": 4,
+      "mean_per_resource_doubling": 1.302676197679799,
+      "seed_sem_per_resource_doubling": 0.04495485982818458,
+      "seed_values": [
+        4.867310338653624,
+        4.724944273009896,
+        5.4720456805080175,
+        5.293353251181543
+      ]
+    },
+    {
+      "endpoint": "p1",
+      "intervention": "training_time_60_to_900s",
+      "resource_multiplier": 15,
+      "metric": "final_training_loss",
+      "mean": -0.2545955486712046,
+      "seed_sem": 0.00503988678604586,
+      "unit": "loss",
+      "positive_seed_count": 0,
+      "seed_count": 4,
+      "mean_per_resource_doubling": -0.06516577376325278,
+      "seed_sem_per_resource_doubling": 0.0012899994670213873,
+      "seed_values": [
+        -0.24312420282512903,
+        -0.2542739873751998,
+        -0.25329568376764655,
+        -0.267688320716843
+      ]
+    }
+  ]
+}

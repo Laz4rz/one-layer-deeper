@@ -141,6 +141,20 @@ def _with_batch_size(
     return resized
 
 
+def _full_evaluation_loader(dataloader, batch_size: int) -> DataLoader:
+    """Rebatch one split without shuffle or drop-last for diagnostics."""
+
+    return DataLoader(
+        dataloader.dataset,
+        batch_size=batch_size,
+        shuffle=False,
+        collate_fn=dataloader.collate_fn,
+        num_workers=dataloader.num_workers,
+        pin_memory=dataloader.pin_memory,
+        drop_last=False,
+    )
+
+
 def _resolve_batch_sizes(
     submission: Submission,
     manifest: BenchmarkManifest,
@@ -321,9 +335,14 @@ def _train(
     budget_seconds: float,
     max_steps: int,
     seed: int,
+    gradient_accumulation_steps: int = 1,
     token_training_loss=None,
     metric_recorder: MetricRecorder | None = None,
-) -> tuple[float | None, int, float, int]:
+    checkpoint_steps: frozenset[int] = frozenset(),
+    checkpoint_callback=None,
+    checkpoint_seconds: tuple[float, ...] = (),
+    time_checkpoint_callback=None,
+) -> tuple[float | None, float | None, int, float, int, int, int]:
     optimizer = bundle.optimizer
     raw_model.train()
     validate_optimizer(bundle, raw_model, device)
@@ -334,23 +353,46 @@ def _train(
     last_metric_step = 0
     optimizer_state_elements = 0
 
+    completed_microbatches = 0
+    completed_examples = 0
+    ordered_checkpoint_seconds = tuple(sorted(checkpoint_seconds))
+    next_time_checkpoint = 0
+
     for step in range(1, max_steps + 1):
         if time.monotonic() >= deadline:
             break
         validate_model_state(raw_model, manifest.model_state, device)
-        batch, iterator = _next_batch(iterator, dataloader)
         optimizer.zero_grad(set_to_none=True)
-        loss, accuracy, _, _ = _loss_and_accuracy(
-            train_model,
-            batch,
-            manifest,
-            device,
-            training_loss=training_loss,
-            token_training_loss=token_training_loss,
-        )
-        if not torch.isfinite(loss).all().item():
-            raise FloatingPointError(f"non-finite training loss at step {step}")
-        loss.backward()
+
+        accumulated_loss = 0.0
+        accumulated_correct = 0.0
+        accumulated_examples = 0
+        accumulated_microbatches = 0
+        for _ in range(gradient_accumulation_steps):
+            if time.monotonic() >= deadline:
+                break
+            batch, iterator = _next_batch(iterator, dataloader)
+            loss, accuracy, batch_examples, _ = _loss_and_accuracy(
+                train_model,
+                batch,
+                manifest,
+                device,
+                training_loss=training_loss,
+                token_training_loss=token_training_loss,
+            )
+            if not torch.isfinite(loss).all().item():
+                raise FloatingPointError(
+                    f"non-finite training loss at step {step}"
+                )
+            (loss / gradient_accumulation_steps).backward()
+            accumulated_loss += float(loss.item())
+            accumulated_correct += accuracy * batch_examples
+            accumulated_examples += batch_examples
+            accumulated_microbatches += 1
+
+        if accumulated_microbatches != gradient_accumulation_steps:
+            optimizer.zero_grad(set_to_none=True)
+            break
         if manifest.runtime.grad_clip is not None:
             torch.nn.utils.clip_grad_norm_(
                 raw_model.parameters(), manifest.runtime.grad_clip
@@ -359,15 +401,18 @@ def _train(
         if bundle.scheduler is not None:
             bundle.scheduler.step()
 
-        final_loss = float(loss.item())
-        final_accuracy = accuracy
+        final_loss = accumulated_loss / gradient_accumulation_steps
+        final_accuracy = accumulated_correct / accumulated_examples
         completed_steps = step
+        completed_microbatches += accumulated_microbatches
+        completed_examples += accumulated_examples
         if step == 1:
             optimizer_state_elements = validate_optimizer(bundle, raw_model, device)
+        elapsed = time.monotonic() - started_at
         if step == 1 or step % manifest.runtime.log_every == 0:
-            elapsed = time.monotonic() - started_at
             print(
-                f"step={step} loss={final_loss:.6f} accuracy={accuracy:.6f} "
+                f"step={step} loss={final_loss:.6f} "
+                f"accuracy={final_accuracy:.6f} "
                 f"elapsed={elapsed:.1f}s budget={budget_seconds:.1f}s",
                 flush=True,
             )
@@ -377,9 +422,30 @@ def _train(
                     step=step,
                     elapsed_seconds=elapsed,
                     loss=final_loss,
-                    exact_accuracy=accuracy,
+                    exact_accuracy=final_accuracy,
                 )
                 last_metric_step = step
+        if step in checkpoint_steps and checkpoint_callback is not None:
+            checkpoint_callback(
+                step,
+                completed_microbatches,
+                completed_examples,
+            )
+        while (
+            next_time_checkpoint < len(ordered_checkpoint_seconds)
+            and elapsed >= ordered_checkpoint_seconds[next_time_checkpoint]
+        ):
+            if time_checkpoint_callback is not None:
+                time_checkpoint_callback(
+                    ordered_checkpoint_seconds[next_time_checkpoint],
+                    elapsed,
+                    step,
+                    completed_microbatches,
+                    completed_examples,
+                    final_loss,
+                    final_accuracy,
+                )
+            next_time_checkpoint += 1
 
     elapsed = time.monotonic() - started_at
     validate_model_state(raw_model, manifest.model_state, device)
@@ -395,7 +461,15 @@ def _train(
             loss=final_loss,
             exact_accuracy=final_accuracy,
         )
-    return final_loss, completed_steps, elapsed, optimizer_state_elements
+    return (
+        final_loss,
+        final_accuracy,
+        completed_steps,
+        elapsed,
+        optimizer_state_elements,
+        completed_microbatches,
+        completed_examples,
+    )
 
 
 def _evaluate(
@@ -528,6 +602,12 @@ def _run_seed(
     submission_load_seconds: float,
     dataloaders=None,
     metric_recorder: MetricRecorder | None = None,
+    checkpoint_dir: str | Path | None = None,
+    checkpoint_steps: tuple[int, ...] = (),
+    checkpoint_seconds: tuple[float, ...] = (),
+    initial_checkpoint: str | Path | None = None,
+    save_training_state: bool = False,
+    include_train_diagnostic: bool = False,
 ) -> dict:
     _configure_seed(seed, device)
     batch_size, eval_batch_size = _resolve_batch_sizes(submission, manifest)
@@ -557,6 +637,8 @@ def _run_seed(
         manifest.runtime.max_steps,
         submission.max_steps or manifest.runtime.max_steps,
     )
+    gradient_accumulation_steps = submission.gradient_accumulation_steps or 1
+    effective_batch_size = batch_size * gradient_accumulation_steps
 
     started_at = time.monotonic() - submission_load_seconds
     deadline = started_at + budget_seconds
@@ -575,6 +657,36 @@ def _run_seed(
     )
     model = model.to(device=device, dtype=model_dtype)
     _validate_model_interface(model, model_spec)
+    initial_checkpoint_metadata = None
+    if initial_checkpoint is not None:
+        initial_payload = torch.load(
+            initial_checkpoint,
+            map_location="cpu",
+            weights_only=False,
+        )
+        if int(initial_payload["seed"]) != seed:
+            raise ValueError(
+                f"initial checkpoint seed {initial_payload['seed']} != run seed {seed}"
+            )
+        if initial_payload["model_spec"] != asdict(model_spec):
+            raise ValueError("initial checkpoint model_spec does not match this run")
+        model.load_state_dict(initial_payload["model_state_dict"], strict=True)
+        initial_checkpoint_metadata = {
+            "path": str(Path(initial_checkpoint).resolve()),
+            "completed_training_steps": int(
+                initial_payload["completed_training_steps"]
+            ),
+            "completed_training_microbatches": int(
+                initial_payload["completed_training_microbatches"]
+            ),
+            "training_examples_processed": int(
+                initial_payload["training_examples_processed"]
+            ),
+            "optimizer_state_restored": False,
+            "scheduler_state_restored": False,
+            "rng_state_restored": False,
+            "data_cursor_restored": False,
+        }
     state_elements = validate_model_state(model, manifest.model_state, device)
 
     bundle = submission.build_optimizer(
@@ -586,7 +698,147 @@ def _run_seed(
     )
     validate_optimizer(bundle, model, device)
     train_model = _compile_model(model, manifest)
-    final_loss, steps, training_seconds, optimizer_state_elements = _train(
+    periodic_checkpoint_paths: list[str] = []
+    periodic_checkpoint_records: list[dict] = []
+
+    def move_to_cpu(value):
+        if isinstance(value, torch.Tensor):
+            return value.detach().cpu()
+        if isinstance(value, np.ndarray):
+            return torch.from_numpy(value.copy())
+        if isinstance(value, dict):
+            return {key: move_to_cpu(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [move_to_cpu(item) for item in value]
+        if isinstance(value, tuple):
+            return tuple(move_to_cpu(item) for item in value)
+        return value
+
+    def save_checkpoint(
+        path: Path,
+        completed_steps: int,
+        completed_microbatches: int,
+        completed_examples: int,
+        *,
+        checkpoint_kind: str,
+        extension_elapsed_seconds: float,
+        training_loss: float | None,
+        training_accuracy: float | None,
+    ) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+                "seed": seed,
+                "model_spec": asdict(model_spec),
+                "completed_training_steps": completed_steps,
+                "completed_training_microbatches": completed_microbatches,
+                "training_examples_processed": completed_examples,
+                "physical_training_batch_size": batch_size,
+                "effective_training_batch_size": effective_batch_size,
+                "gradient_accumulation_steps": gradient_accumulation_steps,
+                "checkpoint_kind": checkpoint_kind,
+                "extension_elapsed_seconds": extension_elapsed_seconds,
+                "training_loss": training_loss,
+                "training_accuracy": training_accuracy,
+                "initial_checkpoint": initial_checkpoint_metadata,
+                "model_state_dict": {
+                    name: tensor.detach().cpu()
+                    for name, tensor in model.state_dict().items()
+                },
+        }
+        if save_training_state:
+            payload["optimizer_state_dict"] = move_to_cpu(
+                bundle.optimizer.state_dict()
+            )
+            payload["scheduler_state_dict"] = (
+                move_to_cpu(bundle.scheduler.state_dict())
+                if bundle.scheduler is not None
+                else None
+            )
+            payload["python_rng_state"] = random.getstate()
+            payload["numpy_rng_state"] = np.random.get_state()
+            payload["torch_rng_state"] = torch.get_rng_state()
+            payload["cuda_rng_state_all"] = (
+                [state.cpu() for state in torch.cuda.get_rng_state_all()]
+                if device.type == "cuda"
+                else None
+            )
+            payload["training_state_complete"] = True
+        else:
+            payload["training_state_complete"] = False
+        torch.save(payload, path)
+
+    def save_periodic_checkpoint(
+        step: int,
+        completed_microbatches: int,
+        completed_examples: int,
+    ) -> None:
+        if checkpoint_dir is None:
+            return
+        path = Path(checkpoint_dir) / f"seed-{seed}-step-{step}.pt"
+        save_checkpoint(
+            path,
+            step,
+            completed_microbatches,
+            completed_examples,
+            checkpoint_kind="step",
+            extension_elapsed_seconds=time.monotonic() - started_at,
+            training_loss=None,
+            training_accuracy=None,
+        )
+        periodic_checkpoint_paths.append(str(path))
+        print(f"Saved step checkpoint: {path}", flush=True)
+
+    def save_time_checkpoint(
+        requested_seconds: float,
+        actual_seconds: float,
+        step: int,
+        completed_microbatches: int,
+        completed_examples: int,
+        training_loss: float | None,
+        training_accuracy: float | None,
+    ) -> None:
+        if checkpoint_dir is None:
+            return
+        seconds_label = f"{requested_seconds:g}".replace(".", "p")
+        path = Path(checkpoint_dir) / f"seed-{seed}-time-{seconds_label}.pt"
+        save_checkpoint(
+            path,
+            step,
+            completed_microbatches,
+            completed_examples,
+            checkpoint_kind="elapsed_time",
+            extension_elapsed_seconds=actual_seconds,
+            training_loss=training_loss,
+            training_accuracy=training_accuracy,
+        )
+        periodic_checkpoint_paths.append(str(path))
+        periodic_checkpoint_records.append(
+            {
+                "requested_seconds": requested_seconds,
+                "actual_seconds": actual_seconds,
+                "completed_training_steps": step,
+                "completed_training_microbatches": completed_microbatches,
+                "training_examples_processed": completed_examples,
+                "training_loss": training_loss,
+                "training_accuracy": training_accuracy,
+                "checkpoint": str(path),
+            }
+        )
+        print(
+            f"Saved elapsed-time checkpoint: requested={requested_seconds:g}s "
+            f"actual={actual_seconds:.3f}s path={path}",
+            flush=True,
+        )
+
+    (
+        final_loss,
+        final_accuracy,
+        steps,
+        training_seconds,
+        optimizer_state_elements,
+        completed_microbatches,
+        completed_examples,
+    ) = _train(
         raw_model=model,
         train_model=train_model,
         training_loss=submission.training_loss,
@@ -600,8 +852,28 @@ def _run_seed(
         budget_seconds=budget_seconds,
         max_steps=max_steps,
         seed=seed,
+        gradient_accumulation_steps=gradient_accumulation_steps,
         metric_recorder=metric_recorder,
+        checkpoint_steps=frozenset(checkpoint_steps),
+        checkpoint_callback=save_periodic_checkpoint,
+        checkpoint_seconds=checkpoint_seconds,
+        time_checkpoint_callback=save_time_checkpoint,
     )
+
+    checkpoint_path = None
+    if checkpoint_dir is not None:
+        checkpoint_path = Path(checkpoint_dir) / f"seed-{seed}.pt"
+        save_checkpoint(
+            checkpoint_path,
+            steps,
+            completed_microbatches,
+            completed_examples,
+            checkpoint_kind="final",
+            extension_elapsed_seconds=training_seconds,
+            training_loss=final_loss,
+            training_accuracy=final_accuracy,
+        )
+        print(f"Saved final checkpoint: {checkpoint_path}", flush=True)
 
     evaluation = {}
     evaluation_budget_seconds = budget_seconds * EVALUATION_TIME_FRACTION
@@ -664,20 +936,61 @@ def _run_seed(
     )
     evaluation_seconds = time.monotonic() - evaluation_started_at
 
+    train_diagnostic = None
+    if include_train_diagnostic:
+        train_diagnostic_budget_seconds = 30.0
+        diagnostic_started_at = time.monotonic()
+        train_diagnostic = _evaluate(
+            model,
+            _full_evaluation_loader(dataloaders["train"], eval_batch_size),
+            manifest,
+            device,
+            deadline=diagnostic_started_at + train_diagnostic_budget_seconds,
+            budget_seconds=train_diagnostic_budget_seconds,
+        )
+        train_diagnostic["evaluation_seconds"] = (
+            time.monotonic() - diagnostic_started_at
+        )
+        print(
+            f"seed={seed} split=train_diagnostic "
+            f"loss={train_diagnostic['loss']:.6f} "
+            f"exact_accuracy={train_diagnostic['exact_accuracy']:.6f}",
+            flush=True,
+        )
+        if metric_recorder is not None:
+            metric_recorder.record_evaluation(
+                seed=seed,
+                split="train_diagnostic",
+                loss=train_diagnostic["loss"],
+                exact_accuracy=train_diagnostic["exact_accuracy"],
+            )
+
     return {
         "seed": seed,
         "model_state_elements": state_elements,
         "optimizer_state_elements_after_first_step": optimizer_state_elements,
         "final_train_loss": final_loss,
+        "final_train_accuracy": final_accuracy,
         "completed_training_steps": steps,
+        "completed_training_microbatches": completed_microbatches,
+        "training_examples_processed": completed_examples,
         "training_batch_size": batch_size,
+        "physical_training_batch_size": batch_size,
+        "effective_training_batch_size": effective_batch_size,
+        "gradient_accumulation_steps": gradient_accumulation_steps,
         "evaluation_batch_size": eval_batch_size,
         "max_training_steps": max_steps,
         "training_seconds": training_seconds,
         "evaluation_budget_seconds": evaluation_budget_seconds,
         "evaluation_seconds": evaluation_seconds,
         "evaluation": evaluation,
+        "train_diagnostic": train_diagnostic,
         "depth_profile": depth_profile,
+        "checkpoint": str(checkpoint_path) if checkpoint_path is not None else None,
+        "periodic_checkpoints": periodic_checkpoint_paths,
+        "periodic_checkpoint_records": periodic_checkpoint_records,
+        "initial_checkpoint": initial_checkpoint_metadata,
+        "save_training_state": save_training_state,
     }
 
 
@@ -707,6 +1020,12 @@ def run_submission_file(
     manifest_path: str | Path,
     *,
     include_structured_metrics: bool = False,
+    checkpoint_dir: str | Path | None = None,
+    checkpoint_steps: tuple[int, ...] = (),
+    checkpoint_seconds: tuple[float, ...] = (),
+    initial_checkpoint: str | Path | None = None,
+    save_training_state: bool = False,
+    include_train_diagnostic: bool = False,
 ) -> dict:
     manifest = load_manifest(manifest_path)
     device = _resolve_device(manifest)
@@ -731,6 +1050,7 @@ def run_submission_file(
     evaluation_budget_per_seed = budget_per_seed * EVALUATION_TIME_FRACTION
     metric_recorder = MetricRecorder() if include_structured_metrics else None
     batch_size, eval_batch_size = _resolve_batch_sizes(submission, manifest)
+    gradient_accumulation_steps = submission.gradient_accumulation_steps or 1
 
     print(
         json.dumps(
@@ -738,6 +1058,11 @@ def run_submission_file(
                 "manifest": manifest.name,
                 "model_spec": asdict(model_spec),
                 "training_batch_size": batch_size,
+                "physical_training_batch_size": batch_size,
+                "effective_training_batch_size": (
+                    batch_size * gradient_accumulation_steps
+                ),
+                "gradient_accumulation_steps": gradient_accumulation_steps,
                 "evaluation_batch_size": eval_batch_size,
                 "max_training_steps": min(
                     manifest.runtime.max_steps,
@@ -764,6 +1089,12 @@ def run_submission_file(
             submission_load_seconds / len(manifest.runtime.seeds),
             preloaded_dataloaders.get(seed),
             metric_recorder,
+            checkpoint_dir,
+            checkpoint_steps,
+            checkpoint_seconds,
+            initial_checkpoint,
+            save_training_state,
+            include_train_diagnostic,
         )
         for seed in manifest.runtime.seeds
     ]
@@ -829,11 +1160,23 @@ def cli() -> None:
     parser.add_argument("--manifest", required=True)
     parser.add_argument("--submission-file", required=True)
     parser.add_argument("--include-structured-metrics", action="store_true")
+    parser.add_argument("--include-train-diagnostic", action="store_true")
+    parser.add_argument("--checkpoint-dir")
+    parser.add_argument("--checkpoint-steps", nargs="*", type=int, default=())
+    parser.add_argument("--checkpoint-seconds", nargs="*", type=float, default=())
+    parser.add_argument("--initial-checkpoint")
+    parser.add_argument("--save-training-state", action="store_true")
     args = parser.parse_args()
     run_submission_file(
         args.submission_file,
         args.manifest,
         include_structured_metrics=args.include_structured_metrics,
+        checkpoint_dir=args.checkpoint_dir,
+        checkpoint_steps=tuple(args.checkpoint_steps),
+        checkpoint_seconds=tuple(args.checkpoint_seconds),
+        initial_checkpoint=args.initial_checkpoint,
+        save_training_state=args.save_training_state,
+        include_train_diagnostic=args.include_train_diagnostic,
     )
 
 

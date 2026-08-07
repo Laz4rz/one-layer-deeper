@@ -1,0 +1,5 @@
+task	manifest	canvas_length
+m2	benchmark/manifests/h100_medium_m2.json	6
+m3	benchmark/manifests/h100_medium_m3.json	6
+m4	benchmark/manifests/h100_medium_m4.json	8
+m5	benchmark/manifests/h100_medium_m5.json	6

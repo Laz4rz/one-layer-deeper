@@ -1,0 +1,9 @@
+endpoint	variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate	warmup_steps	lr_min_factor	weight_decay	min_loss_weight	time_conditioning	max_steps	training_budget_seconds
+p0	wd003-step1600	2	256	4	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	wd0-step1600	2	256	4	64	64	1	1.291550e-3	0	1.0	0.0	0.1	1	1600	180
+p0	wd01-step1600	2	256	4	64	64	1	1.291550e-3	0	1.0	0.1	0.1	1	1600	180
+p0	wd03-step1600	2	256	4	64	64	1	1.291550e-3	0	1.0	0.3	0.1	1	1600	180
+p0	wd003-step2000	2	256	4	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	2000	180
+p0	wd0-step2000	2	256	4	64	64	1	1.291550e-3	0	1.0	0.0	0.1	1	2000	180
+p0	wd01-step2000	2	256	4	64	64	1	1.291550e-3	0	1.0	0.1	0.1	1	2000	180
+p0	wd03-step2000	2	256	4	64	64	1	1.291550e-3	0	1.0	0.3	0.1	1	2000	180

@@ -1,0 +1,17 @@
+run_id	model_kind	family	variant	width	blocks	recurrence	heads	learning_rate
+dlm_p0_w256_d2_lr3em5	dlm	p0	standard	256	2	0	8	3e-5
+dlm_p0_w256_d2_lr1em4	dlm	p0	standard	256	2	0	8	1e-4
+dlm_p0_w256_d2_lr3em4	dlm	p0	standard	256	2	0	8	3e-4
+dlm_p0_w256_d2_lr1em3	dlm	p0	standard	256	2	0	8	1e-3
+lddm_p0_w256_d2_lr3em5	dlm	p0	loopholing	256	2	0	8	3e-5
+lddm_p0_w256_d2_lr1em4	dlm	p0	loopholing	256	2	0	8	1e-4
+lddm_p0_w256_d2_lr3em4	dlm	p0	loopholing	256	2	0	8	3e-4
+lddm_p0_w256_d2_lr1em3	dlm	p0	loopholing	256	2	0	8	1e-3
+dlm_p1_w256_d2_lr3em5	dlm	p1	standard	256	2	0	8	3e-5
+dlm_p1_w256_d2_lr1em4	dlm	p1	standard	256	2	0	8	1e-4
+dlm_p1_w256_d2_lr3em4	dlm	p1	standard	256	2	0	8	3e-4
+dlm_p1_w256_d2_lr1em3	dlm	p1	standard	256	2	0	8	1e-3
+lddm_p1_w256_d2_lr3em5	dlm	p1	loopholing	256	2	0	8	3e-5
+lddm_p1_w256_d2_lr1em4	dlm	p1	loopholing	256	2	0	8	1e-4
+lddm_p1_w256_d2_lr3em4	dlm	p1	loopholing	256	2	0	8	3e-4
+lddm_p1_w256_d2_lr1em3	dlm	p1	loopholing	256	2	0	8	1e-3

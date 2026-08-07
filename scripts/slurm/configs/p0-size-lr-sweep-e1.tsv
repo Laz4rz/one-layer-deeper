@@ -1,0 +1,16 @@
+# run_id	model_size	num_blocks	d_model	num_heads	model_parameters	learning_rate
+p0-s-lr2p1e-4-e1	S	2	128	2	681492	2.1e-4
+p0-s-lr4p2e-4-e1	S	2	128	2	681492	4.2e-4
+p0-s-lr8p5e-4-e1	S	2	128	2	681492	8.5e-4
+p0-m-lr1p5e-4-e1	M	4	256	4	4071476	1.5e-4
+p0-m-lr3p0e-4-e1	M	4	256	4	4071476	3.0e-4
+p0-m-lr6p0e-4-e1	M	4	256	4	4071476	6.0e-4
+p0-l-lr1p2e-4-e1	L	6	384	6	12581460	1.2e-4
+p0-l-lr2p45e-4-e1	L	6	384	6	12581460	2.45e-4
+p0-l-lr4p9e-4-e1	L	6	384	6	12581460	4.9e-4
+p0-xl-lr1p1e-4-e1	XL	8	512	8	28567412	1.1e-4
+p0-xl-lr2p1e-4-e1	XL	8	512	8	28567412	2.1e-4
+p0-xl-lr4p2e-4-e1	XL	8	512	8	28567412	4.2e-4
+p0-xxl-lr0p87e-4-e1	XXL	12	768	12	92411444	0.87e-4
+p0-xxl-lr1p73e-4-e1	XXL	12	768	12	92411444	1.73e-4
+p0-xxl-lr3p46e-4-e1	XXL	12	768	12	92411444	3.46e-4

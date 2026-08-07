@@ -41,7 +41,12 @@ def validate_submission(submission: Submission) -> None:
         raise ValueError(
             "submission cannot define both training_loss and token_training_loss"
         )
-    for name in ("batch_size", "eval_batch_size", "max_steps"):
+    for name in (
+        "batch_size",
+        "eval_batch_size",
+        "max_steps",
+        "gradient_accumulation_steps",
+    ):
         value = getattr(submission, name)
         if value is not None and (type(value) is not int or value < 1):
             raise ValueError(f"submission {name} must be a positive integer when provided")

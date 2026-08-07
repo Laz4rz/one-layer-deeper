@@ -1,0 +1,86 @@
+question	role	root	exists	slurm_job_id	array_exit_status_files	array_nonzero_or_invalid	worker_exit_status_files	worker_nonzero_or_invalid	wrapper_status_warning	checkpoint_files	result_json_files	offline_wandb_runs	log_files	checksum_entries	checksum_missing_paths	audit_ok
+2026-08-03 — Provided AdamW baseline matrix	journal	vanilla-20260803-221946	True	17930	0	0	0	0	False	0	0	0	5	0	0	False
+2026-08-03 — Provided AdamW baseline matrix	journal	vanilla-20260803-224459	True	17931	0	0	10	0	False	0	10	0	33	0	0	False
+2026-08-03 — Post-run W&B scaffolding	journal	wandb-baseline-20260803-231158	True	17963	0	0	10	0	False	0	10	0	23	0	0	False
+2026-08-04 — PDiff GIDD adaptation, e1 verification	journal	diffusion-gidd-e1-20260804-001715	True	18020	0	0	1	1	False	0	0	0	4	0	0	False
+2026-08-04 — PDiff GIDD adaptation, e1 verification	journal	diffusion-gidd-e1-20260804-003659	True	18064	0	0	1	0	False	0	1	0	5	0	0	False
+2026-08-04 — Uniform constant-pi GIDD, e1 comparison	journal	diffusion-gidd-uniform-e1-20260804-011415	True	18096	0	0	1	0	False	0	1	0	5	0	0	False
+2026-08-04 — E1 bounded-canvas p0/p1 rerun	journal	diffusion-gidd-e1-canvas4-20260804	True	18111	0	0	1	0	False	1	1	0	5	0	0	False
+2026-08-04 — E1 bounded-canvas p0/p1 rerun	journal	diffusion-gidd-uniform-e1-canvas4-20260804	True	18112	0	0	1	0	False	1	1	0	5	0	0	False
+2026-08-04 — Vanilla adaptive inference-step saturation	journal	adaptive-step-sweep-e1-20260804	True	18116	0	0	2	0	False	2	2	0	5	8	0	True
+2026-08-04 — Corrected 30-step warm-up, p0/p1 rerun	journal	diffusion-gidd-e1-canvas4-warmup30-20260804	True	18122	0	0	1	0	False	1	1	0	5	0	0	False
+2026-08-04 — Corrected 30-step warm-up, p0/p1 rerun	journal	diffusion-gidd-uniform-e1-canvas4-warmup30-20260804	True	18124	0	0	1	0	False	1	1	0	5	0	0	False
+2026-08-04 — Time-conditioned p1 warm-up comparison and saturation	journal	timecond-p1-warmups-and-saturation-e1-20260804	True	18126	0	0	3	0	False	2	4	0	9	9	0	True
+2026-08-04 — Masked-p0 model-size and constant-LR screen	journal	p0-size-lr-sweep-e1-20260804	True	18128	0	0	16	0	False	15	15	0	33	35	0	True
+2026-08-04 — Complete-output masked sampler matrix	journal	masked-sampler-matrix-s-e1-20260804	True	18132	0	0	6	0	False	1	5	0	8	9	0	True
+2026-08-04 — Cartesian depth, width, batch, and LR screen	journal	p0-arch-batch-lr-grid-e1-20260804-052559	True	18175	45	0	360	0	False	360	360	0	855	772	0	True
+2026-08-04 — Prediction-level audit of the flat sweep	journal	p0-prediction-audit-e1-20260804-061212	True	18223	0	0	5	0	False	0	4	0	7	8	0	True
+2026-08-04 — Proper paired evaluation of the 360-cell grid	journal	p0-proper-eval-grid-e1-20260804-063200	True	18224	45	0	360	0	False	0	361	0	855	1131	0	True
+2026-08-04 — Per-example accuracy replay and failure decomposition	journal	p0-accuracy-audit-grid-e1-20260804-072517	True	18273	45	0	360	0	False	0	362	0	855	1131	0	True
+2026-08-05 — Time-conditioned uniform-p1 architecture, batch, and LR screen	journal	p1-arch-batch-lr-grid-e1-20260805-053951	True	18584	45	0	360	0	False	360	360	360	855	772	0	True
+2026-08-05 — Paired stochastic sampling and proper GIDD replay for p1	journal	p1-paired-eval-grid-e1-20260805-060015	True	18631	45	0	360	0	False	0	360	360	855	1131	0	True
+2026-08-05 — Paired inference-budget saturation of selected p1 checkpoints	journal	p1-paired-saturation-e1-20260805-062658	True	18678	0	0	1	1	False	3	0	0	3	18	0	False
+2026-08-05 — Paired inference-budget saturation of selected p1 checkpoints	journal	p1-paired-saturation-e1-20260805-062800	True	18679	0	0	4	0	False	3	3	3	6	18	0	True
+2026-08-05 — Replicated E1 optimization screen	journal	e1-replicated-screen-20260805-063555	True	18680	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Replicated E1 optimization screen	journal	e1-replicated-screen-seed-blocked-20260805	True	18684	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Replicated E1 optimization screen	journal	e1-replicated-eval-20260805-064223	True	18688	4	0	32	0	False	32	33	32	76	169	0	True
+2026-08-05 — Matched E1 training-time scaling beyond the competition budget	journal	e1-training-time-scaling-20260805-064601	True	18692	4	0	24	0	False	24	24	24	60	82	0	True
+2026-08-05 — Matched E1 training-time scaling beyond the competition budget	journal	e1-training-time-eval-20260805-0702	True	18696	4	0	24	0	False	24	26	24	60	129	0	True
+2026-08-05 — E1 unique-training-data learning curve	journal	e1-data-size-scaling-20260805-0705	True	18700	4	4	32	12	False	20	20	20	64	182	0	False
+2026-08-05 — E1 unique-training-data learning curve	journal	e1-data-size-scaling-balanced-20260805-0708	True	18704	4	0	32	0	False	32	32	32	76	182	0	True
+2026-08-05 — E1 unique-training-data learning curve	journal	e1-data-size-eval-balanced-20260805-0708	True	18708	4	0	32	0	False	32	33	32	76	169	0	True
+2026-08-05 — Transfer of replicated E1 configurations to harder tasks	journal	transfer-task-screen-20260805-0711	True	18712	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Transfer of replicated E1 configurations to harder tasks	journal	transfer-task-eval-20260805-0720	True	18717	4	0	32	0	False	32	33	32	76	169	0	True
+2026-08-05 — Replicated E1 objective and regularization ablations	journal	e1-regularization-screen-20260805-0726	True	18723	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Replicated E1 objective and regularization ablations	journal	e1-regularization-eval-20260805-0726	True	18727	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — M1 capacity and lower-LR follow-up	journal	m1-architecture-lr-screen-20260805-0730	True	18731	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — M1 capacity and lower-LR follow-up	journal	m1-architecture-lr-eval-20260805-0810	True	18735	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — M1 p1 XL learning-rate by training-time follow-up	journal	m1-p1-lr-time-scaling-20260805-0820	True	18739	4	0	24	0	False	24	24	24	60	82	0	True
+2026-08-05 — M1 p1 XL learning-rate by training-time follow-up	journal	m1-p1-lr-time-eval-20260805-0847	True	18745	4	0	24	0	False	24	26	24	60	129	0	True
+2026-08-05 — M1 p1 architecture/LR refinement at competition budget	journal	m1-p1-architecture-lr-refinement-20260805-0950	True	18781	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — M1 p1 architecture/LR refinement at competition budget	journal	m1-p1-architecture-lr-refinement-eval-20260805-1002	True	18785	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Out-of-competition M1 x-disjoint diagnostic	journal	m1-p1-x-disjoint-architecture-lr-20260805-0856	True	18749	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Out-of-competition M1 x-disjoint diagnostic	journal	m1-p1-x-disjoint-architecture-lr-eval-20260805-0907	True	18753	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — M1 p1 batch-size/LR refinement	journal	m1-p1-batch-lr-refinement-20260805-1021	True	18789	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — M1 p1 batch-size/LR refinement	journal	m1-p1-batch-lr-refinement-eval-20260805-1035	True	18793	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — E5 training-time scaling beyond its competition budget	journal	e5-training-time-scaling-20260805-0923	True	18765	4	0	24	0	False	24	24	24	60	82	0	True
+2026-08-05 — E5 training-time scaling beyond its competition budget	journal	e5-training-time-eval-20260805-0940	True	18769	4	0	24	0	False	24	26	24	60	129	0	True
+2026-08-05 — Out-of-competition E1 cross-task data augmentation	journal	e1-cross-task-augmentation-20260805-0943	True	18773	4	0	32	0	False	32	32	32	76	182	0	True
+2026-08-05 — Out-of-competition E1 cross-task data augmentation	journal	e1-cross-task-augmentation-eval-20260805-0945	True	18777	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — P0 time-conditioning and weight-decay interaction	journal	e1-p0-time-weight-decay-screen-20260805-0917	True	18757	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — P0 time-conditioning and weight-decay interaction	journal	e1-p0-time-weight-decay-eval-20260805-0919	True	18761	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Compute-matched p1 cross-task data/time trajectories	journal	e1-cross-task-compute-matched-20260805-1041	True	18797	4	0	32	0	False	32	32	32	76	143	0	True
+2026-08-05 — Compute-matched p1 cross-task data/time trajectories	journal	e1-cross-task-compute-matched-eval-20260805-1114	True	18801	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Fresh-seed fixed-step p0 weight-decay replication	journal	e1-p0-fixed-step-weight-decay-20260805-1118	True	18805	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Fresh-seed fixed-step p0 weight-decay replication	journal	e1-p0-fixed-step-weight-decay-eval-20260805-1120	True	18811	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Fixed-step related-data transfer to harder E2	journal	e2-p1-cross-task-fixed-step-20260805-1124	True	18815	4	0	32	0	False	32	32	32	76	143	0	True
+2026-08-05 — Fixed-step related-data transfer to harder E2	journal	e2-p1-cross-task-fixed-step-eval-20260805-1127	True	18823	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Mixed-data p1 LR and fit-transition refinement	journal	e1-p1-mixed-fit-transition-20260805-113425	True	18830	4	0	32	0	False	32	32	32	76	124	0	True
+2026-08-05 — Mixed-data p1 LR and fit-transition refinement	journal	e1-p1-mixed-fit-transition-eval-20260805-1138	True	18836	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Mixed-data p1 fixed-step architecture scaling	journal	e1-p1-mixed-fixed-step-architecture-20260805-114404	True	18840	5	0	36	0	False	36	36	36	87	137	0	True
+2026-08-05 — Mixed-data p1 fixed-step architecture scaling	journal	e1-p1-mixed-fixed-step-architecture-eval-20260805-1151	True	18848	5	0	36	0	False	36	38	36	87	190	0	True
+2026-08-05 — Mixed-data 2x128 delayed fit transition	journal	e1-p1-mixed-small-fit-transition-20260805-115255	True	18853	4	0	32	0	False	32	32	32	76	124	0	True
+2026-08-05 — Mixed-data 2x128 delayed fit transition	journal	e1-p1-mixed-small-fit-transition-eval-20260805-1203	True	18857	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — Replicated winner inference-budget saturation	journal	p1-selected-saturation-e1-20260805-120538	True	18861	2	0	12	0	False	12	14	12	18	57	0	True
+2026-08-05 — Time-conditioned p0 fixed-step architecture scaling	journal	e1-p0-fixed-step-architecture-20260805-121212	True	18863	4	0	32	0	False	32	32	32	76	106	0	True
+2026-08-05 — Time-conditioned p0 fixed-step architecture scaling	journal	e1-p0-fixed-step-architecture-eval-20260805-1215	True	18867	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — P1 related-task support breadth at fixed compute	journal	e1-p1-support-breadth-20260805-122048	True	18871	4	0	32	0	False	32	32	32	76	162	0	True
+2026-08-05 — P1 related-task support breadth at fixed compute	journal	e1-p1-support-breadth-eval-20260805-1226	True	18875	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — P1 support-source isolation at fixed E1 exposure	journal	e1-p1-support-source-isolation-20260805-123334	True	18879	4	0	24	0	False	24	24	24	60	138	0	True
+2026-08-05 — P1 support-source isolation at fixed E1 exposure	journal	e1-p1-support-source-isolation-eval-20260805-123520	True	18883	4	0	24	0	False	24	26	24	60	129	0	True
+2026-08-05 — P1 E1+E2 low-LR clean-frontier refinement	journal	e1-p1-mixed-lr-refinement-20260805-123921	True	18887	4	0	32	0	False	32	32	32	76	124	0	True
+2026-08-05 — P1 E1+E2 low-LR clean-frontier refinement	journal	e1-p1-mixed-lr-refinement-eval-20260805-124203	True	18891	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — P1 E1+E2 final LR/step-knee interpolation	journal	e1-p1-mixed-lr-step-knee-20260805-124502	True	18895	4	0	24	0	False	24	24	24	60	100	0	True
+2026-08-05 — P1 E1+E2 final LR/step-knee interpolation	journal	e1-p1-mixed-lr-step-knee-eval-20260805-124702	True	18899	4	0	24	0	False	24	26	24	60	129	0	True
+2026-08-05 — Final E1 competition-budget head-to-head	journal	e1-final-competition-validation-20260805-125624	True	18903	4	4	8	0	True	8	8	8	28	34	0	True
+2026-08-05 — Final E1 competition-budget head-to-head	journal	e1-final-competition-validation-eval-20260805-125902	True	18907	4	0	8	0	False	8	10	8	28	49	0	True
+2026-08-05 — Final E1 endpoint variance confirmation	journal	e1-final-competition-confirmation-20260805-130132	True	18911	4	4	8	0	True	8	8	8	28	34	0	True
+2026-08-05 — Final E1 endpoint variance confirmation	journal	e1-final-competition-confirmation-eval-20260805-130304	True	18915	4	0	8	0	False	8	14	8	28	49	0	True
+2026-08-05 — E1 answer-length resampling response curve	journal	e1-length-resampling-20260805-1320	True		0	0	0	0	False	0	0	0	0	0	0	False
+2026-08-05 — E1 answer-length resampling response curve	journal	e1-length-resampling-20260805-1323	True	18919	4	0	32	0	False	32	32	32	76	182	0	True
+2026-08-05 — E1 answer-length resampling response curve	journal	e1-length-resampling-eval-20260805-1320	True	18923	4	0	32	0	False	32	34	32	76	169	0	True
+2026-08-05 — P1 mild length-resampling confirmation	journal	e1-p1-length-resampling-confirmation-20260805-1330	True	18927	4	0	8	0	False	8	8	8	28	110	0	True
+2026-08-05 — P1 mild length-resampling confirmation	journal	e1-p1-length-resampling-confirmation-eval-20260805-1335	True	18931	4	0	8	0	False	8	11	8	28	49	0	True
+2026-08-05 — P1 mild inference-budget saturation	journal	p1-mild-length-saturation-e1-20260805-1345	True	18935	1	0	8	0	False	8	10	8	11	40	0	True
+2026-08-05 — Cycle-aware p1 length tempering	journal	e1-p1-cycle-aware-length-20260805-1410	True	18940	4	0	12	0	False	12	12	12	36	141	0	True
+2026-08-05 — Cycle-aware p1 length tempering	journal	e1-p1-cycle-aware-length-eval-20260805-1415	True	18944	4	0	12	0	False	12	14	12	36	69	0	True

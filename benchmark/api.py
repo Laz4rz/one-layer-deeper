@@ -109,3 +109,4 @@ class Submission:
     max_steps: int | None = None
     eval_batch_size: int | None = None
     token_training_loss: Callable[[TokenLossBatch], torch.Tensor] | None = None
+    gradient_accumulation_steps: int | None = None

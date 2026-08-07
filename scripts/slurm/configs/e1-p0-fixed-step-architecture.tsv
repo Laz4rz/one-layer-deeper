@@ -1,0 +1,9 @@
+endpoint	variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate	warmup_steps	lr_min_factor	weight_decay	min_loss_weight	time_conditioning	max_steps	training_budget_seconds
+p0	d2-w128-step1600	2	128	2	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d2-w256-step1600	2	256	4	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d2-w512-step1600	2	512	8	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d4-w128-step1600	4	128	2	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d4-w256-step1600	4	256	4	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d4-w512-step1600	4	512	8	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d8-w128-step1600	8	128	2	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180
+p0	d8-w256-step1600	8	256	4	64	64	1	1.291550e-3	0	1.0	0.03	0.1	1	1600	180

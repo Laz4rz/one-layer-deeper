@@ -1,0 +1,19 @@
+task	method	seed	train_accuracy	heldout_accuracy	selection_note
+e1	Direct recurrent	17	1.0	0.023333333333333334	Stage C finalist; final checkpoint; native recurrence
+e1	Direct recurrent	31	1.0	0.03833333333333334	Stage C finalist; final checkpoint; native recurrence
+e1	Direct recurrent	53	1.0	0.04166666666666667	Stage C finalist; final checkpoint; native recurrence
+e1	Masked p0	17	0.35833333333333334	0.058333333333333334	Grid-selected masked-p0; depth=8; width=768; lr=0.0004641589
+e1	Masked p0	31	0.38666666666666666	0.03333333333333333	Grid-selected masked-p0; depth=8; width=768; lr=0.0004641589
+e1	Masked p0	53	0.3566666666666667	0.05666666666666667	Grid-selected masked-p0; depth=8; width=768; lr=0.0004641589
+e1	Uniform p1	17	0.470625	0.037083333333333336	Grid-selected uniform-p1; depth=12; width=512; lr=0.0004641589
+e1	Uniform p1	31	0.5529166666666667	0.04229166666666667	Grid-selected uniform-p1; depth=12; width=512; lr=0.0004641589
+e1	Uniform p1	53	0.7397916666666666	0.040625	Grid-selected uniform-p1; depth=12; width=512; lr=0.0004641589
+e3	Direct recurrent	17	0.9990625	0.005625	Stage C finalist; final checkpoint; native recurrence
+e3	Direct recurrent	31	0.9946875	0.00625	Stage C finalist; final checkpoint; native recurrence
+e3	Direct recurrent	53	0.999375	0.005625	Stage C finalist; final checkpoint; native recurrence
+e3	Masked p0	17	0.0046875	0.004375	Grid-selected masked-p0; depth=12; width=768; lr=5.994843e-05
+e3	Masked p0	31	0.0078125	0.004375	Grid-selected masked-p0; depth=12; width=768; lr=5.994843e-05
+e3	Masked p0	53	0.005625	0.00625	Grid-selected masked-p0; depth=12; width=768; lr=5.994843e-05
+e3	Uniform p1	17	0.80359375	0.00765625	Grid-selected uniform-p1; depth=12; width=512; lr=0.0004641589
+e3	Uniform p1	31	0.7208593750000001	0.009453125	Grid-selected uniform-p1; depth=12; width=512; lr=0.0004641589
+e3	Uniform p1	53	0.75703125	0.0072656249999999995	Grid-selected uniform-p1; depth=12; width=512; lr=0.0004641589

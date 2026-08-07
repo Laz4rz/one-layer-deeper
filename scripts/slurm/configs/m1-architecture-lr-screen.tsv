@@ -1,0 +1,9 @@
+endpoint	variant	depth	width	heads	physical_batch	effective_batch	accumulation	learning_rate
+p0	control	2	256	4	64	64	1	1.291550e-3
+p0	d4-w256	4	256	4	64	64	1	1.291550e-3
+p0	d8-w512	8	512	8	64	64	1	1.291550e-3
+p0	d8-w512-low-lr	8	512	8	64	64	1	1.668101e-4
+p1	control	4	128	2	512	512	1	1.291550e-3
+p1	d4-w256	4	256	4	512	512	1	1.291550e-3
+p1	d8-w512	8	512	8	512	512	1	1.291550e-3
+p1	d8-w512-low-lr	8	512	8	512	512	1	1.668101e-4

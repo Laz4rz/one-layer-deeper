@@ -1,0 +1,797 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1220" viewBox="0 0 1500 1220">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#222}.cell{stroke:#FFF;stroke-width:.8}.best{fill:none;stroke:#111;stroke-width:2.2}</style>
+<text x="55.00" y="43.00" font-size="25" font-weight="700">Held-out-accuracy landscape across architecture and learning rate</text>
+<text x="55.00" y="72.00" font-size="14" fill="#555">Equal-weight test/OOD strict exact accuracy; outlined cells are panel maxima selected from 85 configurations</text>
+<text x="55.00" y="96.00" font-size="12" fill="#666">Rows are ordered by parameter count; every tile is a three-seed mean (n=3) and prints its exact value</text>
+<text x="55.00" y="117.00" font-size="12" fill="#666">Color domains are shared between p0/p1 within each task, but differ between E1 and E3</text>
+<text x="55.00" y="146.00" font-size="16" font-weight="700">E1 · masked-p0</text>
+<text x="715.00" y="146.00" font-size="11" fill="#666" text-anchor="end">0.00%–4.94%; higher is better</text>
+<text x="280.00" y="180.00" font-size="11" text-anchor="middle">5.99e-5</text>
+<text x="370.00" y="180.00" font-size="11" text-anchor="middle">1.67e-4</text>
+<text x="460.00" y="180.00" font-size="11" text-anchor="middle">4.64e-4</text>
+<text x="550.00" y="180.00" font-size="11" text-anchor="middle">1.29e-3</text>
+<text x="640.00" y="180.00" font-size="11" text-anchor="middle">3.59e-3</text>
+<text x="460.00" y="162.00" font-size="10" fill="#666" text-anchor="middle">learning rate</text>
+<text x="227.00" y="203.64" font-size="10" text-anchor="end">2×128 · 0.68M</text>
+<rect x="235.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#5D8E83"/>
+<text x="280.00" y="203.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.61%</text>
+<rect x="325.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#5A8D81"/>
+<text x="370.00" y="203.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.67%</text>
+<rect x="415.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#82A79C"/>
+<text x="460.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">2.72%</text>
+<rect x="505.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#5D8E83"/>
+<text x="550.00" y="203.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.61%</text>
+<rect x="595.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#DFE3DC"/>
+<text x="640.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">0.50%</text>
+<text x="227.00" y="226.64" font-size="10" text-anchor="end">4×128 · 1.27M</text>
+<rect x="235.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#9CB7AE"/>
+<text x="280.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">2.11%</text>
+<rect x="325.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#A3BCB3"/>
+<text x="370.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">1.94%</text>
+<rect x="415.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#99B6AC"/>
+<text x="460.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">2.17%</text>
+<rect x="505.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#588B80"/>
+<text x="550.00" y="226.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.72%</text>
+<rect x="595.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#C5D3CA"/>
+<text x="640.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">1.11%</text>
+<text x="227.00" y="249.64" font-size="10" text-anchor="end">2×256 · 2.10M</text>
+<rect x="235.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#B8CAC1"/>
+<text x="280.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">1.44%</text>
+<rect x="325.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#80A59B"/>
+<text x="370.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">2.78%</text>
+<rect x="415.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#5A8D81"/>
+<text x="460.00" y="249.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.67%</text>
+<rect x="505.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#95B3A9"/>
+<text x="550.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">2.28%</text>
+<rect x="595.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#EFEEE7"/>
+<text x="640.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">0.11%</text>
+<text x="227.00" y="272.64" font-size="10" text-anchor="end">8×128 · 2.46M</text>
+<rect x="235.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#80A59B"/>
+<text x="280.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">2.78%</text>
+<rect x="325.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#488175"/>
+<text x="370.00" y="272.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.11%</text>
+<rect x="415.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#84A89E"/>
+<text x="460.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">2.67%</text>
+<rect x="505.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#8EAEA4"/>
+<text x="550.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">2.44%</text>
+<rect x="595.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#D8DFD7"/>
+<text x="640.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">0.67%</text>
+<text x="227.00" y="295.64" font-size="10" text-anchor="end">12×128 · 3.65M</text>
+<rect x="235.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#90B0A6"/>
+<text x="280.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">2.39%</text>
+<rect x="325.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#467F73"/>
+<text x="370.00" y="295.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.17%</text>
+<rect x="415.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#6F9B90"/>
+<text x="460.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">3.17%</text>
+<rect x="505.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#89ABA1"/>
+<text x="550.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">2.56%</text>
+<rect x="595.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#DAE0D9"/>
+<text x="640.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">0.61%</text>
+<text x="227.00" y="318.64" font-size="10" text-anchor="end">4×256 · 4.07M</text>
+<rect x="235.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#AEC3BA"/>
+<text x="280.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">1.67%</text>
+<rect x="325.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#9EB9AF"/>
+<text x="370.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">2.06%</text>
+<rect x="415.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#A7BFB6"/>
+<text x="460.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">1.83%</text>
+<rect x="505.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#8EAEA4"/>
+<text x="550.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">2.44%</text>
+<rect x="595.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="640.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">0.56%</text>
+<text x="227.00" y="341.64" font-size="10" text-anchor="end">2×512 · 7.29M</text>
+<rect x="235.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#5F9085"/>
+<text x="280.00" y="341.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.56%</text>
+<rect x="325.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#729C91"/>
+<text x="370.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">3.11%</text>
+<rect x="415.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#7DA499"/>
+<text x="460.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">2.83%</text>
+<rect x="505.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="550.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="595.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#E6E8E0"/>
+<text x="640.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<text x="227.00" y="364.64" font-size="10" text-anchor="end">8×256 · 8.02M</text>
+<rect x="235.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#9EB9AF"/>
+<text x="280.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">2.06%</text>
+<rect x="325.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#8BADA3"/>
+<text x="370.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">2.50%</text>
+<rect x="415.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="460.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="505.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#6B988D"/>
+<text x="550.00" y="364.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.28%</text>
+<rect x="595.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#F4F1EA"/>
+<text x="640.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">0.00%</text>
+<text x="227.00" y="387.64" font-size="10" text-anchor="end">12×256 · 11.96M</text>
+<rect x="235.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#ACC2B9"/>
+<text x="280.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">1.72%</text>
+<rect x="325.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#87AAA0"/>
+<text x="370.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">2.61%</text>
+<rect x="415.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#82A79C"/>
+<text x="460.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">2.72%</text>
+<rect x="505.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#317265"/>
+<text x="550.00" y="387.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.67%</text>
+<rect x="595.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#E8E9E2"/>
+<text x="640.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">0.28%</text>
+<text x="227.00" y="410.64" font-size="10" text-anchor="end">4×512 · 14.38M</text>
+<rect x="235.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="280.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="325.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#51877B"/>
+<text x="370.00" y="410.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.89%</text>
+<rect x="415.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#6B988D"/>
+<text x="460.00" y="410.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.28%</text>
+<rect x="505.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#B3C7BE"/>
+<text x="550.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">1.56%</text>
+<rect x="595.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="640.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">0.56%</text>
+<text x="227.00" y="433.64" font-size="10" text-anchor="end">2×768 · 15.63M</text>
+<rect x="235.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#6B988D"/>
+<text x="280.00" y="433.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.28%</text>
+<rect x="325.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="370.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="415.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#6F9B90"/>
+<text x="460.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">3.17%</text>
+<rect x="505.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#A3BCB3"/>
+<text x="550.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">1.94%</text>
+<rect x="595.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#E4E6DF"/>
+<text x="640.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">0.39%</text>
+<text x="227.00" y="456.64" font-size="10" text-anchor="end">8×512 · 28.57M</text>
+<rect x="235.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#92B1A7"/>
+<text x="280.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">2.33%</text>
+<rect x="325.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#6D998E"/>
+<text x="370.00" y="456.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.22%</text>
+<rect x="415.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#9CB7AE"/>
+<text x="460.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">2.11%</text>
+<rect x="505.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#C3D1C9"/>
+<text x="550.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">1.17%</text>
+<rect x="595.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#F4F1EA"/>
+<text x="640.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">0.00%</text>
+<text x="227.00" y="479.64" font-size="10" text-anchor="end">4×768 · 30.99M</text>
+<rect x="235.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#4D8478"/>
+<text x="280.00" y="479.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.00%</text>
+<rect x="325.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#588B80"/>
+<text x="370.00" y="479.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.72%</text>
+<rect x="415.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#68968B"/>
+<text x="460.00" y="479.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.33%</text>
+<rect x="505.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#EFEEE7"/>
+<text x="550.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.11%</text>
+<rect x="595.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#EDECE5"/>
+<text x="640.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<text x="227.00" y="502.64" font-size="10" text-anchor="end">12×512 · 42.75M</text>
+<rect x="235.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="280.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="325.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#4D8478"/>
+<text x="370.00" y="502.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.00%</text>
+<rect x="415.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#97B4AB"/>
+<text x="460.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">2.22%</text>
+<rect x="505.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="550.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.94%</text>
+<rect x="595.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#EBEBE4"/>
+<text x="640.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.22%</text>
+<text x="227.00" y="525.64" font-size="10" text-anchor="end">8×768 · 61.70M</text>
+<rect x="235.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#4A8276"/>
+<text x="280.00" y="525.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.06%</text>
+<rect x="325.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#769F94"/>
+<text x="370.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">3.00%</text>
+<rect x="415.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#256A5D"/>
+<text x="460.00" y="525.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.94%</text>
+<rect x="416.00" y="511.00" width="88.00" height="21.00" class="best"/>
+<rect x="505.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#EBEBE4"/>
+<text x="550.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.22%</text>
+<rect x="595.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#D8DFD7"/>
+<text x="640.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.67%</text>
+<text x="227.00" y="548.64" font-size="10" text-anchor="end">12×768 · 92.41M</text>
+<rect x="235.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#8BADA3"/>
+<text x="280.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">2.50%</text>
+<rect x="325.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#417C70"/>
+<text x="370.00" y="548.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.28%</text>
+<rect x="415.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#4D8478"/>
+<text x="460.00" y="548.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.00%</text>
+<rect x="505.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#F4F1EA"/>
+<text x="550.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">0.00%</text>
+<rect x="595.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#B1C5BC"/>
+<text x="640.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">1.61%</text>
+<text x="227.00" y="571.64" font-size="10" text-anchor="end">16×1024 · 214M</text>
+<rect x="235.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#5D8E83"/>
+<text x="280.00" y="571.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.61%</text>
+<rect x="325.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#51877B"/>
+<text x="370.00" y="571.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.89%</text>
+<rect x="415.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#6F9B90"/>
+<text x="460.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">3.17%</text>
+<rect x="505.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#E8E9E2"/>
+<text x="550.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">0.28%</text>
+<rect x="595.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#99B6AC"/>
+<text x="640.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">2.17%</text>
+<text x="235.00" y="612.00" font-size="11" font-weight="700">outlined optimum: 8×768, lr 4.64e-4, 4.944%</text>
+<text x="790.00" y="146.00" font-size="16" font-weight="700">E3 · masked-p0</text>
+<text x="1450.00" y="146.00" font-size="11" fill="#666" text-anchor="end">0.06%–0.81%; higher is better</text>
+<text x="1015.00" y="180.00" font-size="11" text-anchor="middle">5.99e-5</text>
+<text x="1105.00" y="180.00" font-size="11" text-anchor="middle">1.67e-4</text>
+<text x="1195.00" y="180.00" font-size="11" text-anchor="middle">4.64e-4</text>
+<text x="1285.00" y="180.00" font-size="11" text-anchor="middle">1.29e-3</text>
+<text x="1375.00" y="180.00" font-size="11" text-anchor="middle">3.59e-3</text>
+<text x="1195.00" y="162.00" font-size="10" fill="#666" text-anchor="middle">learning rate</text>
+<text x="962.00" y="203.64" font-size="10" text-anchor="end">2×128 · 0.68M</text>
+<rect x="970.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1015.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1060.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1105.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1150.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1195.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1240.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#E3E6DE"/>
+<text x="1285.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<rect x="1330.00" y="188.00" width="90.00" height="23.00" class="cell" fill="#E8EAE2"/>
+<text x="1375.00" y="203.64" font-size="9" fill="#222222" text-anchor="middle">0.10%</text>
+<text x="962.00" y="226.64" font-size="10" text-anchor="end">4×128 · 1.27M</text>
+<rect x="970.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1015.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1060.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1105.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<rect x="1150.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#A4BCB3"/>
+<text x="1195.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">0.35%</text>
+<rect x="1240.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1285.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1330.00" y="211.00" width="90.00" height="23.00" class="cell" fill="#D2DAD2"/>
+<text x="1375.00" y="226.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<text x="962.00" y="249.64" font-size="10" text-anchor="end">2×256 · 2.10M</text>
+<rect x="970.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#BACCC3"/>
+<text x="1015.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<rect x="1060.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#A4BCB3"/>
+<text x="1105.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">0.35%</text>
+<rect x="1150.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#C0CFC7"/>
+<text x="1195.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">0.25%</text>
+<rect x="1240.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1285.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1330.00" y="234.00" width="90.00" height="23.00" class="cell" fill="#BACCC3"/>
+<text x="1375.00" y="249.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<text x="962.00" y="272.64" font-size="10" text-anchor="end">8×128 · 2.46M</text>
+<rect x="970.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1015.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1060.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1105.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1150.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1195.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<rect x="1240.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1285.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<rect x="1330.00" y="257.00" width="90.00" height="23.00" class="cell" fill="#F4F1EA"/>
+<text x="1375.00" y="272.64" font-size="9" fill="#222222" text-anchor="middle">0.06%</text>
+<text x="962.00" y="295.64" font-size="10" text-anchor="end">12×128 · 3.65M</text>
+<rect x="970.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1015.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1060.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#B5C8BF"/>
+<text x="1105.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">0.29%</text>
+<rect x="1150.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1195.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1240.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#E3E6DE"/>
+<text x="1285.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<rect x="1330.00" y="280.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1375.00" y="295.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<text x="962.00" y="318.64" font-size="10" text-anchor="end">4×256 · 4.07M</text>
+<rect x="970.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1015.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1060.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1105.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<rect x="1150.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1195.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<rect x="1240.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1285.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1330.00" y="303.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1375.00" y="318.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<text x="962.00" y="341.64" font-size="10" text-anchor="end">2×512 · 7.29M</text>
+<rect x="970.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1015.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<rect x="1060.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1105.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1150.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#F4F1EA"/>
+<text x="1195.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">0.06%</text>
+<rect x="1240.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1285.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1330.00" y="326.00" width="90.00" height="23.00" class="cell" fill="#B5C8BF"/>
+<text x="1375.00" y="341.64" font-size="9" fill="#222222" text-anchor="middle">0.29%</text>
+<text x="962.00" y="364.64" font-size="10" text-anchor="end">8×256 · 8.02M</text>
+<rect x="970.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#D2DAD2"/>
+<text x="1015.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<rect x="1060.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#B5C8BF"/>
+<text x="1105.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">0.29%</text>
+<rect x="1150.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1195.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1240.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1285.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1330.00" y="349.00" width="90.00" height="23.00" class="cell" fill="#B5C8BF"/>
+<text x="1375.00" y="364.64" font-size="9" fill="#222222" text-anchor="middle">0.29%</text>
+<text x="962.00" y="387.64" font-size="10" text-anchor="end">12×256 · 11.96M</text>
+<rect x="970.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1015.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1060.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1105.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<rect x="1150.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1195.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1240.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1285.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1330.00" y="372.00" width="90.00" height="23.00" class="cell" fill="#BACCC3"/>
+<text x="1375.00" y="387.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<text x="962.00" y="410.64" font-size="10" text-anchor="end">4×512 · 14.38M</text>
+<rect x="970.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1015.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1060.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#98B5AB"/>
+<text x="1105.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">0.40%</text>
+<rect x="1150.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1195.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1240.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1285.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1330.00" y="395.00" width="90.00" height="23.00" class="cell" fill="#E8EAE2"/>
+<text x="1375.00" y="410.64" font-size="9" fill="#222222" text-anchor="middle">0.10%</text>
+<text x="962.00" y="433.64" font-size="10" text-anchor="end">2×768 · 15.63M</text>
+<rect x="970.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#B5C8BF"/>
+<text x="1015.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">0.29%</text>
+<rect x="1060.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1105.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<rect x="1150.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#E3E6DE"/>
+<text x="1195.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<rect x="1240.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#C0CFC7"/>
+<text x="1285.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">0.25%</text>
+<rect x="1330.00" y="418.00" width="90.00" height="23.00" class="cell" fill="#D2DAD2"/>
+<text x="1375.00" y="433.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<text x="962.00" y="456.64" font-size="10" text-anchor="end">8×512 · 28.57M</text>
+<rect x="970.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1015.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<rect x="1060.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#98B5AB"/>
+<text x="1105.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">0.40%</text>
+<rect x="1150.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1195.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<rect x="1240.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#BACCC3"/>
+<text x="1285.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<rect x="1330.00" y="441.00" width="90.00" height="23.00" class="cell" fill="#E3E6DE"/>
+<text x="1375.00" y="456.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<text x="962.00" y="479.64" font-size="10" text-anchor="end">4×768 · 30.99M</text>
+<rect x="970.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1015.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<rect x="1060.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#9EB9AF"/>
+<text x="1105.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.38%</text>
+<rect x="1150.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1195.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1240.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#8CAEA4"/>
+<text x="1285.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.44%</text>
+<rect x="1330.00" y="464.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1375.00" y="479.64" font-size="9" fill="#222222" text-anchor="middle">0.33%</text>
+<text x="962.00" y="502.64" font-size="10" text-anchor="end">12×512 · 42.75M</text>
+<rect x="970.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1015.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1060.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#92B1A7"/>
+<text x="1105.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.42%</text>
+<rect x="1150.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#8CAEA4"/>
+<text x="1195.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.44%</text>
+<rect x="1240.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#E8EAE2"/>
+<text x="1285.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.10%</text>
+<rect x="1330.00" y="487.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1375.00" y="502.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<text x="962.00" y="525.64" font-size="10" text-anchor="end">8×768 · 61.70M</text>
+<rect x="970.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1015.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1060.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#98B5AB"/>
+<text x="1105.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.40%</text>
+<rect x="1150.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1195.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1240.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#D2DAD2"/>
+<text x="1285.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<rect x="1330.00" y="510.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1375.00" y="525.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<text x="962.00" y="548.64" font-size="10" text-anchor="end">12×768 · 92.41M</text>
+<rect x="970.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#7BA298"/>
+<text x="1015.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">0.50%</text>
+<rect x="971.00" y="534.00" width="88.00" height="21.00" class="best"/>
+<rect x="1060.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#BACCC3"/>
+<text x="1105.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<rect x="1150.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1195.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1240.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1285.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1330.00" y="533.00" width="90.00" height="23.00" class="cell" fill="#E3E6DE"/>
+<text x="1375.00" y="548.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<text x="962.00" y="571.64" font-size="10" text-anchor="end">16×1024 · 214M</text>
+<rect x="970.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1015.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1060.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1105.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1150.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1195.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1240.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#D2DAD2"/>
+<text x="1285.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<rect x="1330.00" y="556.00" width="90.00" height="23.00" class="cell" fill="#AFC4BB"/>
+<text x="1375.00" y="571.64" font-size="9" fill="#222222" text-anchor="middle">0.31%</text>
+<text x="970.00" y="612.00" font-size="11" font-weight="700">outlined optimum: 12×768, lr 5.99e-5, 0.500%</text>
+<text x="55.00" y="706.00" font-size="16" font-weight="700">E1 · uniform-p1</text>
+<text x="715.00" y="706.00" font-size="11" fill="#666" text-anchor="end">0.00%–4.94%; higher is better</text>
+<text x="280.00" y="740.00" font-size="11" text-anchor="middle">5.99e-5</text>
+<text x="370.00" y="740.00" font-size="11" text-anchor="middle">1.67e-4</text>
+<text x="460.00" y="740.00" font-size="11" text-anchor="middle">4.64e-4</text>
+<text x="550.00" y="740.00" font-size="11" text-anchor="middle">1.29e-3</text>
+<text x="640.00" y="740.00" font-size="11" text-anchor="middle">3.59e-3</text>
+<text x="460.00" y="722.00" font-size="10" fill="#666" text-anchor="middle">learning rate</text>
+<text x="227.00" y="763.64" font-size="10" text-anchor="end">2×128 · 0.68M</text>
+<rect x="235.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#DCE1DA"/>
+<text x="280.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">0.57%</text>
+<rect x="325.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#CAD6CD"/>
+<text x="370.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">1.01%</text>
+<rect x="415.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#A8BFB6"/>
+<text x="460.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">1.83%</text>
+<rect x="505.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#98B5AB"/>
+<text x="550.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">2.19%</text>
+<rect x="595.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#A6BEB5"/>
+<text x="640.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">1.85%</text>
+<text x="227.00" y="786.64" font-size="10" text-anchor="end">4×128 · 1.27M</text>
+<rect x="235.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#D4DCD4"/>
+<text x="280.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">0.77%</text>
+<rect x="325.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#B0C5BC"/>
+<text x="370.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">1.62%</text>
+<rect x="415.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#7BA298"/>
+<text x="460.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">2.88%</text>
+<rect x="505.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#7EA499"/>
+<text x="550.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">2.83%</text>
+<rect x="595.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#A4BDB3"/>
+<text x="640.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">1.92%</text>
+<text x="227.00" y="809.64" font-size="10" text-anchor="end">2×256 · 2.10M</text>
+<rect x="235.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#CCD7CE"/>
+<text x="280.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.97%</text>
+<rect x="325.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#8CADA3"/>
+<text x="370.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">2.49%</text>
+<rect x="415.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#84A89E"/>
+<text x="460.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">2.68%</text>
+<rect x="505.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#89ABA1"/>
+<text x="550.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">2.56%</text>
+<rect x="595.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#D3DCD4"/>
+<text x="640.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.78%</text>
+<text x="227.00" y="832.64" font-size="10" text-anchor="end">8×128 · 2.46M</text>
+<rect x="235.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#C1D0C7"/>
+<text x="280.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">1.22%</text>
+<rect x="325.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#8FAFA5"/>
+<text x="370.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">2.40%</text>
+<rect x="415.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#87AAA0"/>
+<text x="460.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">2.61%</text>
+<rect x="505.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#8AACA2"/>
+<text x="550.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">2.52%</text>
+<rect x="595.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#90B0A6"/>
+<text x="640.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">2.40%</text>
+<text x="227.00" y="855.64" font-size="10" text-anchor="end">12×128 · 3.65M</text>
+<rect x="235.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#BBCCC3"/>
+<text x="280.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">1.35%</text>
+<rect x="325.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#8AACA2"/>
+<text x="370.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">2.54%</text>
+<rect x="415.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#93B2A8"/>
+<text x="460.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">2.31%</text>
+<rect x="505.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#7AA197"/>
+<text x="550.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">2.92%</text>
+<rect x="595.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#8FAFA5"/>
+<text x="640.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">2.40%</text>
+<text x="227.00" y="878.64" font-size="10" text-anchor="end">4×256 · 4.07M</text>
+<rect x="235.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#98B5AB"/>
+<text x="280.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">2.19%</text>
+<rect x="325.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#659489"/>
+<text x="370.00" y="878.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.42%</text>
+<rect x="415.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#84A89E"/>
+<text x="460.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">2.67%</text>
+<rect x="505.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#8AACA2"/>
+<text x="550.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">2.54%</text>
+<rect x="595.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#D5DDD5"/>
+<text x="640.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">0.73%</text>
+<text x="227.00" y="901.64" font-size="10" text-anchor="end">2×512 · 7.29M</text>
+<rect x="235.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#A6BEB5"/>
+<text x="280.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">1.85%</text>
+<rect x="325.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#7CA398"/>
+<text x="370.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">2.87%</text>
+<rect x="415.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#79A196"/>
+<text x="460.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">2.93%</text>
+<rect x="505.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#82A79D"/>
+<text x="550.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">2.72%</text>
+<rect x="595.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#DFE4DC"/>
+<text x="640.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">0.49%</text>
+<text x="227.00" y="924.64" font-size="10" text-anchor="end">8×256 · 8.02M</text>
+<rect x="235.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="280.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">1.80%</text>
+<rect x="325.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="370.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="415.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#6C988D"/>
+<text x="460.00" y="924.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.25%</text>
+<rect x="505.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#629286"/>
+<text x="550.00" y="924.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.49%</text>
+<rect x="595.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#D9DFD7"/>
+<text x="640.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">0.65%</text>
+<text x="227.00" y="947.64" font-size="10" text-anchor="end">12×256 · 11.96M</text>
+<rect x="235.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#B5C8BF"/>
+<text x="280.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">1.51%</text>
+<rect x="325.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#6D998E"/>
+<text x="370.00" y="947.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.23%</text>
+<rect x="415.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#6B988D"/>
+<text x="460.00" y="947.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.26%</text>
+<rect x="505.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="550.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">3.05%</text>
+<rect x="595.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#D6DDD5"/>
+<text x="640.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">0.72%</text>
+<text x="227.00" y="970.64" font-size="10" text-anchor="end">4×512 · 14.38M</text>
+<rect x="235.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#97B4AA"/>
+<text x="280.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">2.23%</text>
+<rect x="325.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#6E9A8F"/>
+<text x="370.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">3.19%</text>
+<rect x="415.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#78A096"/>
+<text x="460.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">2.95%</text>
+<rect x="505.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#729C91"/>
+<text x="550.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">3.11%</text>
+<rect x="595.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#E1E4DD"/>
+<text x="640.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">0.46%</text>
+<text x="227.00" y="993.64" font-size="10" text-anchor="end">2×768 · 15.63M</text>
+<rect x="235.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#8FAFA5"/>
+<text x="280.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">2.41%</text>
+<rect x="325.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#83A79D"/>
+<text x="370.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">2.71%</text>
+<rect x="415.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#749E93"/>
+<text x="460.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">3.06%</text>
+<rect x="505.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#94B3A9"/>
+<text x="550.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">2.28%</text>
+<rect x="595.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#DAE0D8"/>
+<text x="640.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">0.63%</text>
+<text x="227.00" y="1016.64" font-size="10" text-anchor="end">8×512 · 28.57M</text>
+<rect x="235.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#80A69B"/>
+<text x="280.00" y="1016.64" font-size="9" fill="#222222" text-anchor="middle">2.76%</text>
+<rect x="325.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#69978C"/>
+<text x="370.00" y="1016.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.31%</text>
+<rect x="415.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#4F8579"/>
+<text x="460.00" y="1016.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.95%</text>
+<rect x="505.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#6D998E"/>
+<text x="550.00" y="1016.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.22%</text>
+<rect x="595.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#D5DDD5"/>
+<text x="640.00" y="1016.64" font-size="9" fill="#222222" text-anchor="middle">0.75%</text>
+<text x="227.00" y="1039.64" font-size="10" text-anchor="end">4×768 · 30.99M</text>
+<rect x="235.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#78A095"/>
+<text x="280.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">2.97%</text>
+<rect x="325.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#77A095"/>
+<text x="370.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">2.98%</text>
+<rect x="415.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#79A196"/>
+<text x="460.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">2.94%</text>
+<rect x="505.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#83A79D"/>
+<text x="550.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">2.69%</text>
+<rect x="595.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="640.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">0.60%</text>
+<text x="227.00" y="1062.64" font-size="10" text-anchor="end">12×512 · 42.75M</text>
+<rect x="235.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#79A196"/>
+<text x="280.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">2.94%</text>
+<rect x="325.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#88ABA1"/>
+<text x="370.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">2.58%</text>
+<rect x="415.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#4D8478"/>
+<text x="460.00" y="1062.64" font-size="9" fill="#FFFFFF" text-anchor="middle">4.00%</text>
+<rect x="416.00" y="1048.00" width="88.00" height="21.00" class="best"/>
+<rect x="505.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#8CADA3"/>
+<text x="550.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">2.49%</text>
+<rect x="595.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#E7E8E1"/>
+<text x="640.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">0.32%</text>
+<text x="227.00" y="1085.64" font-size="10" text-anchor="end">8×768 · 61.70M</text>
+<rect x="235.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#68958A"/>
+<text x="280.00" y="1085.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.35%</text>
+<rect x="325.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#80A59B"/>
+<text x="370.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">2.77%</text>
+<rect x="415.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#7DA399"/>
+<text x="460.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">2.84%</text>
+<rect x="505.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#97B5AB"/>
+<text x="550.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">2.22%</text>
+<rect x="595.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#EAEBE3"/>
+<text x="640.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">0.24%</text>
+<text x="227.00" y="1108.64" font-size="10" text-anchor="end">12×768 · 92.41M</text>
+<rect x="235.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#6A978C"/>
+<text x="280.00" y="1108.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.31%</text>
+<rect x="325.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#69968B"/>
+<text x="370.00" y="1108.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.32%</text>
+<rect x="415.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#719C91"/>
+<text x="460.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">3.12%</text>
+<rect x="505.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#B0C4BB"/>
+<text x="550.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">1.63%</text>
+<rect x="595.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="640.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">0.59%</text>
+<text x="227.00" y="1131.64" font-size="10" text-anchor="end">16×1024 · 214M</text>
+<rect x="235.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#81A69C"/>
+<text x="280.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">2.74%</text>
+<rect x="325.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#86A99F"/>
+<text x="370.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">2.62%</text>
+<rect x="415.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#669489"/>
+<text x="460.00" y="1131.64" font-size="9" fill="#FFFFFF" text-anchor="middle">3.40%</text>
+<rect x="505.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="550.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.59%</text>
+<rect x="595.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#EDEDE5"/>
+<text x="640.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.16%</text>
+<text x="235.00" y="1172.00" font-size="11" font-weight="700">outlined optimum: 12×512, lr 4.64e-4, 4.000%</text>
+<text x="790.00" y="706.00" font-size="16" font-weight="700">E3 · uniform-p1</text>
+<text x="1450.00" y="706.00" font-size="11" fill="#666" text-anchor="end">0.06%–0.81%; higher is better</text>
+<text x="1015.00" y="740.00" font-size="11" text-anchor="middle">5.99e-5</text>
+<text x="1105.00" y="740.00" font-size="11" text-anchor="middle">1.67e-4</text>
+<text x="1195.00" y="740.00" font-size="11" text-anchor="middle">4.64e-4</text>
+<text x="1285.00" y="740.00" font-size="11" text-anchor="middle">1.29e-3</text>
+<text x="1375.00" y="740.00" font-size="11" text-anchor="middle">3.59e-3</text>
+<text x="1195.00" y="722.00" font-size="10" fill="#666" text-anchor="middle">learning rate</text>
+<text x="962.00" y="763.64" font-size="10" text-anchor="end">2×128 · 0.68M</text>
+<rect x="970.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#E8EAE2"/>
+<text x="1015.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">0.10%</text>
+<rect x="1060.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#DAE0D8"/>
+<text x="1105.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">0.16%</text>
+<rect x="1150.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#DAE0D8"/>
+<text x="1195.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">0.16%</text>
+<rect x="1240.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#CFD9D1"/>
+<text x="1285.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">0.20%</text>
+<rect x="1330.00" y="748.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1375.00" y="763.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<text x="962.00" y="786.64" font-size="10" text-anchor="end">4×128 · 1.27M</text>
+<rect x="970.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#D8DFD7"/>
+<text x="1015.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">0.16%</text>
+<rect x="1060.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#D5DDD5"/>
+<text x="1105.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1150.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#C5D3CA"/>
+<text x="1195.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1240.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#CAD6CE"/>
+<text x="1285.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1330.00" y="771.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="1375.00" y="786.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<text x="962.00" y="809.64" font-size="10" text-anchor="end">2×256 · 2.10M</text>
+<rect x="970.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#E1E4DD"/>
+<text x="1015.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.13%</text>
+<rect x="1060.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#C5D3CA"/>
+<text x="1105.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1150.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1195.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1240.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#CED8D0"/>
+<text x="1285.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.20%</text>
+<rect x="1330.00" y="794.00" width="90.00" height="23.00" class="cell" fill="#DCE2DA"/>
+<text x="1375.00" y="809.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<text x="962.00" y="832.64" font-size="10" text-anchor="end">8×128 · 2.46M</text>
+<rect x="970.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="1015.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1060.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1105.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1150.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#CED8D0"/>
+<text x="1195.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">0.20%</text>
+<rect x="1240.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1285.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1330.00" y="817.00" width="90.00" height="23.00" class="cell" fill="#D2DAD2"/>
+<text x="1375.00" y="832.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<text x="962.00" y="855.64" font-size="10" text-anchor="end">12×128 · 3.65M</text>
+<rect x="970.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="1015.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1060.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#D4DCD4"/>
+<text x="1105.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">0.18%</text>
+<rect x="1150.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#CFD9D1"/>
+<text x="1195.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">0.20%</text>
+<rect x="1240.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#BDCDC4"/>
+<text x="1285.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">0.26%</text>
+<rect x="1330.00" y="840.00" width="90.00" height="23.00" class="cell" fill="#DFE3DC"/>
+<text x="1375.00" y="855.64" font-size="9" fill="#222222" text-anchor="middle">0.14%</text>
+<text x="962.00" y="878.64" font-size="10" text-anchor="end">4×256 · 4.07M</text>
+<rect x="970.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#D5DDD5"/>
+<text x="1015.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1060.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#CCD7CF"/>
+<text x="1105.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1150.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#BCCCC4"/>
+<text x="1195.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<rect x="1240.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#99B5AC"/>
+<text x="1285.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">0.39%</text>
+<rect x="1330.00" y="863.00" width="90.00" height="23.00" class="cell" fill="#DDE2DA"/>
+<text x="1375.00" y="878.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<text x="962.00" y="901.64" font-size="10" text-anchor="end">2×512 · 7.29M</text>
+<rect x="970.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#CFD9D1"/>
+<text x="1015.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">0.20%</text>
+<rect x="1060.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#BCCCC4"/>
+<text x="1105.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<rect x="1150.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#9CB8AE"/>
+<text x="1195.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">0.38%</text>
+<rect x="1240.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#D2DBD3"/>
+<text x="1285.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">0.18%</text>
+<rect x="1330.00" y="886.00" width="90.00" height="23.00" class="cell" fill="#E3E6DE"/>
+<text x="1375.00" y="901.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<text x="962.00" y="924.64" font-size="10" text-anchor="end">8×256 · 8.02M</text>
+<rect x="970.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#DEE2DB"/>
+<text x="1015.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">0.14%</text>
+<rect x="1060.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#C6D3CB"/>
+<text x="1105.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">0.23%</text>
+<rect x="1150.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#A9C0B7"/>
+<text x="1195.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">0.34%</text>
+<rect x="1240.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#ACC2B9"/>
+<text x="1285.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">0.32%</text>
+<rect x="1330.00" y="909.00" width="90.00" height="23.00" class="cell" fill="#E5E7E0"/>
+<text x="1375.00" y="924.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<text x="962.00" y="947.64" font-size="10" text-anchor="end">12×256 · 11.96M</text>
+<rect x="970.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#DCE1D9"/>
+<text x="1015.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1060.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#CAD5CD"/>
+<text x="1105.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">0.22%</text>
+<rect x="1150.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#B8CAC1"/>
+<text x="1195.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">0.28%</text>
+<rect x="1240.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#BACBC2"/>
+<text x="1285.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">0.27%</text>
+<rect x="1330.00" y="932.00" width="90.00" height="23.00" class="cell" fill="#EAEAE3"/>
+<text x="1375.00" y="947.64" font-size="9" fill="#222222" text-anchor="middle">0.10%</text>
+<text x="962.00" y="970.64" font-size="10" text-anchor="end">4×512 · 14.38M</text>
+<rect x="970.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#B8CAC1"/>
+<text x="1015.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">0.28%</text>
+<rect x="1060.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#7BA297"/>
+<text x="1105.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">0.50%</text>
+<rect x="1150.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#54897D"/>
+<text x="1195.00" y="970.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.64%</text>
+<rect x="1240.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#CED8D0"/>
+<text x="1285.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">0.20%</text>
+<rect x="1330.00" y="955.00" width="90.00" height="23.00" class="cell" fill="#DFE3DC"/>
+<text x="1375.00" y="970.64" font-size="9" fill="#222222" text-anchor="middle">0.14%</text>
+<text x="962.00" y="993.64" font-size="10" text-anchor="end">2×768 · 15.63M</text>
+<rect x="970.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#CAD6CE"/>
+<text x="1015.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1060.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#9EB9B0"/>
+<text x="1105.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">0.37%</text>
+<rect x="1150.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#CAD5CD"/>
+<text x="1195.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">0.22%</text>
+<rect x="1240.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#E3E6DF"/>
+<text x="1285.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<rect x="1330.00" y="978.00" width="90.00" height="23.00" class="cell" fill="#E1E4DD"/>
+<text x="1375.00" y="993.64" font-size="9" fill="#222222" text-anchor="middle">0.13%</text>
+<text x="962.00" y="1016.64" font-size="10" text-anchor="end">8×512 · 28.57M</text>
+<rect x="970.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#C3D1C9"/>
+<text x="1015.00" y="1016.64" font-size="9" fill="#222222" text-anchor="middle">0.24%</text>
+<rect x="1060.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#80A59B"/>
+<text x="1105.00" y="1016.64" font-size="9" fill="#222222" text-anchor="middle">0.48%</text>
+<rect x="1150.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#5B8D82"/>
+<text x="1195.00" y="1016.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.62%</text>
+<rect x="1240.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#DAE0D8"/>
+<text x="1285.00" y="1016.64" font-size="9" fill="#222222" text-anchor="middle">0.16%</text>
+<rect x="1330.00" y="1001.00" width="90.00" height="23.00" class="cell" fill="#DAE0D8"/>
+<text x="1375.00" y="1016.64" font-size="9" fill="#222222" text-anchor="middle">0.16%</text>
+<text x="962.00" y="1039.64" font-size="10" text-anchor="end">4×768 · 30.99M</text>
+<rect x="970.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#C2D1C8"/>
+<text x="1015.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">0.24%</text>
+<rect x="1060.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#51877B"/>
+<text x="1105.00" y="1039.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.65%</text>
+<rect x="1150.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#478074"/>
+<text x="1195.00" y="1039.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.69%</text>
+<rect x="1240.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#D7DED6"/>
+<text x="1285.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1330.00" y="1024.00" width="90.00" height="23.00" class="cell" fill="#E2E5DE"/>
+<text x="1375.00" y="1039.64" font-size="9" fill="#222222" text-anchor="middle">0.13%</text>
+<text x="962.00" y="1062.64" font-size="10" text-anchor="end">12×512 · 42.75M</text>
+<rect x="970.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#D0DAD2"/>
+<text x="1015.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<rect x="1060.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#B8CAC1"/>
+<text x="1105.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">0.28%</text>
+<rect x="1150.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#256A5D"/>
+<text x="1195.00" y="1062.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.81%</text>
+<rect x="1151.00" y="1048.00" width="88.00" height="21.00" class="best"/>
+<rect x="1240.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#D1DAD2"/>
+<text x="1285.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<rect x="1330.00" y="1047.00" width="90.00" height="23.00" class="cell" fill="#E9EAE3"/>
+<text x="1375.00" y="1062.64" font-size="9" fill="#222222" text-anchor="middle">0.10%</text>
+<text x="962.00" y="1085.64" font-size="10" text-anchor="end">8×768 · 61.70M</text>
+<rect x="970.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#C2D1C8"/>
+<text x="1015.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">0.24%</text>
+<rect x="1060.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#52877B"/>
+<text x="1105.00" y="1085.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.65%</text>
+<rect x="1150.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#7BA298"/>
+<text x="1195.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">0.50%</text>
+<rect x="1240.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#DEE2DB"/>
+<text x="1285.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">0.14%</text>
+<rect x="1330.00" y="1070.00" width="90.00" height="23.00" class="cell" fill="#E0E4DC"/>
+<text x="1375.00" y="1085.64" font-size="9" fill="#222222" text-anchor="middle">0.14%</text>
+<text x="962.00" y="1108.64" font-size="10" text-anchor="end">12×768 · 92.41M</text>
+<rect x="970.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#C7D4CC"/>
+<text x="1015.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">0.22%</text>
+<rect x="1060.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#92B1A7"/>
+<text x="1105.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">0.42%</text>
+<rect x="1150.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#427D71"/>
+<text x="1195.00" y="1108.64" font-size="9" fill="#FFFFFF" text-anchor="middle">0.71%</text>
+<rect x="1240.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#DBE1D9"/>
+<text x="1285.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">0.15%</text>
+<rect x="1330.00" y="1093.00" width="90.00" height="23.00" class="cell" fill="#D0DAD2"/>
+<text x="1375.00" y="1108.64" font-size="9" fill="#222222" text-anchor="middle">0.19%</text>
+<text x="962.00" y="1131.64" font-size="10" text-anchor="end">16×1024 · 214M</text>
+<rect x="970.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#D6DDD5"/>
+<text x="1015.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.17%</text>
+<rect x="1060.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#B7C9C0"/>
+<text x="1105.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.28%</text>
+<rect x="1150.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#CAD6CE"/>
+<text x="1195.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.21%</text>
+<rect x="1240.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#E4E7DF"/>
+<text x="1285.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.12%</text>
+<rect x="1330.00" y="1116.00" width="90.00" height="23.00" class="cell" fill="#DEE3DB"/>
+<text x="1375.00" y="1131.64" font-size="9" fill="#222222" text-anchor="middle">0.14%</text>
+<text x="970.00" y="1172.00" font-size="11" font-weight="700">outlined optimum: 12×512, lr 4.64e-4, 0.812%</text>
+<text x="55.00" y="1198.00" font-size="10" fill="#777">Source: current-contract-scaling-grid-20260806-050626-eval/results/scaling/aggregate.tsv</text>
+</svg>

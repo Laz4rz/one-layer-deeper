@@ -1,0 +1,5 @@
+endpoint	variant	depth	width	heads	batch_size	learning_rate
+p0	stable	4	128	2	512	1.291550e-3
+p0	xl	8	512	8	512	1.668101e-4
+p1	stable	4	128	2	512	1.291550e-3
+p1	xl	8	512	8	512	1.668101e-4
