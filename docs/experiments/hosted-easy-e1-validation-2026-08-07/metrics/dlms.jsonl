@@ -1,0 +1,6 @@
+{"elapsed_seconds":7.4,"exact_accuracy":0.0,"loss":1.009,"seed":74,"step":1,"type":"train"}
+{"elapsed_seconds":39.4,"exact_accuracy":0.0,"loss":0.158,"seed":74,"step":100,"type":"train"}
+{"elapsed_seconds":60.4,"exact_accuracy":0.0,"loss":0.149,"seed":74,"step":163,"type":"train"}
+{"exact_accuracy":0.013,"loss":2.774,"seed":74,"split":"test","type":"evaluation"}
+{"exact_accuracy":0.01,"loss":2.737,"seed":74,"split":"ood","type":"evaluation"}
+{"completed_steps":163,"mean_exact_accuracy":0.012,"training_seconds":60.4,"type":"summary"}
