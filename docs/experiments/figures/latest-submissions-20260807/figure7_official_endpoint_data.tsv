@@ -1,0 +1,150 @@
+kind	elapsed_seconds	step	correct	total	accuracy	loss_logged
+train_trace	3.7	1	0		0.0	0.0
+train_trace	8.1	100	0		0.0	0.0
+train_trace	12.6	200	0		0.0	0.0
+train_trace	17.0	300	0		0.0	0.0
+train_trace	21.6	400	0		0.0	0.0
+train_trace	26.3	500	0		0.0	0.0
+train_trace	30.7	600	0		0.0	0.0
+train_trace	35.3	700	0		0.0	0.0
+train_trace	39.9	800	0		0.0	0.0
+train_trace	44.3	900	0		0.0	0.0
+train_trace	48.9	1000	0		0.0	0.0
+train_trace	53.3	1100	0		0.0	0.0
+train_trace	58.0	1200	0		0.0	0.0
+train_trace	62.6	1300	0		0.0	0.0
+train_trace	67.0	1400	0		0.0	0.0
+train_trace	71.6	1500	0		0.0	0.0
+train_trace	76.2	1600	0		0.0	0.0
+train_trace	80.6	1700	0		0.0	0.0
+train_trace	85.2	1800	0		0.0	0.0
+train_trace	89.8	1900	0		0.0	0.0
+train_trace	94.2	2000	0		0.0	0.0
+train_trace	98.8	2100	0		0.0	0.0
+train_trace	103.2	2200	0		0.0	0.0
+train_trace	107.8	2300	0		0.0	0.0
+train_trace	112.5	2400	0		0.0	0.0
+train_trace	116.9	2500	0		0.0	0.0
+train_trace	121.5	2600	0		0.0	0.0
+train_trace	126.1	2700	0		0.0	0.0
+train_trace	130.5	2800	0		0.0	0.0
+train_trace	135.1	2900	0		0.0	0.0
+train_trace	139.5	3000	0		0.0	0.0
+train_trace	144.1	3100	0		0.0	0.0
+train_trace	148.6	3200	0		0.0	0.0
+train_trace	153.0	3300	0		0.0	0.0
+train_trace	157.6	3400	0		0.0	0.0
+train_trace	162.3	3500	0		0.0	0.0
+train_trace	166.7	3600	0		0.0	0.0
+train_trace	171.3	3700	0		0.0	0.0
+train_trace	175.9	3800	0		0.0	0.0
+train_trace	180.3	3900	0		0.0	0.0
+train_trace	184.9	4000	0		0.0	0.0
+train_trace	189.3	4100	0		0.0	0.0
+train_trace	193.9	4200	0		0.0	0.0
+train_trace	198.5	4300	0		0.0	0.0
+train_trace	202.9	4400	0		0.0	0.0
+train_trace	207.4	4500	0		0.0	0.0
+train_trace	212.1	4600	0		0.0	0.0
+train_trace	216.4	4700	0		0.0	0.0
+train_trace	221.3	4800	0		0.0	0.0
+train_trace	225.9	4900	0		0.0	0.0
+train_trace	230.3	5000	0		0.0	0.0
+train_trace	235.0	5100	0		0.0	0.0
+train_trace	239.4	5200	0		0.0	0.0
+train_trace	244.0	5300	0		0.0	0.0
+train_trace	248.6	5400	0		0.0	0.0
+train_trace	253.0	5500	0		0.0	0.0
+train_trace	257.6	5600	0		0.0	0.0
+train_trace	262.2	5700	0		0.0	0.0
+train_trace	266.6	5800	0		0.0	0.0
+train_trace	271.2	5900	0		0.0	0.0
+train_trace	275.6	6000	0		0.0	0.0
+train_trace	280.2	6100	0		0.0	0.0
+train_trace	284.8	6200	0		0.0	0.0
+train_trace	289.2	6300	0		0.0	0.0
+train_trace	293.8	6400	0		0.0	0.0
+train_trace	298.4	6500	0		0.0	0.0
+train_trace	302.8	6600	0		0.0	0.0
+train_trace	307.4	6700	0		0.0	0.0
+train_trace	312.0	6800	0		0.0	0.0
+train_trace	316.4	6900	0		0.0	0.0
+train_trace	321.0	7000	0		0.0	0.0
+train_trace	325.4	7100	0		0.0	0.0
+train_trace	330.0	7200	0		0.0	0.0
+train_trace	334.6	7300	0		0.0	0.0
+train_trace	339.0	7400	0		0.0	0.0
+train_trace	343.6	7500	0		0.0	0.0
+train_trace	348.2	7600	0		0.0	0.0
+train_trace	352.6	7700	0		0.0	0.0
+train_trace	357.2	7800	0		0.0	0.0
+train_trace	361.6	7900	0		0.0	0.0
+train_trace	366.2	8000	0		0.0	0.0
+train_trace	370.8	8100	0		0.0	0.0
+train_trace	375.2	8200	0		0.0	0.0
+train_trace	379.8	8300	0		0.0	0.0
+train_trace	384.5	8400	0		0.0	0.0
+train_trace	388.9	8500	0		0.0	0.0
+train_trace	393.5	8600	0		0.0	0.0
+train_trace	398.1	8700	0		0.0	0.0
+train_trace	402.5	8800	0		0.0	0.0
+train_trace	407.1	8900	0		0.0	0.0
+train_trace	411.5	9000	0		0.0	0.0
+train_trace	416.0	9100	0		0.0	0.0
+train_trace	420.6	9200	0		0.0	0.0
+train_trace	425.0	9300	0		0.0	0.0
+train_trace	429.5	9400	0		0.0	0.0
+train_trace	434.1	9500	0		0.0	0.0
+train_trace	438.5	9600	0		0.0	0.0
+train_trace	443.1	9700	0		0.0	0.0
+train_trace	447.7	9800	0		0.0	0.0
+train_trace	452.1	9900	0		0.0	0.0
+train_trace	456.7	10000	0		0.0	0.0
+train_trace	461.2	10100	0		0.0	0.0
+train_trace	465.8	10200	0		0.0	0.0
+train_trace	470.4	10300	0		0.0	0.0
+train_trace	474.8	10400	0		0.0	0.0
+train_trace	479.4	10500	0		0.0	0.0
+train_trace	484.0	10600	0		0.0	0.0
+train_trace	488.4	10700	0		0.0	0.0
+train_trace	493.0	10800	0		0.0	0.0
+train_trace	497.5	10900	0		0.0	0.0
+train_trace	502.0	11000	0		0.0	0.0
+train_trace	506.6	11100	0		0.0	0.0
+train_trace	511.1	11200	0		0.0	0.0
+train_trace	515.7	11300	0		0.0	0.0
+train_trace	520.3	11400	0		0.0	0.0
+train_trace	524.7	11500	0		0.0	0.0
+train_trace	529.3	11600	0		0.0	0.0
+train_trace	533.9	11700	0		0.0	0.0
+train_trace	538.3	11800	0		0.0	0.0
+train_trace	542.9	11900	0		0.0	0.0
+train_trace	547.4	12000	0		0.0	0.0
+train_trace	552.0	12100	0		0.0	0.0
+train_trace	556.6	12200	0		0.0	0.0
+train_trace	561.0	12300	0		0.0	0.0
+train_trace	565.6	12400	0		0.0	0.0
+train_trace	570.2	12500	0		0.0	0.0
+train_trace	574.6	12600	0		0.0	0.0
+train_trace	579.3	12700	0		0.0	0.0
+train_trace	583.9	12800	0		0.0	0.0
+train_trace	588.2	12900	0		0.0	0.0
+train_trace	592.8	13000	0		0.0	0.0
+train_trace	597.2	13100	0		0.0	0.0
+train_trace	600.0	13160	0		0.0	0.0
+ood			0	9000	0.0	2.8332135437174983
+test			0	9000	0.0	2.833213552685135
+seen-N		1	0	768	0.0	
+seen-N		2	0	768	0.0	
+seen-N		4	0	768	0.0	
+seen-N		8	0	768	0.0	
+seen-N		16	0	768	0.0	
+seen-N		32	0	768	0.0	
+seen-N		64	0	768	0.0	
+OOD-N		1	0	768	0.0	
+OOD-N		2	0	768	0.0	
+OOD-N		4	0	768	0.0	
+OOD-N		8	0	768	0.0	
+OOD-N		16	0	768	0.0	
+OOD-N		32	0	768	0.0	
+OOD-N		64	0	768	0.0	

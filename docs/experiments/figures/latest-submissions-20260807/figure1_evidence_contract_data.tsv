@@ -1,0 +1,9 @@
+submission	evidence	tasks	seeds	contract	caveat
+baseline_adamw	exact	E1–E5, M1–M5	74	official 60/600 s	orientation only
+diffusion_gidd	nearest corrected	E1, E3	17,31,53	2026-08-06 custom replay	not latest-source SHA
+diffusion_gidd_uniform	nearest corrected	E1, E3	17,31,53	2026-08-06 custom replay	not latest-source SHA
+diffusion_gidd_uniform_official	exact	M4	74	official 600 s	endpoint-only objective
+dlms	exact	E1	74	custom grid, 60 s	matched grid only
+loopholing_dlms	exact	E1; E2–M5	74	custom grid/scaling	one training seed
+recurrent_dlms	exact	E1	17	1,000 fixed steps	internal compute diagnostic
+recurrent_forward	exact	E1–E5, M1–M5	17,31,53	official time tiers	selection-biased diagnostics

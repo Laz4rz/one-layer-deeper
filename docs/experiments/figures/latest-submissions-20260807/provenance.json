@@ -1,0 +1,252 @@
+{
+  "generated_by": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/scripts/analysis/plot-latest-submissions-conference.py",
+  "fsx_root": "/fsx/mikolaj/runs/one-layer-deeper",
+  "output_directory": "docs/experiments/figures/latest-submissions-20260807",
+  "sources": {
+    "baseline_e1_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/e1.json",
+      "sha256": "e72b91a6e8e2c3a8153b3a7c2066d954fd2059aebbfd5f649c0d7ee8382c4ed1"
+    },
+    "baseline_e2_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/e2.json",
+      "sha256": "b7e5d70415154dddbeeccd23fd99f19dcd60a2e52cb3442b3fb170d026099667"
+    },
+    "baseline_e3_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/e3.json",
+      "sha256": "1a7e6b8332a465ac6e08532f1dd771d1c9610323c836c019d328a257851f6ebb"
+    },
+    "baseline_e4_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/e4.json",
+      "sha256": "ba21ef7ebb73c4cc7052db781ec90168090e9f8f3d3f912f95619fead0bcf7ec"
+    },
+    "baseline_e5_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/e5.json",
+      "sha256": "26cc9adbd90854b15c52f8144effc64b2e5cbf58f3893ac95ddae52ec87a1324"
+    },
+    "baseline_m1_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/m1.json",
+      "sha256": "41d47ff9854dfd1d232d34f519f70628fd5d42554c1ce9e74c63cdc06c6d75bb"
+    },
+    "baseline_m2_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/m2.json",
+      "sha256": "49bf6be46edb9d6952ae4d5d46b9852db718b91be496aaab8d127aaf5002efbf"
+    },
+    "baseline_m3_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/m3.json",
+      "sha256": "026539fbd7797a9fd7b44d4e702fd4389847a2808ef89d433da684d963742fa9"
+    },
+    "baseline_m4_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/m4.json",
+      "sha256": "4af3fd3ddfc6b2ba201545fa8ebababb3914c8a5398f2d40750cfe047a070f7d"
+    },
+    "baseline_m5_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/vanilla-20260803-224459/results/m5.json",
+      "sha256": "1a1efa12e74eb67a2269ad6a80129ec25507b235e2b7e816856d3bd23f5f0cbc"
+    },
+    "direct_seed_results": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/analysis/seed-results.tsv",
+      "sha256": "3e97707f61acd06614a35c54c8355820644a8177e8c94a8e1d807f18eccd63fe"
+    },
+    "dlms_merged": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/dlms-grid-expansion-e1-20260807-032456/analysis/merged-accuracy-summary.tsv",
+      "sha256": "aa48fb4d5b13567e08d69b143036a9b4db0e42b01cd3324ba07fe825a3fad74d"
+    },
+    "dlms_divergence": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/dlms-grid-expansion-e1-20260807-032456/analysis/divergence-cells.tsv",
+      "sha256": "e1a161046427485976f0547f4d30bff00c0e0a81743d13faced5f5a67c29f634"
+    },
+    "gidd_runs": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/current-contract-scaling-grid-20260806-050626-eval/results/scaling/runs.tsv",
+      "sha256": "dcabab2274f43b4906c4c7ba7a80fccdbd38baa8d1b9e58983a6f69c5bf61b62"
+    },
+    "gidd_best": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/current-contract-scaling-grid-20260806-050626-eval/results/scaling/best-overall.tsv",
+      "sha256": "c81507138b8a757fa08172646842a4eb675002c1cfefd06911c9040341556585"
+    },
+    "recurrent_evaluation": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/recurrent-dlms-pilot-e1-20260807-004934/evaluation-summary.tsv",
+      "sha256": "8df3e28f47ddb843f2f63f45d036b15d05a109457181d451ae7a4551201f54fe"
+    },
+    "loopholing_scaling": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/loopholing-p1-task-scaling-e2-m5-20260807-050344/analysis/figure-data.tsv",
+      "sha256": "ee745935ae195cf84f46ab885b9656944ba2d143fbcb153981477f3ca2b98598"
+    },
+    "official_result": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/official-contract-endpoint-p1-m4-20260807-075736/result.json",
+      "sha256": "8c53e0236260cb915117d9ff22a17a3540a72210d32d45a7c7a26b8a7318e906"
+    }
+  },
+  "submission_sources": {
+    "recurrent_dlms": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/recurrent_dlms/submission.py",
+      "sha256": "fb647dfe864aa5e2c277f9b57966be65037fc116a0effae2d7041cfd1f085669"
+    },
+    "recurrent_forward": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/recurrent_forward/submission.py",
+      "sha256": "deafe5b46628aa5f7b08a5dae42af825edefb5008400b49197745442a612c500"
+    },
+    "diffusion_gidd": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/diffusion_gidd/submission.py",
+      "sha256": "449b7a1349a5f8bb05a7a6214d035a5c226960b9b940949f2ed30208ab172b1d"
+    },
+    "diffusion_gidd_uniform": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/diffusion_gidd_uniform/submission.py",
+      "sha256": "b3b7756f36e6ee604b121daa7a5922cf171ac052f442a7a8151231fa58a86f13"
+    },
+    "baseline_adamw": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/baseline_adamw/submission.py",
+      "sha256": "7bf30e19d90e7f6cadb4ad67d0b2cd51634a4fd2d29a507be6f840a0dd78f8c1"
+    },
+    "dlms": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/dlms/submission.py",
+      "sha256": "704ca2be259c08aaaf384032c5477244e72049a5dce1545fa134dd2f6570770f"
+    },
+    "diffusion_gidd_uniform_official": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/diffusion_gidd_uniform_official/submission.py",
+      "sha256": "60dac2cb8935b30f8bc7b458d22e8c968c6ba9b8249a82bc7a518bbd20169802"
+    },
+    "loopholing_dlms": {
+      "path": "/admin/home/mikolaj/src/diff_old/one-layer-deeper/submissions/loopholing_dlms/submission.py",
+      "sha256": "11b797c2aca7cd10831021042a3b9c76bcdaf13396f4f4dcef8157cb5cd0122b"
+    }
+  },
+  "selected_recurrent_forward_snapshots": {
+    "c_e1_b_e1_l512_b4_r2_lr1em03_bs128_cosine_w000_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e1_b_e1_l512_b4_r2_lr1em03_bs128_cosine_w000_seed17/submission.py",
+      "sha256": "4e8ebc9a26d5576e1a50c4cee79052350b6035e298599547d74cd53c780cdf34"
+    },
+    "c_e1_b_e1_l512_b4_r2_lr1em03_bs128_cosine_w000_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e1_b_e1_l512_b4_r2_lr1em03_bs128_cosine_w000_seed31/submission.py",
+      "sha256": "4e8ebc9a26d5576e1a50c4cee79052350b6035e298599547d74cd53c780cdf34"
+    },
+    "c_e1_b_e1_l512_b4_r2_lr1em03_bs128_cosine_w000_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e1_b_e1_l512_b4_r2_lr1em03_bs128_cosine_w000_seed53/submission.py",
+      "sha256": "4e8ebc9a26d5576e1a50c4cee79052350b6035e298599547d74cd53c780cdf34"
+    },
+    "c_e2_b_e2_m256_b2_r4_h8_lr3em04_bs128_cosine_w005_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e2_b_e2_m256_b2_r4_h8_lr3em04_bs128_cosine_w005_seed17/submission.py",
+      "sha256": "26f697de6bf44eeb8eab48c957201173a6a1192e1fc708e71f36e3bb8204f764"
+    },
+    "c_e2_b_e2_m256_b2_r4_h8_lr3em04_bs128_cosine_w005_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e2_b_e2_m256_b2_r4_h8_lr3em04_bs128_cosine_w005_seed31/submission.py",
+      "sha256": "26f697de6bf44eeb8eab48c957201173a6a1192e1fc708e71f36e3bb8204f764"
+    },
+    "c_e2_b_e2_m256_b2_r4_h8_lr3em04_bs128_cosine_w005_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e2_b_e2_m256_b2_r4_h8_lr3em04_bs128_cosine_w005_seed53/submission.py",
+      "sha256": "26f697de6bf44eeb8eab48c957201173a6a1192e1fc708e71f36e3bb8204f764"
+    },
+    "c_e3_b_e3_m256_b2_r4_h8_lr1em03_bs512_cosine_w000_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e3_b_e3_m256_b2_r4_h8_lr1em03_bs512_cosine_w000_seed17/submission.py",
+      "sha256": "b1c1a46d7177429a3e1484df7c626d7690de87235658c161387a066aaaa9f5ff"
+    },
+    "c_e3_b_e3_m256_b2_r4_h8_lr1em03_bs512_cosine_w000_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e3_b_e3_m256_b2_r4_h8_lr1em03_bs512_cosine_w000_seed31/submission.py",
+      "sha256": "b1c1a46d7177429a3e1484df7c626d7690de87235658c161387a066aaaa9f5ff"
+    },
+    "c_e3_b_e3_m256_b2_r4_h8_lr1em03_bs512_cosine_w000_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e3_b_e3_m256_b2_r4_h8_lr1em03_bs512_cosine_w000_seed53/submission.py",
+      "sha256": "b1c1a46d7177429a3e1484df7c626d7690de87235658c161387a066aaaa9f5ff"
+    },
+    "c_e4_b_e4_l512_b4_r1_lr1em03_bs512_cosine_w005_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e4_b_e4_l512_b4_r1_lr1em03_bs512_cosine_w005_seed17/submission.py",
+      "sha256": "ad8e79426c691abf0ba4dc0943940f59cc7818a9116accf5acbd2fe6d985d601"
+    },
+    "c_e4_b_e4_l512_b4_r1_lr1em03_bs512_cosine_w005_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e4_b_e4_l512_b4_r1_lr1em03_bs512_cosine_w005_seed31/submission.py",
+      "sha256": "ad8e79426c691abf0ba4dc0943940f59cc7818a9116accf5acbd2fe6d985d601"
+    },
+    "c_e4_b_e4_l512_b4_r1_lr1em03_bs512_cosine_w005_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e4_b_e4_l512_b4_r1_lr1em03_bs512_cosine_w005_seed53/submission.py",
+      "sha256": "ad8e79426c691abf0ba4dc0943940f59cc7818a9116accf5acbd2fe6d985d601"
+    },
+    "c_e5_a_e5_l512_b4_r2_lr1em03_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e5_a_e5_l512_b4_r2_lr1em03_seed17/submission.py",
+      "sha256": "f894012fcec0bcdf1806b0f6a0d2c171168a6f7907f6e91e47de0b1f40e2d736"
+    },
+    "c_e5_a_e5_l512_b4_r2_lr1em03_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e5_a_e5_l512_b4_r2_lr1em03_seed31/submission.py",
+      "sha256": "f894012fcec0bcdf1806b0f6a0d2c171168a6f7907f6e91e47de0b1f40e2d736"
+    },
+    "c_e5_a_e5_l512_b4_r2_lr1em03_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_e5_a_e5_l512_b4_r2_lr1em03_seed53/submission.py",
+      "sha256": "f894012fcec0bcdf1806b0f6a0d2c171168a6f7907f6e91e47de0b1f40e2d736"
+    },
+    "c_m1_b_m1_l512_b4_r1_lr1em03_bs128_constant_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m1_b_m1_l512_b4_r1_lr1em03_bs128_constant_seed17/submission.py",
+      "sha256": "e5d480d3f4770f3915aa5b20fe60f2ecd23f06479be1086d1c70272f1d8d52a8"
+    },
+    "c_m1_b_m1_l512_b4_r1_lr1em03_bs128_constant_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m1_b_m1_l512_b4_r1_lr1em03_bs128_constant_seed31/submission.py",
+      "sha256": "e5d480d3f4770f3915aa5b20fe60f2ecd23f06479be1086d1c70272f1d8d52a8"
+    },
+    "c_m1_b_m1_l512_b4_r1_lr1em03_bs128_constant_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m1_b_m1_l512_b4_r1_lr1em03_bs128_constant_seed53/submission.py",
+      "sha256": "e5d480d3f4770f3915aa5b20fe60f2ecd23f06479be1086d1c70272f1d8d52a8"
+    },
+    "c_m2_b_m2_l512_b4_r1_lr1em03_bs512_cosine_w005_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m2_b_m2_l512_b4_r1_lr1em03_bs512_cosine_w005_seed17/submission.py",
+      "sha256": "ad8e79426c691abf0ba4dc0943940f59cc7818a9116accf5acbd2fe6d985d601"
+    },
+    "c_m2_b_m2_l512_b4_r1_lr1em03_bs512_cosine_w005_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m2_b_m2_l512_b4_r1_lr1em03_bs512_cosine_w005_seed31/submission.py",
+      "sha256": "ad8e79426c691abf0ba4dc0943940f59cc7818a9116accf5acbd2fe6d985d601"
+    },
+    "c_m2_b_m2_l512_b4_r1_lr1em03_bs512_cosine_w005_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m2_b_m2_l512_b4_r1_lr1em03_bs512_cosine_w005_seed53/submission.py",
+      "sha256": "ad8e79426c691abf0ba4dc0943940f59cc7818a9116accf5acbd2fe6d985d601"
+    },
+    "c_m3_a_m3_l512_b4_r2_lr3em04_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m3_a_m3_l512_b4_r2_lr3em04_seed17/submission.py",
+      "sha256": "d9f7d15093132360c36f55d6ec37a8e87e196a7b082afc5d19ba876a9f3d5dce"
+    },
+    "c_m3_a_m3_l512_b4_r2_lr3em04_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m3_a_m3_l512_b4_r2_lr3em04_seed31/submission.py",
+      "sha256": "d9f7d15093132360c36f55d6ec37a8e87e196a7b082afc5d19ba876a9f3d5dce"
+    },
+    "c_m3_a_m3_l512_b4_r2_lr3em04_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m3_a_m3_l512_b4_r2_lr3em04_seed53/submission.py",
+      "sha256": "d9f7d15093132360c36f55d6ec37a8e87e196a7b082afc5d19ba876a9f3d5dce"
+    },
+    "c_m4_b_m4_l512_b4_r1_lr3em04_bs512_cosine_w005_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m4_b_m4_l512_b4_r1_lr3em04_bs512_cosine_w005_seed17/submission.py",
+      "sha256": "6b470bbe84728f8b87deea9ff8afcd300ec030ac58a5644defee8e90d9bf524a"
+    },
+    "c_m4_b_m4_l512_b4_r1_lr3em04_bs512_cosine_w005_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m4_b_m4_l512_b4_r1_lr3em04_bs512_cosine_w005_seed31/submission.py",
+      "sha256": "6b470bbe84728f8b87deea9ff8afcd300ec030ac58a5644defee8e90d9bf524a"
+    },
+    "c_m4_b_m4_l512_b4_r1_lr3em04_bs512_cosine_w005_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m4_b_m4_l512_b4_r1_lr3em04_bs512_cosine_w005_seed53/submission.py",
+      "sha256": "6b470bbe84728f8b87deea9ff8afcd300ec030ac58a5644defee8e90d9bf524a"
+    },
+    "c_m5_b_m5_l512_b4_r1_lr3em04_bs1024_cosine_w005_seed17": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m5_b_m5_l512_b4_r1_lr3em04_bs1024_cosine_w005_seed17/submission.py",
+      "sha256": "526c9a124f829dbd3968703fd3b0710e5865e98ebd38d9a7f76e05d7f709cd16"
+    },
+    "c_m5_b_m5_l512_b4_r1_lr3em04_bs1024_cosine_w005_seed31": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m5_b_m5_l512_b4_r1_lr3em04_bs1024_cosine_w005_seed31/submission.py",
+      "sha256": "526c9a124f829dbd3968703fd3b0710e5865e98ebd38d9a7f76e05d7f709cd16"
+    },
+    "c_m5_b_m5_l512_b4_r1_lr3em04_bs1024_cosine_w005_seed53": {
+      "path": "/fsx/mikolaj/runs/one-layer-deeper/direct-fixed-loop-stage-c-all-tasks-20260807-040837/checkpoints/c_m5_b_m5_l512_b4_r1_lr3em04_bs1024_cosine_w005_seed53/submission.py",
+      "sha256": "526c9a124f829dbd3968703fd3b0710e5865e98ebd38d9a7f76e05d7f709cd16"
+    }
+  },
+  "snapshot_note": "Checkpoint submission.py snapshots are hashed because they embed per-run experiment knobs and therefore can legitimately differ from the normalized current local recurrent_forward/submission.py hash.",
+  "gidd_replay_draws_per_seed": {
+    "e1_masked-p0": 250,
+    "e1_uniform-p1": 2000,
+    "e3_masked-p0": 1600,
+    "e3_uniform-p1": 12800
+  },
+  "contracts": {
+    "diffusion_gidd": "nearest corrected 2026-08-06 evidence; not a current local-source run",
+    "diffusion_gidd_uniform": "nearest corrected 2026-08-06 evidence; not a current local-source run",
+    "baseline_adamw": "exact selected artifact; seed-74 orientation only",
+    "recurrent_forward": "exact selected artifacts and 30 hashed configured snapshots; three seeds; public-split selection bias",
+    "dlms_vs_loopholing": "exact selected artifacts; matched E1 grid; one seed; divergences omitted not zero",
+    "recurrent_dlms": "exact selected artifact; fixed-step one-seed internal diagnostic",
+    "loopholing_scaling": "exact selected artifact; one seed and fixed E1-selected LR",
+    "official_endpoint": "exact selected artifact and official evaluator; endpoint-only objective"
+  }
+}
