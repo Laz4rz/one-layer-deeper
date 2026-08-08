@@ -5,7 +5,362 @@
     "p1_candidate": false,
     "wide_p1_candidate": false
   },
-  "generated_utc": "2026-08-08T09:05:31Z",
+  "extended_search_audit": {
+    "audit_repo_head": "6fe196bae6cf8766248dcc268d91791a990b243c",
+    "audit_repo_short": "6fe196b",
+    "audit_repo_tree": "190e2320441ce53f221182c0d3e0746dd2b11516",
+    "campaigns": [
+      {
+        "analysis_sha256": {
+          "confirmation": "498da981193c31cf4f93b36bf7bbd1748b984f5314978fb4995d9ef435047940",
+          "stage0": "0d742eb6c0fb63fd04d2898bb2e1e5b377edaeab627b3bb27b2e5456c7eff5e8",
+          "stage1": "4b6ff027dd587964c580fb111fef3db5c1903bd7ceef4e2f2b777bbc96f663df"
+        },
+        "id": "minimal-optimizer",
+        "jobs": [
+          20226,
+          20227,
+          20228,
+          20229
+        ],
+        "manifest_sha256": {
+          "confirmation_immutable": "6a31ee08578f142de69be5c585149dafd630af4054519f5571b1ddcb26e9f81b",
+          "confirmation_output": "06a70d08e1ac058e2a71c1c8e58c0259e1c2e1f56382f8deb1615a4dca685b65",
+          "stage0_immutable": "e434ce37b8f523e27cd7ae8ecf8789e17cd7eed4a820fa9ac6514c73494c3df7",
+          "stage0_output": "e2e060c06ddbc7f1deebb828a9e69e049bd73872cc0d12244d226da2e7643abb",
+          "stage1_immutable": "6b90ae8734db8676c3112ee8acae159a2b5609ace9b90e8561657dbe0ebaf377",
+          "stage1_output": "015b6840467e9379fa1361995117e3fa51fd7026a7603c2ea10f86d1b7492a4a"
+        },
+        "remediated_scratch_analysis_sha256": "07224432bbc8e7871048cf0136584062e45e64b86446fbad41a1d1d792c6fe1a",
+        "remediated_train_only_representatives": [
+          "A1",
+          "M1",
+          "L1",
+          "R0"
+        ],
+        "result": "L1 advanced on development (+1 exact) but confirmation was -1 aggregate exact, 0/4 positive seeds, token-loss delta -0.000422, tail-diffusion ratio 1.00691; stop reproduced",
+        "roots": {
+          "confirmation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage2-confirmation-20260808T114958Z",
+          "failed_cuda_preflight": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage0-20260808T110700Z",
+          "stage0": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage0-20260808T111004Z-retry1",
+          "stage1": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage1-20260808T113220Z"
+        }
+      },
+      {
+        "analysis_sha256": {
+          "confirmation": "c8767eaadb2ffdb97d664c30c417e4f22452992106389db25f5e2f7ea7f1241b",
+          "fresh_stage1": "2f04759ae25f0cea49cea4792f1386a55f3554095088c6ef622e0cc8b53b9b06",
+          "stage0": "0e99d81f513d07df722659fbfb3e5c2494ab569703f886fa9db959b1d3a69fcc"
+        },
+        "id": "wave2-optimizer",
+        "jobs": [
+          20238,
+          20239,
+          20244,
+          20247
+        ],
+        "manifest_sha256": {
+          "confirmation_immutable": "e168e05bd48c62221ea5d02de41d4b2f822a7dfa19aa78bd57f6bd76e3cd37a1",
+          "confirmation_output": "ffa312c697bf812ae79a90de1775f8218c01bc6a23727859a76cc1742ae781ca",
+          "fresh_stage1_immutable": "f646760c5246f6c487968c11da5971ada6c20b8e42d92bf32bba637ad4241ccb",
+          "fresh_stage1_output": "00b41396e0738d2b309cee4c206c4dc333b8294654d0e8286e95ef76feafa70d",
+          "soap_failed_immutable": "8fd8e2e8ac509a353adfd5959455b5b272d333c3ee326f363597a68a60d2242c",
+          "stage0_immutable": "c2121d4a57d6592b8b51979572c86d47a016263018e8e4a359d9b7f62f97d6a4"
+        },
+        "result": "N1-k010 and U1-k010 advanced; confirmation exact deltas were +1 each but only 1/4 and 2/4 positive seeds, and U1 mean token-loss delta was +0.002968; neither passed; stop reproduced",
+        "roots": {
+          "confirmation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage2-confirmation-20260808T133704Z",
+          "soap_excluded_fresh_stage1": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-soap-excluded-20260808T131000Z",
+          "soap_failed_stage1": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z",
+          "train_only_stage0": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage0-20260808T125500Z"
+        },
+        "soap_recovery": "P1 passed CPU/CUDA preflight and train-only Stage 0, but all six Stage-1 full treatments became nonfinite at steps 7/8 while six zero controls completed. The 78 successful partial-campaign runs were not efficacy-ranked. Fresh seeds 757/761 reran 72 non-SOAP tasks."
+      },
+      {
+        "analysis_sha256": "f9fcabde357e09eebe3a75f0c35a105f3783302fdf619d77090b3d5979f732f1",
+        "id": "objective-routing",
+        "job": 20253,
+        "manifest_sha256": {
+          "immutable": "b411faef2bfecb0a79532e500bc3b730de7f76bb8441cca6d4b017d10e7bae1c",
+          "output": "2ac34fe09c1e3d44905c84018a83961ebc8afb7afa74d0f427afa5879f65e241"
+        },
+        "remediated_fit_gate": "positive tail-median unweighted diffusion fit; M6 fit ratio 0.744465; 0/7 eligible and stop unchanged",
+        "remediated_scratch_analysis_sha256": "77c4dc649a1c19204b104a05d9439f2d4cce6f08a78bde335f879a656fefefc4",
+        "result": "28/28 runs; eligible methods 0/7. Exact deltas M0..M6 were [-6,-1,-4,+2,-4,-5,-1]; M3 was an ineligible head-only control; stop reproduced.",
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-a1-objective-routing-p1-stage1-20260808T150000Z"
+      },
+      {
+        "analysis_sha256": {
+          "fresh_stage2a": "64e7dc2b0d4d2957cd1d8c7c7ad5c9bdb0774ab34177b836e39a24f375ef4821",
+          "oa": "0dd172665ff718a9aca108916ec0bcdcea15b1a09e052871d8cd4935306c8a40"
+        },
+        "id": "formulation-oa-and-fresh-seeds",
+        "jobs": [
+          20258,
+          20259,
+          20260,
+          20262
+        ],
+        "manifest_sha256": {
+          "fresh_immutable": "bcaf076f19d99a65189291a07e7feaa6bdd63a9b515f15dc19ed2bfe431ef9c4",
+          "fresh_output": "ba0aed8e600b4d84b3249e7a79f09c0f099acc80dcf145a4a46d54570411b918",
+          "oa_immutable": "795b98b72f891d6c0fd8f5d25b702bbfb40373bb8959dc0d4b3c47a0a9b00da5",
+          "oa_output": "5eb507206620b1e4ee88588c5857ca6e63094b326601cc30097790de4223e855"
+        },
+        "recovery": "first root failed before training; job 20259 completed 72 OA runs but wrapper-only anchor fields failed, job 20260 added two anchors, then analysis-only float32/component-gate recoveries added no runs and did not change selection",
+        "result": "11/36 OA cells eligible; F20,F13,F09,F11,F24,F14 advanced. Fresh seeds 827/829 yielded 0/6 eligible; F11 had +3 aggregate and both seeds positive but failed per-seed fit/health; stop reproduced.",
+        "roots": {
+          "failed_preflight": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-formulation-p1-stage1-20260808T163000Z",
+          "fresh_stage2a": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-formulation-p1-stage2a-20260808T190000Z",
+          "oa_with_recoveries": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-formulation-p1-stage1-20260808T170000Z"
+        }
+      },
+      {
+        "analysis_sha256": "2cc576a42afb1e99ca64292b260f38ae9db3e32ae2faf9a15db2ebd9c4dc4884",
+        "id": "inference-use",
+        "jobs": [
+          20263,
+          20264,
+          20265
+        ],
+        "manifest_sha256": {
+          "external_inputs": "1ba22de18a0b5e16e77f441cd5b4fac52aac8a6b9452333c287277b291acf56e",
+          "immutable": "7ecc4ec6713c3a9b43132ace0d52c8c14a5d3157ec8019718f5c21f1d88c434c",
+          "output": "a4926a8b67b3c68d680d851fb13a7c384af05fdfe18738af23f4143653d7858d"
+        },
+        "result": "Pooled strict baseline 201/12800; deltas midpoint/alternating/blend-.25/blend-.5/carry-2 = +2/-3/-4/-11/-19. Only 2/8 checkpoints beat both shadow controls; mechanism gate failed. CUDA-p50 midpoint speedup was 1.034x; no candidate.",
+        "roots": {
+          "canonical": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-inference-use-development-attempt3-20260808T161500Z",
+          "modelspec_failure": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-inference-use-development-20260808T160000Z",
+          "timing_superseded": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-inference-use-development-attempt2-20260808T161100Z"
+        }
+      },
+      {
+        "analysis_sha256": {
+          "confirmation": "e9c5bd4ef6b24081fa789ea4843917f1c8d3af38007aabf3f01a017b0705668b",
+          "lifecycle_resolution": "4dd2bb71590f6c9ddec562c13357076fb1f04a714d090e36234bdee04722cd2c",
+          "screen": "6fc8054e45c0878bf06f9d293aec8eb0b9ef2b4662952d0289fa275b1c1b19f6"
+        },
+        "future_loader_contract": "capture concrete official training loader after batch resolution; legacy inference rejected by default",
+        "id": "batch-by-optimizer",
+        "jobs": [
+          20273,
+          20275
+        ],
+        "lifecycle_recovery": "144/144 runs completed; original analysis rejected pre-resize loader telemetry. A no-rerun lifecycle-aware analysis derived actual cycles from immutable source batch size and official steps; U-b128-lr06 was the sole eligible cell.",
+        "manifest_sha256": {
+          "confirmation_immutable": "cb7e55f677af4a6bf089ffc1b39170ad4e58cfa42f711dc63eebd423ad7523d1",
+          "confirmation_output": "62c649cf43d1592ba87de1a3230d97a76a55819eb0fcb0cd1433e979ea8af66f",
+          "screen_immutable": "3405612aafc790b7114b0323121f652bcdfba0ad5ecd35a93031634dcfb7481b",
+          "screen_resolved_output": "17257c68871bceb2ab284ecd329721798f293d3f84fe26bef9d3954aec67743c"
+        },
+        "remediated_scratch_screen_analysis_sha256": "417a896aa3425dd2f037760e176248b726981dd79da8d2339f968a2ff001311a",
+        "result": "screen +2 aggregate exact with both seeds positive; confirmation -4 aggregate, 0/4 positive, mean loss delta +0.013153 and seed-911 fit ratio 1.224; stop reproduced",
+        "roots": {
+          "confirmation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-batch-optimizer-confirmation-20260808T-final",
+          "development_screen": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-batch-optimizer-interaction-dryrun-20260808T-final"
+        }
+      }
+    ],
+    "conclusion": {
+      "candidate": null,
+      "qualification": "All final decisions are conservative stops. Minimal optimizer Stage 0 opened the unsplit 150-example test and OOD through the stock evaluator, and its post-hoc representative rationale consulted full-test metrics before the later 100/50 partition. Thus that branch must not be described as pristine confirmation, although its failed confirmation and the overall no-candidate conclusion remain valid.",
+      "status": "scientific no-candidate decisions reproduced; immutable artifacts integral; remediated repository tooling committed at 6fe196b",
+      "stop_decisions_reproduced": true,
+      "successor_or_hosted_work_authorized": false,
+      "tooling_remediation_complete": true
+    },
+    "partition_audit": {
+      "canonical_confirmation_runs": "physical runtime data was train plus confirmation only; raw telemetry loaded exactly train/confirmation_id",
+      "canonical_development_runs": "physical runtime data was train plus development only (inference-use was evaluation-only development); raw telemetry loaded exactly train/development_id where training occurred",
+      "frozen_sha256": {
+        "confirmation_50_jsonl": "89649df26784a6573e3992707d7eab1f9f1f2ec249e6f6ece19681fe34fba609",
+        "development_100_jsonl": "3cc1b5e56a9faeea0fe1b73c18083a1e86103b9e89df8b4788d922504a504dfd",
+        "partition_attestation": "5c12d8506d051fa8decc83c10d0910608690c82254845945bcdf2994896013b7",
+        "train_jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146"
+      },
+      "global_holdout_caveat": "The same frozen 50 examples were reused for minimal, wave-2, and batch confirmations. Runtime isolation passed, but this is a branch-wise confirmation partition, not an untouched global final holdout.",
+      "minimal_stage0_exception": {
+        "analysis_use": "OOD was excluded, but full-test loss/exact was retained and cited in representative rationales despite the prespecification saying operational calibration only and no ranking/promotion",
+        "finding": "evaluator/data/generated was a symlink to the full data tree; all 16 stock-evaluator results contain 150-example test and 100-example OOD evaluations",
+        "impact": "later confirmation is not pristine with respect to optimizer/LR choice; a train-only counterfactual still yields A1, M1, L1 and conservative R0, and Stage 2 failed, so no positive claim survives",
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage0-20260808T111004Z-retry1"
+      },
+      "ood_after_minimal_stage0": "absent and not loaded in all paired optimizer, objective-routing, formulation, inference-use, and batch campaigns"
+    },
+    "raw_recomputation": {
+      "canonical_paired_training_pairs": 195,
+      "canonical_paired_training_runs": 390,
+      "cpu_source_contracts": "290/290 passed",
+      "cuda_source_preflights": "290/290 passed",
+      "inference": {
+        "baseline_replay": "128/128",
+        "crn_boundaries_and_final_rng": "768/768",
+        "draws": 128,
+        "method_draws": 768,
+        "state_mutation_checks": "8/8",
+        "workers": "8/8"
+      },
+      "pair_contracts": "195/195 source hashes, embedded/standalone official results, checkpoint/component/optimizer hashes, model and optimizer groups, common draws, first-step unweighted components, and 250-call ramps passed",
+      "pair_scalar_comparisons_to_analysis": 4055,
+      "pair_scalar_max_absolute_error": 0.0,
+      "sha256_manifests": {
+        "entries_verified": 6724,
+        "files_verified": 36,
+        "mismatches": 0
+      },
+      "successful_official_training_runs_including_operational_and_superseded_recovery_runs": 516
+    },
+    "remediation_reanalysis": {
+      "decisions_unchanged": true,
+      "immutable_fsx_artifacts_modified": false,
+      "outputs": {
+        "batch_confirmation": {
+          "result": "failed gates",
+          "sha256": "e9c5bd4ef6b24081fa789ea4843917f1c8d3af38007aabf3f01a017b0705668b"
+        },
+        "batch_screen": {
+          "result": "U-b128-lr06 only",
+          "sha256": "417a896aa3425dd2f037760e176248b726981dd79da8d2339f968a2ff001311a"
+        },
+        "formulation_stage1": {
+          "result": "six advanced",
+          "sha256": "0dd172665ff718a9aca108916ec0bcdcea15b1a09e052871d8cd4935306c8a40"
+        },
+        "formulation_stage2a": {
+          "result": "stop",
+          "sha256": "64e7dc2b0d4d2957cd1d8c7c7ad5c9bdb0774ab34177b836e39a24f375ef4821"
+        },
+        "inference_use": {
+          "result": "no candidate",
+          "sha256": "2cc576a42afb1e99ca64292b260f38ae9db3e32ae2faf9a15db2ebd9c4dc4884"
+        },
+        "minimal_confirmation": {
+          "result": "fail",
+          "sha256": "498da981193c31cf4f93b36bf7bbd1748b984f5314978fb4995d9ef435047940"
+        },
+        "minimal_stage0": {
+          "result": "A1/M1/L1/R0 train-only representatives",
+          "sha256": "07224432bbc8e7871048cf0136584062e45e64b86446fbad41a1d1d792c6fe1a"
+        },
+        "minimal_stage1": {
+          "result": "L1 only",
+          "sha256": "4b6ff027dd587964c580fb111fef3db5c1903bd7ceef4e2f2b777bbc96f663df"
+        },
+        "objective_routing": {
+          "result": "0/7 eligible",
+          "sha256": "77c4dc649a1c19204b104a05d9439f2d4cce6f08a78bde335f879a656fefefc4"
+        },
+        "wave2_confirmation": {
+          "result": "none passed",
+          "sha256": "c8767eaadb2ffdb97d664c30c417e4f22452992106389db25f5e2f7ea7f1241b"
+        },
+        "wave2_stage0": {
+          "result": "operational screen only",
+          "sha256": "0e99d81f513d07df722659fbfb3e5c2494ab569703f886fa9db959b1d3a69fcc"
+        },
+        "wave2_stage1": {
+          "result": "N1/U1",
+          "sha256": "2f04759ae25f0cea49cea4792f1386a55f3554095088c6ef622e0cc8b53b9b06"
+        }
+      },
+      "scratch_root": "/tmp/nextlat-remediation-reanalysis"
+    },
+    "tooling_audit": {
+      "commit_status": "committed as 6fe196bae6cf8766248dcc268d91791a990b243c",
+      "known_good": {
+        "ast_parse": "96 Python sources passed",
+        "credential_scan": "324 scoped files, 10 secret patterns, zero hits (323 files in 6fe196b plus this record)",
+        "fsx_independent_generator_tests": "48 passed in 82.24s with tests/fixtures/nextlat-extended with no /fsx or dated-job dependencies",
+        "json_parse": "80 scoped JSON files passed (79 files in 6fe196b plus this schema-5 validation record)",
+        "license_test": "passed complete pinned license/NOTICE/provenance hash test",
+        "nextlat_pytest": "88 passed in 83.51s",
+        "official_validator": "all ten submissions passed against 8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+        "ruff": "72 Python files passed check and format check",
+        "shell_syntax": "50 NextLat shell/sbatch files passed bash -n",
+        "tracked_submission_unchanged_sha256": "feef559a7d661a0cf32a91a9bf378ce45534c3a8391c8b2c25b36f4b3606e066"
+      },
+      "resolved_fixes": [
+        {
+          "analyzer_sha256": "4bba4606bfe5899d49b4728244498493331d42eb896c5eeffa1953d17193f185",
+          "id": "minimal-stage0-sealing-and-reproducibility",
+          "paths": [
+            "scripts/slurm/analyze-nextlat-optimizer-p1-stage0.py",
+            "scripts/slurm/submit-nextlat-optimizer-p1-stage0.sh",
+            "scripts/slurm/nextlat-optimizer-p1-stage0.sbatch",
+            "scripts/slurm/run-nextlat-optimizer-p1-worker.sh",
+            "tests/test_nextlat_minimal_optimizer_stage0_analyzer.py"
+          ],
+          "resolution": "future roots physically materialize train plus 32-record train_probe only; worker rejects every other evaluation split; deterministic train-only analyzer added and historical counterfactual reproduces A1/M1/L1/R0"
+        },
+        {
+          "id": "remove-stale-formulation-recovery",
+          "resolution": "job-20259-specific sbatch deleted; no recovery launcher retained; standard analyzer contains durable component-gate behavior"
+        },
+        {
+          "hashes": {
+            "analyzer": "8113f88869f575140466b303ea29046e18f4c091eddcf9669853ca651ef842c1",
+            "telemetry": "3171f2aef431e4c0a653f71706b44dd59afea4e9dad591cabf164bca691b00ff"
+          },
+          "id": "batch-loader-lifecycle",
+          "paths": [
+            "scripts/slurm/nextlat_paired_telemetry.py",
+            "scripts/slurm/analyze-nextlat-batch-optimizer-interaction.py",
+            "tests/test_nextlat_batch_optimizer_tooling.py"
+          ],
+          "resolution": "shared telemetry intercepts official _with_batch_size and attests the concrete post-resolution loader; analyzer fails legacy markers closed unless exact audited immutable root and --historical-overlay are supplied; development_examples_accessed=100 emitted"
+        },
+        {
+          "id": "objective-m6-fit-gate",
+          "resolution": "negative total train loss removed from fit gating; strictly positive unweighted diffusion tail-median ratio is used; M6 and all methods still fail efficacy/promotion"
+        },
+        {
+          "id": "inference-lint-and-tests",
+          "paths": [
+            "scripts/slurm/analyze-nextlat-inference-use.py",
+            "scripts/slurm/materialize-nextlat-inference-use.py",
+            "scripts/slurm/nextlat-inference-use-worker.py",
+            "tests/test_nextlat_inference_use_tooling.py"
+          ],
+          "resolution": "all imports and B023 timing closures fixed; local fixtures cover call schedules, CRN boundaries, state mutation, hashes, shadow controls, CUDA timing aggregation, and explicit hashed materialization inputs",
+          "worker_sha256": "88eb788e3a3871cac2effe844fb50280564c6931a2f065ea35bcd837d86b0931"
+        },
+        {
+          "id": "formatting",
+          "resolution": "all 72 scoped Python files pass ruff format --check; inference passes ruff check with zero errors"
+        },
+        {
+          "hashes": {
+            "formulation_telemetry": "be2aacf764d0b54d93e95cf4cec2af5fbf84018bc6a96fd10d9d0c256125c15a",
+            "paired_telemetry": "3171f2aef431e4c0a653f71706b44dd59afea4e9dad591cabf164bca691b00ff",
+            "paired_worker": "8880b164633232dd79379d57d7217e2dbe164e0cabd75a13e89e750d9c93b445"
+          },
+          "id": "deduplicate-campaign-runtime",
+          "resolution": "six optimizer/batch telemetry entry points and six workers now use one shared parameterized implementation; two formulation telemetry entry points use one shared implementation; standalone generated submission sources are unchanged in architecture"
+        },
+        {
+          "id": "third-party-licensing",
+          "notices_sha256": "098a0d2ab16ba8305cf0ca5127a38ea872632d7d267da304b2db16349958c6d8",
+          "provenance_sha256": "67b5d53c8ce003b2b902ac69bce93ca19dbdef986dc5aa34345ea1a6b97ef2ba",
+          "resolution": "normalized pinned snapshots now include complete AdEMAMix, Schedule-Free, SOAP, PyTorch, and GaLore licenses, PyTorch NOTICE, consolidated notices, SPDX IDs, commits, upstream/repository hashes, and transitive attribution",
+          "soap_reference_sha256": "4f77f67a4cc346f668ac9c9c79e1c9effc1b9709dd77234db93ca7ff164b1906"
+        },
+        {
+          "id": "hermetic-tests-and-archival-defaults",
+          "resolution": "all listed generator tests use repository fixtures; no test code requires /fsx; dated predecessor roots and jobs were removed from repository configs/materializer defaults; runtime inputs are supplied by CLI and pinned hashes"
+        }
+      ],
+      "scope": {
+        "committed_additions": 75267,
+        "committed_files": 323,
+        "committed_nextlat_scripts": 107,
+        "committed_nextlat_tests": 12,
+        "fixture_entries": 204
+      },
+      "unresolved_issues": []
+    }
+  },
+  "generated_utc": "2026-08-08T18:39:25Z",
   "immutable_artifacts": {
     "hosted_p1": {
       "completed_steps": 421,
@@ -687,9 +1042,113 @@
       "scientific_conclusion_unchanged": "no-candidate",
       "scratch_runs_reanalyzed": 264,
       "status": "passed"
+    },
+    {
+      "check": "extended_remediation_nextlat_pytest",
+      "seconds": 83.51,
+      "status": "passed",
+      "tests": 88
+    },
+    {
+      "check": "extended_remediation_official_ten",
+      "status": "passed",
+      "submissions": 10
+    },
+    {
+      "check": "extended_remediation_ruff",
+      "format_files": 72,
+      "python_files": 72,
+      "status": "passed"
+    },
+    {
+      "check": "extended_remediation_shell_syntax",
+      "shell_scripts": 50,
+      "status": "passed"
+    },
+    {
+      "check": "extended_remediation_license_bundle",
+      "direct_references": 3,
+      "status": "passed",
+      "transitive_references": 2,
+      "pinned_file_hashes": 9,
+      "provenance_sha256": "67b5d53c8ce003b2b902ac69bce93ca19dbdef986dc5aa34345ea1a6b97ef2ba",
+      "soap_reference_sha256": "4f77f67a4cc346f668ac9c9c79e1c9effc1b9709dd77234db93ca7ff164b1906"
+    },
+    {
+      "check": "extended_remediation_secret_scan",
+      "files": 324,
+      "hits": 0,
+      "status": "passed",
+      "patterns": 10
+    },
+    {
+      "analysis_outputs": 12,
+      "check": "extended_remediation_scratch_reanalysis",
+      "decisions_unchanged": true,
+      "status": "passed"
+    },
+    {
+      "check": "extended_final_tree_repository_hashes",
+      "commit": "6fe196bae6cf8766248dcc268d91791a990b243c",
+      "repository_hash_references": 23,
+      "status": "passed",
+      "tree": "190e2320441ce53f221182c0d3e0746dd2b11516",
+      "unique_repository_files": 20
+    },
+    {
+      "check": "extended_final_schema_and_finite_values",
+      "json_files": 80,
+      "numeric_values_finite": true,
+      "schema_version": 5,
+      "status": "passed"
+    },
+    {
+      "available_roots": 23,
+      "check": "referenced_fsx_roots_available",
+      "referenced_roots": 23,
+      "status": "passed"
+    },
+    {
+      "check": "extended_fsx_sha256_manifests",
+      "entries_verified": 6724,
+      "manifests": 36,
+      "mismatches": 0,
+      "roots": 17,
+      "status": "passed"
+    },
+    {
+      "check": "prior_and_wide_stable_fsx_sha256_manifests",
+      "entries_verified": 3750,
+      "manifests": 16,
+      "mismatches": 0,
+      "roots": 6,
+      "status": "passed"
+    },
+    {
+      "check": "wide_superseded_lifecycle_manifest_caveat",
+      "expected_mismatches": 4,
+      "manifest_files": 3,
+      "reason": "two Stage-0 live streams and the Stage-1/Stage-2 successor execution-state files changed after their predecessor manifests; final Stage-3 and all stable manifests verify",
+      "status": "expected_lifecycle_mutations_confirmed"
+    },
+    {
+      "canonical_paired_training_pairs": 195,
+      "canonical_paired_training_runs": 390,
+      "check": "extended_key_result_counts",
+      "inference_workers": 8,
+      "status": "passed",
+      "successful_official_training_runs_including_operational_and_superseded_recovery_runs": 516
+    },
+    {
+      "check": "hosted_status_revalidation",
+      "extended_campaign_hosted_launches": 0,
+      "prior_hosted_retry_count": 0,
+      "prior_hosted_submission_count": 1,
+      "prior_hosted_terminal_status": "succeeded",
+      "status": "passed"
     }
   ],
-  "schema_version": 3,
+  "schema_version": 5,
   "submission_sources": {
     "p0": {
       "path": "submissions/nextlat_dlms_p0/submission.py",
