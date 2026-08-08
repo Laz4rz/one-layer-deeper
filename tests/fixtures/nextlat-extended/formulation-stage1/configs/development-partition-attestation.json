@@ -1,0 +1,30 @@
+{
+  "confirmation_access": "prohibited-not-materialized",
+  "confirmation_files_present": 0,
+  "development_examples": 100,
+  "evaluated_splits": [
+    "development_id"
+  ],
+  "loaded_splits": [
+    "train",
+    "development_id"
+  ],
+  "ood_access": "prohibited-not-materialized",
+  "ood_files_present": 0,
+  "outcomes_consulted_for_partition": false,
+  "predecessor_partition_attestation_sha256": "5c12d8506d051fa8decc83c10d0910608690c82254845945bcdf2994896013b7",
+  "runtime_data_root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-formulation-p1-stage1-20260808T170000Z/data/development-id",
+  "runtime_data_root_files": [
+    "dataset_config.json",
+    "test.jsonl",
+    "train.jsonl"
+  ],
+  "runtime_file_sha256": {
+    "dataset_config.json": "1f70c2309ce1f89a1f7b98863fd94392edc853b7355da27108f2f38dc11d4c08",
+    "test.jsonl": "3cc1b5e56a9faeea0fe1b73c18083a1e86103b9e89df8b4788d922504a504dfd",
+    "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146"
+  },
+  "schema_version": 1,
+  "status": "frozen-reused",
+  "train_examples": 600
+}

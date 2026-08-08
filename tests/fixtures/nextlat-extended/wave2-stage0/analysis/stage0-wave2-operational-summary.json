@@ -1,0 +1,1254 @@
+{
+  "analysis_scope": "train-only optimizer operation; no ID/OOD/hosted efficacy consulted",
+  "attempted_training_failures": [],
+  "configurations": [
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "B0",
+      "exclusion_reasons": [],
+      "family": "baseline",
+      "learning_rate": 0.0006,
+      "maximum_process_memory_mib": 1882.0,
+      "minimum_update_ratio_vs_matched_baseline": 1.0,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "fused_adamw",
+      "recursive_optimizer_state_bytes": 124000636,
+      "recursive_optimizer_state_elements": 31000159,
+      "runs": [
+        {
+          "completed_training_steps": 524,
+          "final_train_loss": 0.08020200580358505,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.156,
+            "200": 0.139,
+            "300": 0.14
+          },
+          "fixed_trajectory_mean_loss": 0.14500000000000002,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -7.999999999999994e-05,
+          "gpu_monitor_sha256": "1e69c6d88a88be6645e43a3590e76b6905c1e1483033489edee26c0c694daca9",
+          "peak_process_memory_mib": 1882.0,
+          "recursive_optimizer_state_bytes": 124000636,
+          "recursive_optimizer_state_elements": 31000159,
+          "result_sha256": "d0db589eb6f6ee64743ae71147ca35340e289d2d64b9c8af2d96399a0dcab965",
+          "run_id": "s0w2-b0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.730645918148223,
+          "training_seconds": 60.01846884097904
+        },
+        {
+          "completed_training_steps": 515,
+          "final_train_loss": 0.11727256327867508,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.187,
+            "200": 0.146,
+            "300": 0.142
+          },
+          "fixed_trajectory_mean_loss": 0.15833333333333333,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00022500000000000005,
+          "gpu_monitor_sha256": "b1c7b4ad32e0046315c037af864e588b726f124a4e31bde7706981478b98c11c",
+          "peak_process_memory_mib": 1882.0,
+          "recursive_optimizer_state_bytes": 124000636,
+          "recursive_optimizer_state_elements": 31000159,
+          "result_sha256": "363c5f5bb7e5160a571bb567e87f4bc48262101360ad35464071ed7c19713d4c",
+          "run_id": "s0w2-b0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.567937695925245,
+          "training_seconds": 60.10781337087974
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.15166666666666667,
+      "two_seed_mean_final_train_loss": 0.09873728454113007,
+      "two_seed_mean_steps_per_second": 8.649291807036734,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "E0",
+      "exclusion_reasons": [],
+      "family": "ademamix",
+      "learning_rate": 0.0003,
+      "maximum_process_memory_mib": 1930.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9922330097087378,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "ademamix",
+      "recursive_optimizer_state_bytes": 186000624,
+      "recursive_optimizer_state_elements": 46500156,
+      "runs": [
+        {
+          "completed_training_steps": 522,
+          "final_train_loss": 0.08837439864873886,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.161,
+            "200": 0.144,
+            "300": 0.146
+          },
+          "fixed_trajectory_mean_loss": 0.15033333333333332,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -7.500000000000006e-05,
+          "gpu_monitor_sha256": "7a8f3c023e97aa94027e5028178f9697980af4f8cea1cf8a4a090e98f89712e5",
+          "peak_process_memory_mib": 1930.0,
+          "recursive_optimizer_state_bytes": 186000624,
+          "recursive_optimizer_state_elements": 46500156,
+          "result_sha256": "8555fa5099e923fe02d304f894ff8afd0fedc939b4a0bcdbbb6b6f83e975e664",
+          "run_id": "s0w2-e0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.696069018533228,
+          "training_seconds": 60.02712247194722
+        },
+        {
+          "completed_training_steps": 511,
+          "final_train_loss": 0.10681427270174026,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.187,
+            "200": 0.149,
+            "300": 0.135
+          },
+          "fixed_trajectory_mean_loss": 0.157,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00026,
+          "gpu_monitor_sha256": "f9101ba8a60edf0a4f11cff59e4eb31315b61580f40f754068831544db98d891",
+          "peak_process_memory_mib": 1930.0,
+          "recursive_optimizer_state_bytes": 186000624,
+          "recursive_optimizer_state_elements": 46500156,
+          "result_sha256": "e9276cdfade63d94bb0c720a766322fec7a499b41f123b55369849861352f2a5",
+          "run_id": "s0w2-e0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.516391056522517,
+          "training_seconds": 60.00194173899945
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.15366666666666667,
+      "two_seed_mean_final_train_loss": 0.09759433567523956,
+      "two_seed_mean_steps_per_second": 8.606230037527872,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "E1",
+      "exclusion_reasons": [],
+      "family": "ademamix",
+      "learning_rate": 0.0003,
+      "maximum_process_memory_mib": 1930.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9904580152671756,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "ademamix",
+      "recursive_optimizer_state_bytes": 186000624,
+      "recursive_optimizer_state_elements": 46500156,
+      "runs": [
+        {
+          "completed_training_steps": 519,
+          "final_train_loss": 0.09985997527837753,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.161,
+            "200": 0.152,
+            "300": 0.146
+          },
+          "fixed_trajectory_mean_loss": 0.153,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -7.500000000000006e-05,
+          "gpu_monitor_sha256": "daa2066514c7fe7562f70358ba6d89f87a68b8aa18d4cf4372f103e7d30828f0",
+          "peak_process_memory_mib": 1930.0,
+          "recursive_optimizer_state_bytes": 186000624,
+          "recursive_optimizer_state_elements": 46500156,
+          "result_sha256": "52df1166ebfe261cadecf934fedbad7b764fe75b38fcfc7d9a7cec817c4c7c4e",
+          "run_id": "s0w2-e1-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.645569184419951,
+          "training_seconds": 60.03074973192997
+        },
+        {
+          "completed_training_steps": 513,
+          "final_train_loss": 0.13002461194992065,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.187,
+            "200": 0.15,
+            "300": 0.143
+          },
+          "fixed_trajectory_mean_loss": 0.16,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00022000000000000006,
+          "gpu_monitor_sha256": "80b0a0962d0ebb30ca065380537d1def34e5cf81017fcb5ca21f8b84694f95c0",
+          "peak_process_memory_mib": 1930.0,
+          "recursive_optimizer_state_bytes": 186000624,
+          "recursive_optimizer_state_elements": 46500156,
+          "result_sha256": "208d599c0a21fd04821e594cb3519618fbb59f040a249a6163f180d54e3cfdfe",
+          "run_id": "s0w2-e1-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.530037531897001,
+          "training_seconds": 60.14041533600539
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.1565,
+      "two_seed_mean_final_train_loss": 0.1149422936141491,
+      "two_seed_mean_steps_per_second": 8.587803358158476,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "E2",
+      "exclusion_reasons": [],
+      "family": "ademamix",
+      "learning_rate": 0.0006,
+      "maximum_process_memory_mib": 1930.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9844660194174757,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "ademamix",
+      "recursive_optimizer_state_bytes": 186000624,
+      "recursive_optimizer_state_elements": 46500156,
+      "runs": [
+        {
+          "completed_training_steps": 519,
+          "final_train_loss": 0.12831081449985504,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.157,
+            "200": 0.143,
+            "300": 0.156
+          },
+          "fixed_trajectory_mean_loss": 0.152,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -5.000000000000005e-06,
+          "gpu_monitor_sha256": "9f53c8e8fe0bf0d1730c3f3c19dd1a5567363babe172dcee80dca91a534616e2",
+          "peak_process_memory_mib": 1930.0,
+          "recursive_optimizer_state_bytes": 186000624,
+          "recursive_optimizer_state_elements": 46500156,
+          "result_sha256": "a5c9155deffdc0b26023af032fc31527b16369f51a1e75193934f4f7d2bff6f9",
+          "run_id": "s0w2-e2-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.647702854340041,
+          "training_seconds": 60.01593819097616
+        },
+        {
+          "completed_training_steps": 507,
+          "final_train_loss": 0.13892915844917297,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.187,
+            "200": 0.163,
+            "300": 0.145
+          },
+          "fixed_trajectory_mean_loss": 0.165,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00021000000000000006,
+          "gpu_monitor_sha256": "0e20ce8d86fb1f086180c57740f5581117cf042914bc028b3f5d386db3de62fe",
+          "peak_process_memory_mib": 1930.0,
+          "recursive_optimizer_state_bytes": 186000624,
+          "recursive_optimizer_state_elements": 46500156,
+          "result_sha256": "780a28694c975cb71bf07aff069525e48fec901debfa3846eb340389ecf559b9",
+          "run_id": "s0w2-e2-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.430824939367014,
+          "training_seconds": 60.136463945847936
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.1585,
+      "two_seed_mean_final_train_loss": 0.133619986474514,
+      "two_seed_mean_steps_per_second": 8.539263896853527,
+      "weight_decay": 0.015
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "S0",
+      "exclusion_reasons": [],
+      "family": "schedule_free_adamw",
+      "learning_rate": 0.0003,
+      "maximum_process_memory_mib": 1890.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9942748091603053,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "schedule_free_adamw",
+      "recursive_optimizer_state_bytes": 124000416,
+      "recursive_optimizer_state_elements": 31000104,
+      "runs": [
+        {
+          "completed_training_steps": 521,
+          "final_train_loss": 0.132529154419899,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.157,
+            "200": 0.143,
+            "300": 0.14
+          },
+          "fixed_trajectory_mean_loss": 0.14666666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -8.499999999999992e-05,
+          "gpu_monitor_sha256": "617ee7cac5da0e23ee7dfc926ee4505b2a90a09a5275e64733ffe78ba6154921",
+          "peak_process_memory_mib": 1890.0,
+          "recursive_optimizer_state_bytes": 124000416,
+          "recursive_optimizer_state_elements": 31000104,
+          "result_sha256": "ed891a70cb53c61d741e2dff54e5c2923297e336f961723e446009d42fdfd122",
+          "run_id": "s0w2-s0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.660377949489973,
+          "training_seconds": 60.15903728897683
+        },
+        {
+          "completed_training_steps": 513,
+          "final_train_loss": 0.11393218487501144,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.187,
+            "200": 0.151,
+            "300": 0.139
+          },
+          "fixed_trajectory_mean_loss": 0.159,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00023999999999999995,
+          "gpu_monitor_sha256": "5c398f9e6e0850ef50cc22c387c1c8071618c1e5470b0919e5efbf1eaa2e40b5",
+          "peak_process_memory_mib": 1890.0,
+          "recursive_optimizer_state_bytes": 124000416,
+          "recursive_optimizer_state_elements": 31000104,
+          "result_sha256": "34ee5fa5f462117e0a14fb334ef75214efce624c97d08c6ec3b53c80d003076e",
+          "run_id": "s0w2-s0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.538953108133635,
+          "training_seconds": 60.07762233889662
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.15283333333333332,
+      "two_seed_mean_final_train_loss": 0.12323066964745522,
+      "two_seed_mean_steps_per_second": 8.599665528811805,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "S1",
+      "exclusion_reasons": [],
+      "family": "schedule_free_adamw",
+      "learning_rate": 0.0006,
+      "maximum_process_memory_mib": 1890.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9942748091603053,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "schedule_free_adamw",
+      "recursive_optimizer_state_bytes": 124000416,
+      "recursive_optimizer_state_elements": 31000104,
+      "runs": [
+        {
+          "completed_training_steps": 521,
+          "final_train_loss": 0.09953414648771286,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.15,
+            "200": 0.136,
+            "300": 0.13
+          },
+          "fixed_trajectory_mean_loss": 0.1386666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -9.999999999999995e-05,
+          "gpu_monitor_sha256": "18bd8795a9afafc3016e51dcf9084b943034bce3f540401e92fc1d1114d322e6",
+          "peak_process_memory_mib": 1890.0,
+          "recursive_optimizer_state_bytes": 124000416,
+          "recursive_optimizer_state_elements": 31000104,
+          "result_sha256": "cd768582447170d1eece491058e409f732b1db7e66d6cf7d799a7d709830bdee",
+          "run_id": "s0w2-s1-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.660580680142251,
+          "training_seconds": 60.1576290599769
+        },
+        {
+          "completed_training_steps": 513,
+          "final_train_loss": 0.10081207752227783,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.181,
+            "200": 0.142,
+            "300": 0.138
+          },
+          "fixed_trajectory_mean_loss": 0.15366666666666665,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0002149999999999999,
+          "gpu_monitor_sha256": "570cf2b50a7d68c936b9c72dcab1142aeeac9d3f3dccc27eda13d5763274d9fc",
+          "peak_process_memory_mib": 1890.0,
+          "recursive_optimizer_state_bytes": 124000416,
+          "recursive_optimizer_state_elements": 31000104,
+          "result_sha256": "29634a7df9f80f0d3eb3535e7c155f6e4090cc71a189419984807ebaf7bfc37d",
+          "run_id": "s0w2-s1-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.53983271783435,
+          "training_seconds": 60.07143429503776
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.14616666666666667,
+      "two_seed_mean_final_train_loss": 0.10017311200499535,
+      "two_seed_mean_steps_per_second": 8.600206698988302,
+      "weight_decay": 0.015
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "S2",
+      "exclusion_reasons": [],
+      "family": "schedule_free_adamw",
+      "learning_rate": 0.001,
+      "maximum_process_memory_mib": 1890.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9904580152671756,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "schedule_free_adamw",
+      "recursive_optimizer_state_bytes": 124000416,
+      "recursive_optimizer_state_elements": 31000104,
+      "runs": [
+        {
+          "completed_training_steps": 519,
+          "final_train_loss": 0.049070216715335846,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.143,
+            "200": 0.135,
+            "300": 0.124
+          },
+          "fixed_trajectory_mean_loss": 0.134,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -9.499999999999995e-05,
+          "gpu_monitor_sha256": "8c2378bba47f4a03a8a57c5ed55a5282cfe41acb2adbc7f5c5d6228af7e83cdc",
+          "peak_process_memory_mib": 1890.0,
+          "recursive_optimizer_state_bytes": 124000416,
+          "recursive_optimizer_state_elements": 31000104,
+          "result_sha256": "958e810822549c64a33a4166e415ae70ae36c67162ef98581836e042566093f9",
+          "run_id": "s0w2-s2-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.648822817231574,
+          "training_seconds": 60.00816654099617
+        },
+        {
+          "completed_training_steps": 513,
+          "final_train_loss": 0.06543128192424774,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.175,
+            "200": 0.143,
+            "300": 0.135
+          },
+          "fixed_trajectory_mean_loss": 0.151,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0001999999999999999,
+          "gpu_monitor_sha256": "ff622bd029db48a4848ab06017aba997c3a190985db3eaa38a054d686ea53c28",
+          "peak_process_memory_mib": 1890.0,
+          "recursive_optimizer_state_bytes": 124000416,
+          "recursive_optimizer_state_elements": 31000104,
+          "result_sha256": "8841187fe3d0abe77c690ed36225383ab7f288109e43990f25c76bded176eaf4",
+          "run_id": "s0w2-s2-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.53460438860376,
+          "training_seconds": 60.108234270941466
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.14250000000000002,
+      "two_seed_mean_final_train_loss": 0.057250749319791794,
+      "two_seed_mean_steps_per_second": 8.591713602917668,
+      "weight_decay": 0.009
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "P0",
+      "exclusion_reasons": [],
+      "family": "bounded_soap",
+      "learning_rate": 0.0003,
+      "maximum_process_memory_mib": 2044.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.8718446601941747,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "bounded_soap",
+      "recursive_optimizer_state_bytes": 184431008,
+      "recursive_optimizer_state_elements": 46107752,
+      "runs": [
+        {
+          "completed_training_steps": 483,
+          "final_train_loss": 0.12842273712158203,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.17,
+            "200": 0.155,
+            "300": 0.145
+          },
+          "fixed_trajectory_mean_loss": 0.15666666666666665,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0001250000000000001,
+          "gpu_monitor_sha256": "59c18e63ba44578cd6c9690e6109a42cc90ff8c4521a53835af32089b1c96288",
+          "peak_process_memory_mib": 2044.0,
+          "recursive_optimizer_state_bytes": 184431008,
+          "recursive_optimizer_state_elements": 46107752,
+          "result_sha256": "7c25401e4d1aeae3ec36a981b80a356c486ad67240e4b298e71da893cb762958",
+          "run_id": "s0w2-p0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.043662346153297,
+          "training_seconds": 60.04727439000271
+        },
+        {
+          "completed_training_steps": 449,
+          "final_train_loss": 0.13692975044250488,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.197,
+            "200": 0.16,
+            "300": 0.145
+          },
+          "fixed_trajectory_mean_loss": 0.16733333333333333,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0002600000000000001,
+          "gpu_monitor_sha256": "6c2754694d1fce1fbbd4c90b8ff52117cf02ecd54dd03044c0c512fd82dfa314",
+          "peak_process_memory_mib": 2044.0,
+          "recursive_optimizer_state_bytes": 184431008,
+          "recursive_optimizer_state_elements": 46107752,
+          "result_sha256": "a1b1b2b37fc8fe17f96ed7f1ad2d8fd3d21387eacd36df521c0da4d6d1a664a5",
+          "run_id": "s0w2-p0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 7.469787273735387,
+          "training_seconds": 60.10880679008551
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.16199999999999998,
+      "two_seed_mean_final_train_loss": 0.13267624378204346,
+      "two_seed_mean_steps_per_second": 7.756724809944343,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.95,
+        0.95
+      ],
+      "config_id": "P1",
+      "exclusion_reasons": [],
+      "family": "bounded_soap",
+      "learning_rate": 0.001,
+      "maximum_process_memory_mib": 2044.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9599236641221374,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "bounded_soap",
+      "recursive_optimizer_state_bytes": 184431008,
+      "recursive_optimizer_state_elements": 46107752,
+      "runs": [
+        {
+          "completed_training_steps": 503,
+          "final_train_loss": 0.034757114946842194,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.159,
+            "200": 0.139,
+            "300": 0.136
+          },
+          "fixed_trajectory_mean_loss": 0.1446666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00011499999999999996,
+          "gpu_monitor_sha256": "3271a04d84b7c5b58666d594bfc438cd628a77aac258dc90a204659252d32235",
+          "peak_process_memory_mib": 2044.0,
+          "recursive_optimizer_state_bytes": 184431008,
+          "recursive_optimizer_state_elements": 46107752,
+          "result_sha256": "72778742e4e1f92f7b246db32ca5f79025178e43d6c577c128d81d6e69a07c76",
+          "run_id": "s0w2-p1-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.352574808722592,
+          "training_seconds": 60.2209512059344
+        },
+        {
+          "completed_training_steps": 510,
+          "final_train_loss": 0.028125464916229248,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.185,
+            "200": 0.146,
+            "300": 0.132
+          },
+          "fixed_trajectory_mean_loss": 0.15433333333333332,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00026499999999999994,
+          "gpu_monitor_sha256": "d807018350e9d29a1f04bca4a3d45986471de223b3f17a5ae25d8c09edab92b0",
+          "peak_process_memory_mib": 2044.0,
+          "recursive_optimizer_state_bytes": 184431008,
+          "recursive_optimizer_state_elements": 46107752,
+          "result_sha256": "8789284c03bfcbdf1a5d2e64a57899e30be7af4305d92bfd7f3bc5d3b35da465",
+          "run_id": "s0w2-p1-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.496126646438116,
+          "training_seconds": 60.02735378406942
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.14950000000000002,
+      "two_seed_mean_final_train_loss": 0.03144128993153572,
+      "two_seed_mean_steps_per_second": 8.424350727580354,
+      "weight_decay": 0.009
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "F0",
+      "exclusion_reasons": [],
+      "family": "device_safe_adafactor",
+      "learning_rate": 0.003,
+      "maximum_process_memory_mib": 1868.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9713740458015268,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "device_safe_adafactor",
+      "recursive_optimizer_state_bytes": 328432,
+      "recursive_optimizer_state_elements": 82108,
+      "runs": [
+        {
+          "completed_training_steps": 509,
+          "final_train_loss": 0.14109373092651367,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.218,
+            "200": 0.171,
+            "300": 0.168
+          },
+          "fixed_trajectory_mean_loss": 0.18566666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00024999999999999995,
+          "gpu_monitor_sha256": "fef30aed8ea8bfc14ff8dcc7af6f040910eb79feaca10a3681be73b4ebfeee21",
+          "peak_process_memory_mib": 1868.0,
+          "recursive_optimizer_state_bytes": 328432,
+          "recursive_optimizer_state_elements": 82108,
+          "result_sha256": "bef9ce680a0963d4356e90ad9f456c9d5ca99fb43069d759c4fd660f7dc8664e",
+          "run_id": "s0w2-f0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.475175689680333,
+          "training_seconds": 60.05775203218218
+        },
+        {
+          "completed_training_steps": 515,
+          "final_train_loss": 0.14553000032901764,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.245,
+            "200": 0.177,
+            "300": 0.156
+          },
+          "fixed_trajectory_mean_loss": 0.19266666666666665,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0004449999999999999,
+          "gpu_monitor_sha256": "1cf4b0ae88ed149aa57fc81946953ac27785c3682bcf3a640aa2d76d6dccb53a",
+          "peak_process_memory_mib": 1868.0,
+          "recursive_optimizer_state_bytes": 328432,
+          "recursive_optimizer_state_elements": 82108,
+          "result_sha256": "e425c7e9041b467e2d90d36d569ed216f571b4d953ac5c5b4b2ee749d5fa949b",
+          "run_id": "s0w2-f0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.557744967872614,
+          "training_seconds": 60.17940496397205
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.18916666666666665,
+      "two_seed_mean_final_train_loss": 0.14331186562776566,
+      "two_seed_mean_steps_per_second": 8.516460328776473,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "F1",
+      "exclusion_reasons": [],
+      "family": "device_safe_adafactor",
+      "learning_rate": 0.01,
+      "maximum_process_memory_mib": 1868.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9656488549618321,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "device_safe_adafactor",
+      "recursive_optimizer_state_bytes": 328432,
+      "recursive_optimizer_state_elements": 82108,
+      "runs": [
+        {
+          "completed_training_steps": 506,
+          "final_train_loss": 0.12190486490726471,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.176,
+            "200": 0.148,
+            "300": 0.147
+          },
+          "fixed_trajectory_mean_loss": 0.157,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.000145,
+          "gpu_monitor_sha256": "99932b34e144c69730b95d54f87ed06a3417d436f205d73dc303421308821386",
+          "peak_process_memory_mib": 1868.0,
+          "recursive_optimizer_state_bytes": 328432,
+          "recursive_optimizer_state_elements": 82108,
+          "result_sha256": "a1d61988fae0f4bf73093ae402839804798b718cd0132ed454a11e8c61d63f8f",
+          "run_id": "s0w2-f1-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.428466117645659,
+          "training_seconds": 60.03464840899687
+        },
+        {
+          "completed_training_steps": 512,
+          "final_train_loss": 0.12096840888261795,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.198,
+            "200": 0.165,
+            "300": 0.144
+          },
+          "fixed_trajectory_mean_loss": 0.169,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0002700000000000001,
+          "gpu_monitor_sha256": "d8dd04bf0800d53d90c9758d6694596965a11f90c655336a58285a2d4cb4c62d",
+          "peak_process_memory_mib": 1868.0,
+          "recursive_optimizer_state_bytes": 328432,
+          "recursive_optimizer_state_elements": 82108,
+          "result_sha256": "9aba4c8c429c39bdf0def314ff0db6bcb9b2647357b829ab8d134b586be514e1",
+          "run_id": "s0w2-f1-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.531258145614794,
+          "training_seconds": 60.014594712876715
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.163,
+      "two_seed_mean_final_train_loss": 0.12143663689494133,
+      "two_seed_mean_steps_per_second": 8.479862131630227,
+      "weight_decay": 0.009
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "N0",
+      "exclusion_reasons": [],
+      "family": "capturable_nadam",
+      "learning_rate": 0.0003,
+      "maximum_process_memory_mib": 1892.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9751908396946565,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "capturable_nadam",
+      "recursive_optimizer_state_bytes": 124000856,
+      "recursive_optimizer_state_elements": 31000214,
+      "runs": [
+        {
+          "completed_training_steps": 511,
+          "final_train_loss": 0.07245171070098877,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.159,
+            "200": 0.139,
+            "300": 0.137
+          },
+          "fixed_trajectory_mean_loss": 0.14500000000000002,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00010999999999999996,
+          "gpu_monitor_sha256": "ba7e5fc6ee0fc09e286ea293c0fb603b093e51dceb45e94d9c13de07c04f07d7",
+          "peak_process_memory_mib": 1892.0,
+          "recursive_optimizer_state_bytes": 124000856,
+          "recursive_optimizer_state_elements": 31000214,
+          "result_sha256": "3dac960f9111912be747eb2e4de7cfa1afc417b5e24094d398165f08858144ea",
+          "run_id": "s0w2-n0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.508778553433169,
+          "training_seconds": 60.055623353109695
+        },
+        {
+          "completed_training_steps": 513,
+          "final_train_loss": 0.09145829826593399,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.184,
+            "200": 0.151,
+            "300": 0.137
+          },
+          "fixed_trajectory_mean_loss": 0.15733333333333333,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0002349999999999999,
+          "gpu_monitor_sha256": "606b620ed119b069922d89bf3f30488aa63a4b317a8b0d75c9a00cd7c153bbf1",
+          "peak_process_memory_mib": 1892.0,
+          "recursive_optimizer_state_bytes": 124000856,
+          "recursive_optimizer_state_elements": 31000214,
+          "result_sha256": "5b4557e2070010c39a1a708e745e0b17f1711a1af220b52a1bc01d286493196a",
+          "run_id": "s0w2-n0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.549653326816744,
+          "training_seconds": 60.00243289291393
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.15116666666666667,
+      "two_seed_mean_final_train_loss": 0.08195500448346138,
+      "two_seed_mean_steps_per_second": 8.529215940124956,
+      "weight_decay": 0.03
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "N1",
+      "exclusion_reasons": [],
+      "family": "capturable_nadam",
+      "learning_rate": 0.0006,
+      "maximum_process_memory_mib": 1892.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9751908396946565,
+      "ns_steps": 0,
+      "operationally_eligible": true,
+      "optimizer_kind": "capturable_nadam",
+      "recursive_optimizer_state_bytes": 124000856,
+      "recursive_optimizer_state_elements": 31000214,
+      "runs": [
+        {
+          "completed_training_steps": 511,
+          "final_train_loss": 0.07518060505390167,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.155,
+            "200": 0.136,
+            "300": 0.137
+          },
+          "fixed_trajectory_mean_loss": 0.1426666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -8.999999999999995e-05,
+          "gpu_monitor_sha256": "d8b3d6f0930c1f893be93e586e02edc608a29a53b36fa711c8ff5d9072956b59",
+          "peak_process_memory_mib": 1892.0,
+          "recursive_optimizer_state_bytes": 124000856,
+          "recursive_optimizer_state_elements": 31000214,
+          "result_sha256": "f860f4a0f8fefd9422a41ded29b7e61010c76a06e1bd4148334fbab7f7c341e1",
+          "run_id": "s0w2-n1-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.509819811314497,
+          "training_seconds": 60.048274972941726
+        },
+        {
+          "completed_training_steps": 515,
+          "final_train_loss": 0.052402347326278687,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.176,
+            "200": 0.151,
+            "300": 0.131
+          },
+          "fixed_trajectory_mean_loss": 0.15266666666666664,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.0002249999999999999,
+          "gpu_monitor_sha256": "c7bdc68a195df0c2b1ace24d3f5c646783b064c589d7b1ac2e981c04ee72a3db",
+          "peak_process_memory_mib": 1892.0,
+          "recursive_optimizer_state_bytes": 124000856,
+          "recursive_optimizer_state_elements": 31000214,
+          "result_sha256": "8bdf414a22459d8e664a27cdee0283b43817b2ce5e0ede7d1aa17631fb046359",
+          "run_id": "s0w2-n1-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.563732562908116,
+          "training_seconds": 60.13732869597152
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.14766666666666667,
+      "two_seed_mean_final_train_loss": 0.06379147619009018,
+      "two_seed_mean_steps_per_second": 8.536776187111307,
+      "weight_decay": 0.015
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "U0",
+      "exclusion_reasons": [],
+      "family": "native_muon",
+      "learning_rate": 0.001,
+      "maximum_process_memory_mib": 1876.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9751908396946565,
+      "ns_steps": 3,
+      "operationally_eligible": true,
+      "optimizer_kind": "native_muon",
+      "recursive_optimizer_state_bytes": 62200080,
+      "recursive_optimizer_state_elements": 15550020,
+      "runs": [
+        {
+          "completed_training_steps": 511,
+          "final_train_loss": 0.03624279052019119,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.164,
+            "200": 0.139,
+            "300": 0.128
+          },
+          "fixed_trajectory_mean_loss": 0.1436666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00018000000000000004,
+          "gpu_monitor_sha256": "90ba54ffc752d204e5e68be145a4c521584308a1fe38f29f12851f477560917f",
+          "peak_process_memory_mib": 1876.0,
+          "recursive_optimizer_state_bytes": 62200080,
+          "recursive_optimizer_state_elements": 15550020,
+          "result_sha256": "4ad94bf10eae4f265b6b2f4995be8ea6bca307844107a298d77f0fc066868bb1",
+          "run_id": "s0w2-u0-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.508291188348378,
+          "training_seconds": 60.05906341096852
+        },
+        {
+          "completed_training_steps": 514,
+          "final_train_loss": 0.04835096374154091,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.192,
+            "200": 0.15,
+            "300": 0.14
+          },
+          "fixed_trajectory_mean_loss": 0.16066666666666665,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00026,
+          "gpu_monitor_sha256": "6055514936c6c0e03b885c1a9020bad63ed64f5344fb0a6a144dea0ead47e44d",
+          "peak_process_memory_mib": 1876.0,
+          "recursive_optimizer_state_bytes": 62200080,
+          "recursive_optimizer_state_elements": 15550020,
+          "result_sha256": "d8ef5dda6ad901eb2ca5e43bc86ca0f7aea13ec601219ef4604bd808d6859034",
+          "run_id": "s0w2-u0-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.563274579190747,
+          "training_seconds": 60.02376722206827
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.15216666666666667,
+      "two_seed_mean_final_train_loss": 0.04229687713086605,
+      "two_seed_mean_steps_per_second": 8.535782883769564,
+      "weight_decay": 0.009
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "U1",
+      "exclusion_reasons": [],
+      "family": "native_muon",
+      "learning_rate": 0.002,
+      "maximum_process_memory_mib": 1876.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9713740458015268,
+      "ns_steps": 3,
+      "operationally_eligible": true,
+      "optimizer_kind": "native_muon",
+      "recursive_optimizer_state_bytes": 62200080,
+      "recursive_optimizer_state_elements": 15550020,
+      "runs": [
+        {
+          "completed_training_steps": 509,
+          "final_train_loss": 0.02021791599690914,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.152,
+            "200": 0.128,
+            "300": 0.103
+          },
+          "fixed_trajectory_mean_loss": 0.12766666666666668,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.000245,
+          "gpu_monitor_sha256": "f190094de78c17ffc951e58a92b810445191e9f12ccb40ebbe548be489d20f0c",
+          "peak_process_memory_mib": 1876.0,
+          "recursive_optimizer_state_bytes": 62200080,
+          "recursive_optimizer_state_elements": 15550020,
+          "result_sha256": "071edbf1a2bc97a37ac8c1b8b1cc0aa3cc382ab039078e4dfd9d14093c6294a1",
+          "run_id": "s0w2-u1-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.47976421244193,
+          "training_seconds": 60.02525391604286
+        },
+        {
+          "completed_training_steps": 514,
+          "final_train_loss": 0.015957318246364594,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.183,
+            "200": 0.145,
+            "300": 0.119
+          },
+          "fixed_trajectory_mean_loss": 0.149,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00032,
+          "gpu_monitor_sha256": "e18690584a23447307e782f858cb3cd724cfe9d3d91e73ec6b5864210e4abf77",
+          "peak_process_memory_mib": 1876.0,
+          "recursive_optimizer_state_bytes": 62200080,
+          "recursive_optimizer_state_elements": 15550020,
+          "result_sha256": "95a015accbafd933b0258dd9394520ad05e7f60818d2a893a4bfbdee8e1706bc",
+          "run_id": "s0w2-u1-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.564041389886743,
+          "training_seconds": 60.01839278906118
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.13833333333333334,
+      "two_seed_mean_final_train_loss": 0.018087617121636868,
+      "two_seed_mean_steps_per_second": 8.521902801164337,
+      "weight_decay": 0.0045
+    },
+    {
+      "all_state_finite": true,
+      "all_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "U2",
+      "exclusion_reasons": [],
+      "family": "native_muon",
+      "learning_rate": 0.001,
+      "maximum_process_memory_mib": 1876.0,
+      "minimum_update_ratio_vs_matched_baseline": 0.9713740458015268,
+      "ns_steps": 5,
+      "operationally_eligible": true,
+      "optimizer_kind": "native_muon",
+      "recursive_optimizer_state_bytes": 62200080,
+      "recursive_optimizer_state_elements": 15550020,
+      "runs": [
+        {
+          "completed_training_steps": 509,
+          "final_train_loss": 0.011057354509830475,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.842,
+          "fixed_step_train_loss": {
+            "100": 0.162,
+            "200": 0.136,
+            "300": 0.118
+          },
+          "fixed_trajectory_mean_loss": 0.1386666666666667,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00022000000000000006,
+          "gpu_monitor_sha256": "e8a912ddc7cd3e3f4f0e9a4ea07c83423d7108db45f6ea24d7a4b4734a8a752e",
+          "peak_process_memory_mib": 1876.0,
+          "recursive_optimizer_state_bytes": 62200080,
+          "recursive_optimizer_state_elements": 15550020,
+          "result_sha256": "66f76cd33a188527ef178a633c2276ca6a9869762881593df814827cf4249c2c",
+          "run_id": "s0w2-u2-zero-seed733",
+          "seed": 733,
+          "steps_per_second": 8.468163882177567,
+          "training_seconds": 60.10748104099184
+        },
+        {
+          "completed_training_steps": 504,
+          "final_train_loss": 0.01174157578498125,
+          "finite_decreasing_train_loss": true,
+          "first_train_loss": 0.94,
+          "fixed_step_train_loss": {
+            "100": 0.191,
+            "200": 0.145,
+            "300": 0.133
+          },
+          "fixed_trajectory_mean_loss": 0.15633333333333332,
+          "fixed_trajectory_missing_steps": [],
+          "fixed_trajectory_slope": -0.00028999999999999995,
+          "gpu_monitor_sha256": "9691f4747f27b789319bba7032854e585ace384dd7a05ab97fc8fe9ca52fc5b1",
+          "peak_process_memory_mib": 1876.0,
+          "recursive_optimizer_state_bytes": 62200080,
+          "recursive_optimizer_state_elements": 15550020,
+          "result_sha256": "bc0e31c773c5e76935f1c49a07d9c439083d29d118b7ac522021e8e14dddf1af",
+          "run_id": "s0w2-u2-zero-seed739",
+          "seed": 739,
+          "steps_per_second": 8.399581405025984,
+          "training_seconds": 60.002990113105625
+        }
+      ],
+      "state_roundtrip": "passed",
+      "two_seed_fixed_trajectory_mean_loss": 0.14750000000000002,
+      "two_seed_mean_final_train_loss": 0.011399465147405863,
+      "two_seed_mean_steps_per_second": 8.433872643601775,
+      "weight_decay": 0.009
+    }
+  ],
+  "excluded_families": [],
+  "hosted_submission": false,
+  "operational_gates": {
+    "fixed_steps": [
+      100,
+      200,
+      300
+    ],
+    "maximum_one_representative_per_family": true,
+    "minimum_update_ratio_each_seed": 0.6
+  },
+  "paired_efficacy_materialized_or_launched": false,
+  "representatives": [
+    {
+      "config_id": "E0",
+      "family": "ademamix",
+      "fixed_trajectory_mean_loss": 0.15366666666666667,
+      "minimum_update_ratio_vs_baseline": 0.9922330097087378,
+      "selection_rule": "lowest two-seed mean fixed-step train loss at steps 100/200/300; ties by final train loss, throughput, then ID"
+    },
+    {
+      "config_id": "S2",
+      "family": "schedule_free_adamw",
+      "fixed_trajectory_mean_loss": 0.14250000000000002,
+      "minimum_update_ratio_vs_baseline": 0.9904580152671756,
+      "selection_rule": "lowest two-seed mean fixed-step train loss at steps 100/200/300; ties by final train loss, throughput, then ID"
+    },
+    {
+      "config_id": "P1",
+      "family": "bounded_soap",
+      "fixed_trajectory_mean_loss": 0.14950000000000002,
+      "minimum_update_ratio_vs_baseline": 0.9599236641221374,
+      "selection_rule": "lowest two-seed mean fixed-step train loss at steps 100/200/300; ties by final train loss, throughput, then ID"
+    },
+    {
+      "config_id": "F1",
+      "family": "device_safe_adafactor",
+      "fixed_trajectory_mean_loss": 0.163,
+      "minimum_update_ratio_vs_baseline": 0.9656488549618321,
+      "selection_rule": "lowest two-seed mean fixed-step train loss at steps 100/200/300; ties by final train loss, throughput, then ID"
+    },
+    {
+      "config_id": "N1",
+      "family": "capturable_nadam",
+      "fixed_trajectory_mean_loss": 0.14766666666666667,
+      "minimum_update_ratio_vs_baseline": 0.9751908396946565,
+      "selection_rule": "lowest two-seed mean fixed-step train loss at steps 100/200/300; ties by final train loss, throughput, then ID"
+    },
+    {
+      "config_id": "U1",
+      "family": "native_muon",
+      "fixed_trajectory_mean_loss": 0.13833333333333334,
+      "minimum_update_ratio_vs_baseline": 0.9713740458015268,
+      "selection_rule": "lowest two-seed mean fixed-step train loss at steps 100/200/300; ties by final train loss, throughput, then ID"
+    }
+  ],
+  "run_root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage0-20260808T125500Z",
+  "runtime_data_attestation": {
+    "file_sha256": {
+      "dataset_config.json": "6cdd6ed38f3a08ce57b62b574a8312c703b73373d11fa58e740f1ac586bda92f",
+      "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146",
+      "train_probe.jsonl": "acbcf5126ccbe531760f5163dc82b09eb55e5e715436ae018d8aaa4fdddc32b9"
+    },
+    "id_present": false,
+    "loaded_splits": [
+      "train",
+      "train_probe"
+    ],
+    "ood_present": false
+  },
+  "schema_version": 1,
+  "selection_data_policy": {
+    "explicitly_not_loaded": [
+      "ID split",
+      "OOD split",
+      "depth profiles"
+    ],
+    "hosted_used": false,
+    "official_score_used_for_selection": false,
+    "official_train_probe_metrics_used_for_selection": false,
+    "used": [
+      "finite/decreasing train loss",
+      "fixed train losses at steps 100/200/300",
+      "completed updates",
+      "recursive optimizer state bytes",
+      "GPU process memory"
+    ]
+  },
+  "status": "completed:operational-screen-only",
+  "verification": {
+    "baseline_valid_run_count": 2,
+    "cuda_preflight_passed_count": 16,
+    "failed_training_run_count": 0,
+    "successful_training_run_count": 32,
+    "task_count": 32
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "campaign_id": "nextlat-a1-gradient-conflict-objective-routing-p1-development-20260808",
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "architecture": "L/WK10/S9/R2",
+  "endpoint": "p1",
+  "optimizer": {
+    "id": "A1",
+    "kind": "fused_adamw",
+    "learning_rate": 0.0006,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "eps": 1e-06,
+    "weight_decay": 0.03,
+    "schedule": "constant_after_30_step_warmup"
+  },
+  "seeds": [
+    809,
+    811
+  ],
+  "variants": [
+    "nextlat-full",
+    "nextlat-zero"
+  ],
+  "decoder_kl_weight": 0.1,
+  "zero_control_weight": 0.0,
+  "auxiliary_schedule": "linear_1_250",
+  "ramp_full_objective_call": 250,
+  "methods": [
+    {
+      "id": "M0",
+      "slug": "baseline",
+      "description": "baseline KL=0.1 linear ramp",
+      "eligible": true
+    },
+    {
+      "id": "M1",
+      "slug": "shared-scale-01",
+      "description": "shared source-latent and target-action embedding gradient scale 0.1",
+      "eligible": true
+    },
+    {
+      "id": "M2",
+      "slug": "target-detach",
+      "description": "detach target-action embeddings; retain source-latent route",
+      "eligible": true
+    },
+    {
+      "id": "M3",
+      "slug": "head-only",
+      "description": "fully detach source latent and target-action embeddings",
+      "eligible": false
+    },
+    {
+      "id": "M4",
+      "slug": "priority-pcgrad",
+      "description": "activation priority-PCGrad at source latent with target detach",
+      "eligible": true
+    },
+    {
+      "id": "M5",
+      "slug": "clipped-ratio",
+      "description": "stateless clamp(diffusion/KL,0.25,4.0) weighting with target detach",
+      "eligible": true
+    },
+    {
+      "id": "M6",
+      "slug": "learned-uncertainty",
+      "description": "learned log uncertainty weighting with target detach and optimizer inclusion",
+      "eligible": true
+    }
+  ],
+  "frozen_development_partition": {
+    "source_files_sha256": {
+      "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146",
+      "test.jsonl": "3cc1b5e56a9faeea0fe1b73c18083a1e86103b9e89df8b4788d922504a504dfd",
+      "dataset_config.json": "1f70c2309ce1f89a1f7b98863fd94392edc853b7355da27108f2f38dc11d4c08"
+    },
+    "train_examples": 600,
+    "development_examples": 100,
+    "confirmation_files_copied": 0,
+    "ood_files_copied": 0
+  },
+  "gates": {
+    "tail_trace_points": 5,
+    "component_sum_max_absolute_error": 1e-06,
+    "development_aggregate_exact_correct_delta_min": 0,
+    "development_positive_seed_count_min": 1,
+    "development_mean_token_loss_delta_max": 0.0,
+    "auxiliary_target_mean_relative_max": 0.98,
+    "auxiliary_target_each_seed_relative_max": 1.0,
+    "diffusion_mean_relative_max": 1.02,
+    "diffusion_each_seed_relative_max": 1.05,
+    "throughput_each_seed_relative_min": 0.9,
+    "completed_steps_each_seed_relative_min": 0.9,
+    "mean_syntax_valid_rate_delta_min": -0.05,
+    "mean_length_match_rate_delta_min": -0.05,
+    "support_invalid_count_max": 0,
+    "fit_mean_unweighted_diffusion_relative_max": 1.05,
+    "fit_each_seed_unweighted_diffusion_relative_max": 1.15
+  },
+  "selection": {
+    "maximum_advanced_methods": 2,
+    "ineligible_method_ids": [
+      "M3"
+    ],
+    "rank_order": [
+      "aggregate development exact-correct delta descending",
+      "positive-seed count descending",
+      "mean development token-loss delta ascending",
+      "mean tail diffusion ratio ascending",
+      "mean throughput ratio descending",
+      "method ID ascending"
+    ],
+    "selection_partition": "frozen development ID only"
+  },
+  "expected": {
+    "method_count": 7,
+    "standalone_source_count": 14,
+    "pair_count": 14,
+    "task_count": 28,
+    "gpu_count": 8,
+    "maximum_concurrent_tasks": 8
+  },
+  "automatic_confirmation": false,
+  "automatic_ood": false,
+  "hosted_submission": false
+}

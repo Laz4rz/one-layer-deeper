@@ -1,0 +1,14 @@
+{
+  "confirmation_present": false,
+  "data_format": "separate_input_output",
+  "dataset_kind": "squaring_mod",
+  "max_seq_len": 13,
+  "num_examples": 700,
+  "ood_present": false,
+  "partition_role": "training plus frozen development ID only",
+  "split_counts": {
+    "test": 100,
+    "train": 600
+  },
+  "vocab_size": 17
+}

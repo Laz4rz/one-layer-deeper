@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "campaign_id": "nextlat-formulation-p1-development-stage2a-20260808",
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "stage": "formulation-stage2a",
+  "predecessor": {
+    "selection_sha256": "0dd172665ff718a9aca108916ec0bcdcea15b1a09e052871d8cd4935306c8a40",
+    "graph_sha256": "cbec3e1d9175c5a9c32013ef9d3c8761b8291dfeb29894112a1b55dd3e7b8048",
+    "output_manifest_sha256": "5eb507206620b1e4ee88588c5857ca6e63094b326601cc30097790de4223e855",
+    "immutable_manifest_sha256": "795b98b72f891d6c0fd8f5d25b702bbfb40373bb8959dc0d4b3c47a0a9b00da5",
+    "development_partition_attestation_sha256": "9113137ccc4f91b8f029247a51722adfe9e753a30b222bf800b88fe72af89b00"
+  },
+  "optimizer": {
+    "id": "A1",
+    "kind": "fused_adamw",
+    "learning_rate": 0.0006,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "eps": 1e-06,
+    "weight_decay": 0.03,
+    "schedule": "constant_after_30_step_warmup"
+  },
+  "fresh_development_seeds": [
+    827,
+    829
+  ],
+  "advancing_formulations": [
+    "F20",
+    "F13",
+    "F09",
+    "F11",
+    "F24",
+    "F14"
+  ],
+  "frozen_development_partition": {
+    "source_files_sha256": {
+      "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146",
+      "test.jsonl": "3cc1b5e56a9faeea0fe1b73c18083a1e86103b9e89df8b4788d922504a504dfd",
+      "dataset_config.json": "1f70c2309ce1f89a1f7b98863fd94392edc853b7355da27108f2f38dc11d4c08"
+    },
+    "train_examples": 600,
+    "development_examples": 100,
+    "confirmation_files_copied": 0,
+    "ood_files_copied": 0
+  },
+  "gates": {
+    "tail_trace_points": 5,
+    "component_sum_max_absolute_error": 1e-06,
+    "aggregate_development_correct_delta_min_exclusive": 0,
+    "development_correct_delta_each_seed_min_exclusive": 0,
+    "mean_development_loss_delta_max": 0.0,
+    "loss_specific_auxiliary_ratio_each_seed_max": 0.98,
+    "decoder_total_variation_ratio_each_seed_max": 0.98,
+    "diffusion_ratio_each_seed_max": 1.05,
+    "final_train_loss_ratio_each_seed_max": 1.05,
+    "throughput_ratio_each_seed_min": 0.9,
+    "completed_steps_ratio_each_seed_min": 0.9,
+    "syntax_valid_rate_delta_each_seed_min": -0.05,
+    "length_match_rate_delta_each_seed_min": -0.05,
+    "support_invalid_count_max": 0
+  },
+  "selection": {
+    "maximum_advanced_formulations": 2,
+    "rank_order": [
+      "aggregate development exact-correct delta descending",
+      "mean development token-loss delta ascending",
+      "mean loss-specific auxiliary ratio ascending",
+      "mean decoder-TV ratio ascending",
+      "mean diffusion ratio ascending",
+      "mean throughput ratio descending",
+      "Stage-1 selection rank ascending",
+      "formulation ID ascending"
+    ],
+    "selection_partition": "frozen development ID only"
+  },
+  "muon_sensitivity": {
+    "materialize_if_any_adamw_formulation_passes": true,
+    "launch": false,
+    "optimizer_kind": "hybrid_muon_adamw",
+    "learning_rate": 0.0006,
+    "momentum": 0.95,
+    "nesterov": true,
+    "ns_steps": 3,
+    "adjust_lr_fn": "match_rms_adamw",
+    "weight_decay": 0.015,
+    "fallback_betas": [
+      0.9,
+      0.98
+    ],
+    "fallback_eps": 1e-06,
+    "matrix_rule": "all trainable parameters with ndim >= 2 except backbone.vocab_embed.embedding and backbone.output_layer.linear.weight; all others AdamW fallback",
+    "formulations": "the at-most-two AdamW formulations advanced by Stage 2A",
+    "seeds": [
+      827,
+      829
+    ],
+    "paired_full_zero": true
+  },
+  "expected": {
+    "formulation_count": 6,
+    "standalone_source_count": 12,
+    "pair_count": 12,
+    "task_count": 24,
+    "seed_count": 2,
+    "gpu_count": 8,
+    "waves": 3,
+    "maximum_concurrent_tasks": 8
+  },
+  "confirmation_materialization": false,
+  "ood_materialization": false,
+  "hosted_submission": false
+}

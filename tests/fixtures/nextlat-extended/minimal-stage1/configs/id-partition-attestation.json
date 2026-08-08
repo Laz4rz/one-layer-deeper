@@ -1,0 +1,37 @@
+{
+  "confirmation_examples": 50,
+  "confirmation_ids_sha256": "80f3c1509bef3e227c9a6b94126d6dd5a7b7599886170f51b4cb9f96eab81f16",
+  "confirmation_jsonl_sha256": "89649df26784a6573e3992707d7eab1f9f1f2ec249e6f6ece19681fe34fba609",
+  "confirmation_per_time_steps": {
+    "1": 16,
+    "2": 17,
+    "3": 17
+  },
+  "confirmation_runtime_access": "prohibited-not-in-manifest-data-root",
+  "development_examples": 100,
+  "development_ids_sha256": "f71e1d1889892fa0a7c29f3b4e1e423a1aca61f4f80bb00e184f9763e2f7d539",
+  "development_jsonl_sha256": "3cc1b5e56a9faeea0fe1b73c18083a1e86103b9e89df8b4788d922504a504dfd",
+  "development_per_time_steps": {
+    "1": 34,
+    "2": 33,
+    "3": 33
+  },
+  "ood_runtime_access": "prohibited-no-ood-files-in-manifest-data-root",
+  "outcomes_consulted": false,
+  "rule": "Within each time_steps stratum, rank by SHA-256(instance_id); allocate the first 34/33/33 examples for t=1/2/3 to development and the remaining 16/17/17 to confirmation.",
+  "runtime_data_root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage1-20260808T113220Z/data/development-id",
+  "runtime_data_root_files": [
+    "dataset_config.json",
+    "test.jsonl",
+    "train.jsonl"
+  ],
+  "schema_version": 1,
+  "source_root": "/fsx/mikolaj/data/one-layer-deeper/data/generated/squaring_mod_new11_easy_bidirectional_fixed_n_323_t123",
+  "source_sha256": {
+    "dataset_config.json": "6cdd6ed38f3a08ce57b62b574a8312c703b73373d11fa58e740f1ac586bda92f",
+    "test.jsonl": "3f47f4d259c597d848518d1f415728d9efb328dd72e08b3fcb2c176d81ff4fa8",
+    "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146"
+  },
+  "source_test_examples": 150,
+  "status": "frozen"
+}

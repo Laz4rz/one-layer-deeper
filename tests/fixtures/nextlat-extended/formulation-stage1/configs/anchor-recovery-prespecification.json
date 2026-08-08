@@ -1,0 +1,20 @@
+{
+  "anchor_runs_to_execute": 2,
+  "confirmation_materialized": false,
+  "failure_mode": "legacy anchor debug lacks formulation-only time_horizon/inference_grid_index; telemetry wrapper raised before first training step",
+  "failure_scope": [
+    "nf1-a0-full-seed821",
+    "nf1-a0-zero-seed821"
+  ],
+  "formulation_runs_replayed": 0,
+  "hosted_submission": false,
+  "kind": "bounded-anchor-instrumentation-recovery",
+  "muon_materialized": false,
+  "ood_materialized": false,
+  "previous_job_id": "20259",
+  "required_successful_stage1_official_runs": 74,
+  "schema_version": 1,
+  "scientific_source_change": false,
+  "seed": 821,
+  "stage2_materialized": false
+}

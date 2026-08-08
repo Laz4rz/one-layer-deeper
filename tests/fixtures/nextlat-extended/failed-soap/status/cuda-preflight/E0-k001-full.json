@@ -1,0 +1,36 @@
+{
+  "all_state_finite": true,
+  "all_state_on_device": true,
+  "config_id": "E0",
+  "cuda_wiring": {
+    "alpha_warmup": 250,
+    "beta3_warmup": 250
+  },
+  "device": "cuda",
+  "elapsed_seconds": 4.566058476921171,
+  "initial_official_state_elements": 0,
+  "initial_recursive_state_elements": 0,
+  "optimizer_kind": "ademamix",
+  "options": {
+    "alpha_warmup": 250,
+    "beta3_warmup": 250
+  },
+  "parameter_groups": [
+    {
+      "group_index": 0,
+      "parameter_count": 55,
+      "parameter_elements": 15500052,
+      "parameter_names_sha256": "5db27f00ef335b410385babb39ac8129ad5e52a4d5c66ffd69ba6a692cd57b64"
+    }
+  ],
+  "post_step_official_state_elements": 46500156,
+  "post_step_recursive_state_bytes": 186000624,
+  "post_step_recursive_state_elements": 46500156,
+  "post_step_recursive_state_tensor_count": 165,
+  "schedule_free_lifecycle": null,
+  "schema_version": 1,
+  "source": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/submissions/wave2-stage1/e0-k001-full.py",
+  "source_sha256": "c8f76bf38c2a33e968524e3ef0f5e659976d39d2f7761106cb1c79e604d855a5",
+  "state_roundtrip": "passed",
+  "status": "passed"
+}

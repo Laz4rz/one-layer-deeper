@@ -1,0 +1,17 @@
+run_id	config_id	family	optimizer_kind	seed	variant	pair_id	learning_rate	beta1	beta2	weight_decay	ns_steps	source	manifest	grid_order
+s1-a1-full-seed613	A1	fused_adamw	fused_adamw	613	nextlat-full	a1-seed613	0.0006	0.9	0.98	0.03	0	submissions/stage1/a1-fused_adamw-full.py	manifests/h100_easy_e1-development-seed613.json	0
+s1-a1-zero-seed613	A1	fused_adamw	fused_adamw	613	nextlat-zero	a1-seed613	0.0006	0.9	0.98	0.03	0	submissions/stage1/a1-fused_adamw-zero.py	manifests/h100_easy_e1-development-seed613.json	1
+s1-m1-zero-seed613	M1	muon	muon	613	nextlat-zero	m1-seed613	0.0006	0.9	0.98	0.015	3	submissions/stage1/m1-muon-zero.py	manifests/h100_easy_e1-development-seed613.json	2
+s1-m1-full-seed613	M1	muon	muon	613	nextlat-full	m1-seed613	0.0006	0.9	0.98	0.015	3	submissions/stage1/m1-muon-full.py	manifests/h100_easy_e1-development-seed613.json	3
+s1-l1-full-seed613	L1	lion	lion	613	nextlat-full	l1-seed613	0.0001	0.9	0.99	0.09	0	submissions/stage1/l1-lion-full.py	manifests/h100_easy_e1-development-seed613.json	4
+s1-l1-zero-seed613	L1	lion	lion	613	nextlat-zero	l1-seed613	0.0001	0.9	0.99	0.09	0	submissions/stage1/l1-lion-zero.py	manifests/h100_easy_e1-development-seed613.json	5
+s1-r0-zero-seed613	R0	radam	radam	613	nextlat-zero	r0-seed613	0.0003	0.9	0.98	0.03	0	submissions/stage1/r0-radam-zero.py	manifests/h100_easy_e1-development-seed613.json	6
+s1-r0-full-seed613	R0	radam	radam	613	nextlat-full	r0-seed613	0.0003	0.9	0.98	0.03	0	submissions/stage1/r0-radam-full.py	manifests/h100_easy_e1-development-seed613.json	7
+s1-r0-zero-seed617	R0	radam	radam	617	nextlat-zero	r0-seed617	0.0003	0.9	0.98	0.03	0	submissions/stage1/r0-radam-zero.py	manifests/h100_easy_e1-development-seed617.json	8
+s1-r0-full-seed617	R0	radam	radam	617	nextlat-full	r0-seed617	0.0003	0.9	0.98	0.03	0	submissions/stage1/r0-radam-full.py	manifests/h100_easy_e1-development-seed617.json	9
+s1-l1-full-seed617	L1	lion	lion	617	nextlat-full	l1-seed617	0.0001	0.9	0.99	0.09	0	submissions/stage1/l1-lion-full.py	manifests/h100_easy_e1-development-seed617.json	10
+s1-l1-zero-seed617	L1	lion	lion	617	nextlat-zero	l1-seed617	0.0001	0.9	0.99	0.09	0	submissions/stage1/l1-lion-zero.py	manifests/h100_easy_e1-development-seed617.json	11
+s1-m1-zero-seed617	M1	muon	muon	617	nextlat-zero	m1-seed617	0.0006	0.9	0.98	0.015	3	submissions/stage1/m1-muon-zero.py	manifests/h100_easy_e1-development-seed617.json	12
+s1-m1-full-seed617	M1	muon	muon	617	nextlat-full	m1-seed617	0.0006	0.9	0.98	0.015	3	submissions/stage1/m1-muon-full.py	manifests/h100_easy_e1-development-seed617.json	13
+s1-a1-full-seed617	A1	fused_adamw	fused_adamw	617	nextlat-full	a1-seed617	0.0006	0.9	0.98	0.03	0	submissions/stage1/a1-fused_adamw-full.py	manifests/h100_easy_e1-development-seed617.json	14
+s1-a1-zero-seed617	A1	fused_adamw	fused_adamw	617	nextlat-zero	a1-seed617	0.0006	0.9	0.98	0.03	0	submissions/stage1/a1-fused_adamw-zero.py	manifests/h100_easy_e1-development-seed617.json	15

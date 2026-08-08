@@ -1,0 +1,568 @@
+{
+  "anchor_count": 1,
+  "campaign_id": "nextlat-formulation-orthogonal-array-p1-development-stage1-20260808",
+  "confirmation_files_materialized": 0,
+  "development_partition_attestation_sha256": "9113137ccc4f91b8f029247a51722adfe9e753a30b222bf800b88fe72af89b00",
+  "gates": {
+    "completed_steps_relative_min": 0.9,
+    "component_sum_max_absolute_error": 1e-06,
+    "decoder_total_variation_relative_max": 0.98,
+    "development_exact_delta_min_or_loss_delta_max": [
+      0,
+      0.0
+    ],
+    "diffusion_relative_max": 1.05,
+    "length_match_rate_delta_min": -0.05,
+    "loss_specific_auxiliary_relative_max": 0.98,
+    "support_invalid_count_max": 0,
+    "syntax_valid_rate_delta_min": -0.05,
+    "tail_trace_points": 5,
+    "throughput_relative_min": 0.9,
+    "zero_throughput_vs_legacy_anchor_min": 0.8
+  },
+  "gpu_count": 8,
+  "hosted_submission": false,
+  "legacy_anchor_full_sha256": "3b86423a391243464ab5346c73b9b0f0d7197db1c3a84eafc86fdeca05528435",
+  "legacy_anchor_zero_sha256": "297093ed2db08144c8f131a355f7e7f0675f709f16833cfd420e1e5e0d9ae4e0",
+  "maximum_concurrent_tasks": 8,
+  "muon_materialized": false,
+  "oa_cell_count": 36,
+  "oa_cells": [
+    {
+      "decoder_weight": 0.03,
+      "head": "H0",
+      "id": "F00",
+      "loss": "L0",
+      "mask": "M0",
+      "pairing": "P0",
+      "slug": "h0-l0-m0-p0-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H0",
+      "id": "F01",
+      "loss": "L0",
+      "mask": "M0",
+      "pairing": "P0",
+      "slug": "h0-l0-m0-p0-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H0",
+      "id": "F02",
+      "loss": "L0",
+      "mask": "M1",
+      "pairing": "P0",
+      "slug": "h0-l0-m1-p0-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H0",
+      "id": "F03",
+      "loss": "L0",
+      "mask": "M1",
+      "pairing": "P0",
+      "slug": "h0-l0-m1-p0-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H0",
+      "id": "F04",
+      "loss": "L1",
+      "mask": "M0",
+      "pairing": "P1",
+      "slug": "h0-l1-m0-p1-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H0",
+      "id": "F05",
+      "loss": "L1",
+      "mask": "M0",
+      "pairing": "P1",
+      "slug": "h0-l1-m0-p1-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H0",
+      "id": "F06",
+      "loss": "L1",
+      "mask": "M1",
+      "pairing": "P1",
+      "slug": "h0-l1-m1-p1-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H0",
+      "id": "F07",
+      "loss": "L1",
+      "mask": "M1",
+      "pairing": "P1",
+      "slug": "h0-l1-m1-p1-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H0",
+      "id": "F08",
+      "loss": "L2",
+      "mask": "M0",
+      "pairing": "P2",
+      "slug": "h0-l2-m0-p2-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H0",
+      "id": "F09",
+      "loss": "L2",
+      "mask": "M0",
+      "pairing": "P2",
+      "slug": "h0-l2-m0-p2-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H0",
+      "id": "F10",
+      "loss": "L2",
+      "mask": "M1",
+      "pairing": "P2",
+      "slug": "h0-l2-m1-p2-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H0",
+      "id": "F11",
+      "loss": "L2",
+      "mask": "M1",
+      "pairing": "P2",
+      "slug": "h0-l2-m1-p2-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H1",
+      "id": "F12",
+      "loss": "L0",
+      "mask": "M0",
+      "pairing": "P1",
+      "slug": "h1-l0-m0-p1-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H1",
+      "id": "F13",
+      "loss": "L0",
+      "mask": "M0",
+      "pairing": "P1",
+      "slug": "h1-l0-m0-p1-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H1",
+      "id": "F14",
+      "loss": "L0",
+      "mask": "M1",
+      "pairing": "P1",
+      "slug": "h1-l0-m1-p1-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H1",
+      "id": "F15",
+      "loss": "L0",
+      "mask": "M1",
+      "pairing": "P1",
+      "slug": "h1-l0-m1-p1-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H1",
+      "id": "F16",
+      "loss": "L1",
+      "mask": "M0",
+      "pairing": "P2",
+      "slug": "h1-l1-m0-p2-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H1",
+      "id": "F17",
+      "loss": "L1",
+      "mask": "M0",
+      "pairing": "P2",
+      "slug": "h1-l1-m0-p2-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H1",
+      "id": "F18",
+      "loss": "L1",
+      "mask": "M1",
+      "pairing": "P2",
+      "slug": "h1-l1-m1-p2-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H1",
+      "id": "F19",
+      "loss": "L1",
+      "mask": "M1",
+      "pairing": "P2",
+      "slug": "h1-l1-m1-p2-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H1",
+      "id": "F20",
+      "loss": "L2",
+      "mask": "M0",
+      "pairing": "P0",
+      "slug": "h1-l2-m0-p0-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H1",
+      "id": "F21",
+      "loss": "L2",
+      "mask": "M0",
+      "pairing": "P0",
+      "slug": "h1-l2-m0-p0-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H1",
+      "id": "F22",
+      "loss": "L2",
+      "mask": "M1",
+      "pairing": "P0",
+      "slug": "h1-l2-m1-p0-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H1",
+      "id": "F23",
+      "loss": "L2",
+      "mask": "M1",
+      "pairing": "P0",
+      "slug": "h1-l2-m1-p0-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H2",
+      "id": "F24",
+      "loss": "L0",
+      "mask": "M0",
+      "pairing": "P2",
+      "slug": "h2-l0-m0-p2-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H2",
+      "id": "F25",
+      "loss": "L0",
+      "mask": "M0",
+      "pairing": "P2",
+      "slug": "h2-l0-m0-p2-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H2",
+      "id": "F26",
+      "loss": "L0",
+      "mask": "M1",
+      "pairing": "P2",
+      "slug": "h2-l0-m1-p2-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H2",
+      "id": "F27",
+      "loss": "L0",
+      "mask": "M1",
+      "pairing": "P2",
+      "slug": "h2-l0-m1-p2-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H2",
+      "id": "F28",
+      "loss": "L1",
+      "mask": "M0",
+      "pairing": "P0",
+      "slug": "h2-l1-m0-p0-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H2",
+      "id": "F29",
+      "loss": "L1",
+      "mask": "M0",
+      "pairing": "P0",
+      "slug": "h2-l1-m0-p0-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H2",
+      "id": "F30",
+      "loss": "L1",
+      "mask": "M1",
+      "pairing": "P0",
+      "slug": "h2-l1-m1-p0-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H2",
+      "id": "F31",
+      "loss": "L1",
+      "mask": "M1",
+      "pairing": "P0",
+      "slug": "h2-l1-m1-p0-t2-w003",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H2",
+      "id": "F32",
+      "loss": "L2",
+      "mask": "M0",
+      "pairing": "P1",
+      "slug": "h2-l2-m0-p1-t1-w003",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H2",
+      "id": "F33",
+      "loss": "L2",
+      "mask": "M0",
+      "pairing": "P1",
+      "slug": "h2-l2-m0-p1-t2-w01",
+      "temperature": 2
+    },
+    {
+      "decoder_weight": 0.1,
+      "head": "H2",
+      "id": "F34",
+      "loss": "L2",
+      "mask": "M1",
+      "pairing": "P1",
+      "slug": "h2-l2-m1-p1-t1-w01",
+      "temperature": 1
+    },
+    {
+      "decoder_weight": 0.03,
+      "head": "H2",
+      "id": "F35",
+      "loss": "L2",
+      "mask": "M1",
+      "pairing": "P1",
+      "slug": "h2-l2-m1-p1-t2-w003",
+      "temperature": 2
+    }
+  ],
+  "ood_files_materialized": 0,
+  "pair_count": 37,
+  "schema_version": 1,
+  "seed": 821,
+  "selection": {
+    "legacy_anchor_eligible": false,
+    "maximum_advanced_formulations": 6,
+    "maximum_selected_per_head_level": 3,
+    "maximum_selected_per_loss_level": 3,
+    "maximum_selected_per_pairing_level": 3,
+    "rank_order": [
+      "development exact-correct delta descending",
+      "development token-loss delta ascending",
+      "loss-specific auxiliary ratio ascending",
+      "decoder-TV ratio ascending",
+      "diffusion ratio ascending",
+      "throughput ratio descending",
+      "formulation ID ascending"
+    ],
+    "selection_partition": "frozen development ID only"
+  },
+  "source_sha256": {
+    "A0": {
+      "nextlat-full": "3b86423a391243464ab5346c73b9b0f0d7197db1c3a84eafc86fdeca05528435",
+      "nextlat-zero": "297093ed2db08144c8f131a355f7e7f0675f709f16833cfd420e1e5e0d9ae4e0"
+    },
+    "F00": {
+      "nextlat-full": "d4d7df87e89c8a3c664dbe44a6b06a66f8b733b45f05a304d759200f5bf750b4",
+      "nextlat-zero": "d32149f0ae678018bdf9f40791ed86cbfa5b93137fcfa7a40ab5369debc47087"
+    },
+    "F01": {
+      "nextlat-full": "9bc7d023037ee1b1ca5289a9ec396438bde27cbc380c87444cc4b5009c91cb66",
+      "nextlat-zero": "841f057769c330c771c8afa468cd45d3d6f5752ed81dd7caad58fcfcca5a10ac"
+    },
+    "F02": {
+      "nextlat-full": "343527da305e6b5dbd9e52c68c66c0b9b3e53f318f9497f26f90b536628b46b1",
+      "nextlat-zero": "3f0bd0625b6acf07870d3dfbd27212b33b87569cc77cec147d3b06c4e00fb3e9"
+    },
+    "F03": {
+      "nextlat-full": "77bb1949f1ed545cdc8f9e0dac42e93259528a06cff993a22542fd22c7a18dec",
+      "nextlat-zero": "b434b8ffaf0303ddf52cc0f6f69ab20629a5dec8c971afa8614410e293f5f5bc"
+    },
+    "F04": {
+      "nextlat-full": "beb4238cdb19be433a4807bc9f1f11fb34f15d6a87a8e616c20a5e8a354d88f2",
+      "nextlat-zero": "9d40efce164fae1c50fc5cf7eec251faf1ca233fe27200ad2ab265b129d70b16"
+    },
+    "F05": {
+      "nextlat-full": "a1a2892f66c51735042fc24dfa5bdfe9950831e9d8bcb8b8b619a4b879621cd1",
+      "nextlat-zero": "18ad0cf9e500a0d85aed04c504aec3ec0e3e5975f4b507a951068a8453fb4543"
+    },
+    "F06": {
+      "nextlat-full": "b4a15e6e8b54aabbc95d6268664638c3cfd4384186730aab75b0a2f10b7d16fa",
+      "nextlat-zero": "98c39aa9789a1b22f0b84936b24696dddb4e7a88cf1ec89b48e858341fb91a27"
+    },
+    "F07": {
+      "nextlat-full": "86ff2a95a1a09acb36562206a39a51d3da730176f710dac2fe7e94901441b0b2",
+      "nextlat-zero": "8927bee0f335eb10a7a0c4d5f3940b2620153719280ec50eabeabc0c241dbcc8"
+    },
+    "F08": {
+      "nextlat-full": "39726e1087936f3a24ef5023ca21b35b832ef73d67bccbf70477451f7ebc9da6",
+      "nextlat-zero": "7fdf4d4e3c5bbad7212669f795318ddea21a8823f2e1eac28ead04b117ac6618"
+    },
+    "F09": {
+      "nextlat-full": "201c30fe8914aa11cad38c0158e5220c04dac11dee40a2d8de997f9548590e82",
+      "nextlat-zero": "5ca164a5b97ef9ac24ed0393dc172b7149540a71da4a39ea7054aa77de3997e5"
+    },
+    "F10": {
+      "nextlat-full": "badd11d86dc031133add35a6a1ce4a9f7ae4367c1b2141296a1c86f9a64d5575",
+      "nextlat-zero": "0fbd5279ffce8ef7d03bfdaa9c6c9228c301f30cff4f2ebfc6a99459dcb2bd0e"
+    },
+    "F11": {
+      "nextlat-full": "3003b5e8c570bed73830d9336548b6f7f8777a5e020d9d4b0ea191fe4b1c2d9b",
+      "nextlat-zero": "c9c57b40a6d40ed5b28f2b8c8bb63bfcec1e33b78e03f5b470dde3f12d400629"
+    },
+    "F12": {
+      "nextlat-full": "c547e8ff9dda38575adef4e72ed64d5c1f265956602831547f6ae8d401fc0436",
+      "nextlat-zero": "70da2d5ad158abe2b17e7931a7983b92af968848e46fe49168f0870facf3b8b4"
+    },
+    "F13": {
+      "nextlat-full": "82cd6f02e026ecb147927f356ae7170472230a2e3d5c7ffca52ee2332171fe93",
+      "nextlat-zero": "37f9f63913656b8cd929a4625d05293d9fcd675b178f0731d6df1b507c637d6a"
+    },
+    "F14": {
+      "nextlat-full": "245b523ab48ba4be45d9cf3410ff8533ad80885ee21aad8cb5b161af7af19c12",
+      "nextlat-zero": "4a802b3a7e1e754e690af86e226c1cd14e362810206c8d599e94f889df66a161"
+    },
+    "F15": {
+      "nextlat-full": "38a96c62144f4e0615ef435044568fc48375058d8af8430bb0c515f9be747167",
+      "nextlat-zero": "f1ce5b560ac9ab6603321f4b5846e1dab8e28221413c9f6b27f70f5f3a928381"
+    },
+    "F16": {
+      "nextlat-full": "b350832ac86ec26e2b5e65d9050badd36cefbd6e83f363a1320641f12233ab00",
+      "nextlat-zero": "059ae2530d591378a9b617b8be94b415133f8ecfdcaab851e66a3de464340148"
+    },
+    "F17": {
+      "nextlat-full": "599d3e609dd51aa79e690b08f98464cd86cc7a8a38c59d0eed3bae64bfacca7b",
+      "nextlat-zero": "e859754e0469e9e86f7a4f401c280209090eea266aa185f0e0859ddd4e055a2a"
+    },
+    "F18": {
+      "nextlat-full": "2235d26a10604e00d1a3dcf7e9302503bf38e21a42c9313ff2cdeeae9bea439d",
+      "nextlat-zero": "9edffd70f7a66cf22ae1bcfa0e4805990d0503909a45ba651ea0fdce07d051c7"
+    },
+    "F19": {
+      "nextlat-full": "f15d62b8131e52248ff45fe41d2c440708cd6510a73b387d071586b7ee29daf0",
+      "nextlat-zero": "ee687c8e4b4b73909894d16bd9d18285dd29b0628b30315e3fc20457999aefcb"
+    },
+    "F20": {
+      "nextlat-full": "0221f5447f7166a2cdc8dc84fb84e3d24f79cbeb56ef3db249bd43ddd484ede5",
+      "nextlat-zero": "356339b917d6e98cbb644467bd095bf9aa8c672bc6badccad2b011c2dd3a67be"
+    },
+    "F21": {
+      "nextlat-full": "f4b144d5b040950815dc817c66d71c3ea50b720bbdfc67b843e728c29bca95ea",
+      "nextlat-zero": "774dcfc8c9bd1e11b96e2ab006694f2f977342e1b819dc71fa0370986f0d7002"
+    },
+    "F22": {
+      "nextlat-full": "9740ff01ee9333a40c669662bb7784122a4796f7bdaaf8e4798999241a774365",
+      "nextlat-zero": "f2978831dae488bff7dfa9eac661f2c27392af507378a1d32c730ed70f2b70da"
+    },
+    "F23": {
+      "nextlat-full": "c7d2207d701eb7a51e4222034a7c748451b64ee5d725d9b8e9a66fce25eb5c2f",
+      "nextlat-zero": "559bea90eadeda49d1ed16fd59d5d75f6a0466d5af6de486f38b673968b1f48b"
+    },
+    "F24": {
+      "nextlat-full": "5c4868c69f8d100d95208e019e54014acb0f8a3c86d71492135488a7de14f66a",
+      "nextlat-zero": "ba6a1207590a3ee6daa798bf0ba691bdec1ae2f494e1797da376b52808e13a87"
+    },
+    "F25": {
+      "nextlat-full": "82b10858bcaa20b6522f3e2b2c5abf9451ec36f78d150a00bf69ed7b18bbeb60",
+      "nextlat-zero": "51306ddb5ee4a339a28ec5364bdcb70207947e26da0a8d792f7900cad28da2e0"
+    },
+    "F26": {
+      "nextlat-full": "9cb754caebf614e0567d1c45da69beb3bd6132f369dae90a07962796232a6904",
+      "nextlat-zero": "28591faa692994899bd151de2790297ff7b04cb2f1bd58526fa022e26a7fa965"
+    },
+    "F27": {
+      "nextlat-full": "cd9c7e00e96965547a7a7116a9abe7b0f9ee3e2561e8bb119a8130220bdd65b7",
+      "nextlat-zero": "146a23d0c964fbf51242e73727b53617c820bf0ad7d6a265edc03fa9acc706ae"
+    },
+    "F28": {
+      "nextlat-full": "2e01b47b8176d7ea8e39e4d0dbfebd30182c9207f371f4d72d8661bc9ca6cfc7",
+      "nextlat-zero": "0d5fe21344d4757bf27a60360141128801d1fe5c3f3cc46ab9ebe4ffea30a0b6"
+    },
+    "F29": {
+      "nextlat-full": "6714e7da29317788e1f9d463817625533ae4c4e387ab231414040155d391868c",
+      "nextlat-zero": "848286ccdb72b6dc4a526516712c07293f7fbe373734dc36a7f59899c649b609"
+    },
+    "F30": {
+      "nextlat-full": "dec8cfec70bd4d06adc5da9b4702b10a729c2a4628ea1e0b2299da5738e70e03",
+      "nextlat-zero": "004ec219bc6c4ffa9e8bbe6069720fc122a6b302795e9c029a0c7a45de54be9f"
+    },
+    "F31": {
+      "nextlat-full": "e1ea8b12c100587defb4da10eddb4346bfaac8441d2ad69f765de19af98c5689",
+      "nextlat-zero": "5865891207a4248ab992328d1d425186d5dd339eb3c71d8746f64f584442c13a"
+    },
+    "F32": {
+      "nextlat-full": "1e636e60881cdcbb943937f48ec8e8d651833dbdd39e13de26d7c8cd403ec545",
+      "nextlat-zero": "1a8ccaaef1233bb00479be67a96e053a7ec6de8a7c3a919191dd5dd16478b774"
+    },
+    "F33": {
+      "nextlat-full": "bd9419bc246d42c8a5ca8d29d38a1a15a507440bf0d41788615c138de0cc4602",
+      "nextlat-zero": "04d7a8e1560c0f0336e9930652de2d0148b8581e500fbe019d47bf8c9ddf551c"
+    },
+    "F34": {
+      "nextlat-full": "b56e212a1351e3baa575e48a9902c88e92a6edfaa41da5e597af0b1774124b75",
+      "nextlat-zero": "a67f528b1d687825c5f73c1bf6e2c930971fb40f87adc22e82faf202e0b1b20a"
+    },
+    "F35": {
+      "nextlat-full": "a5da20bf29ea9ac437c401ac31aa7d5b6bb41e6967ea70893fd799e0fa726d72",
+      "nextlat-zero": "55fbf6787816d5bd1ba6ec212aa18f30a02ea1b41d2db6b7ee9f4ddf5fd8d3c5"
+    }
+  },
+  "stage2_materialized": false,
+  "standalone_source_count": 74,
+  "status": "prepared-not-launched",
+  "task_count": 74,
+  "task_file_sha256": "7d4030231d969df626e27d9798c3d26d497a440c3c64127db473dc9fbe37bfb5"
+}

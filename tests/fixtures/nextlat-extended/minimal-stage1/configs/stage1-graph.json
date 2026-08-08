@@ -1,0 +1,77 @@
+{
+  "architecture": "L/WK10/S9/R2",
+  "automatic_stage2_launch": false,
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "campaign_id": "nextlat-minimal-optimizers-p1-e1-stage1-20260808",
+  "configuration_ids": [
+    "A1",
+    "M1",
+    "L1",
+    "R0"
+  ],
+  "confirmation_access": false,
+  "efficacy_gates": {
+    "completed_steps_each_seed_relative_min": 0.9,
+    "component_sum_max_absolute_error": 1e-06,
+    "development_alternative_aggregate_correct_delta_min": 2,
+    "development_alternative_requires_each_seed_positive": true,
+    "development_mean_loss_delta_max": 0.0,
+    "diffusion_each_seed_relative_max": 1.05,
+    "diffusion_mean_relative_max": 1.02,
+    "kl_target_each_seed_relative_max": 1.0,
+    "kl_target_mean_relative_max": 0.98,
+    "mean_length_match_rate_delta_min": -0.05,
+    "mean_syntax_valid_rate_delta_min": -0.05,
+    "support_invalid_count_max": 0,
+    "tail_trace_points": 5,
+    "throughput_each_seed_relative_min": 0.9
+  },
+  "gpu_count": 8,
+  "hosted_submission": false,
+  "id_partition_attestation_sha256": "5c12d8506d051fa8decc83c10d0910608690c82254845945bcdf2994896013b7",
+  "ood_access": false,
+  "pair_count": 8,
+  "schema_version": 1,
+  "seeds": [
+    613,
+    617
+  ],
+  "source_sha256": {
+    "A1": {
+      "nextlat-full": "bb2a6c76652a94e09ec63cd5d78eb70d976ef47275f6270518aba21b6ddc871d",
+      "nextlat-zero": "ed44bf47a382f6ecaf9b6e586807292c5317ea887a2754ec83f331b2206903f9"
+    },
+    "L1": {
+      "nextlat-full": "fa2e960d89d6e362e5865b89b25ab8410aaccde526419be1f0a9be13bf5e1ca4",
+      "nextlat-zero": "80ad325d4134aa16ccf1277f67d264cc945c3ac6f44da8557c087f8d05844b43"
+    },
+    "M1": {
+      "nextlat-full": "f66283de8e623f054dc7a56c3da82d71543780e3d72f872d19aa4d512f392a86",
+      "nextlat-zero": "223232a7296dac0df5aac3ed894889ea399859cc59ea7e28382d5979081cce20"
+    },
+    "R0": {
+      "nextlat-full": "0370a2b11537736fd16b6bdbf21543a6b63c7c24486ff23aa5fc2b5096e52a5c",
+      "nextlat-zero": "17473c57a5e4cd2a3a29c7f9568e03497cdccd65fc840115e44520bd1493f573"
+    }
+  },
+  "stage0_operational_summary_sha256": "0d742eb6c0fb63fd04d2898bb2e1e5b377edaeab627b3bb27b2e5456c7eff5e8",
+  "standalone_source_count": 8,
+  "status": "prepared-not-launched",
+  "task_count": 16,
+  "task_file_sha256": "a9d5e6731e91021d3c6aafcdf0db7aa5f6602cc276e27dacdf7b338820eb234f",
+  "treatment": {
+    "auxiliary_gradient_scale": 1.0,
+    "auxiliary_remedy": "R2",
+    "auxiliary_schedule": "linear_1_250",
+    "decoder_kl_weight": 0.1,
+    "latent_loss_weight": 0.0,
+    "name": "KL-only NextLat",
+    "ramp_full_objective_call": 250,
+    "ramp_start_objective_call": 1
+  },
+  "variants": [
+    "nextlat-full",
+    "nextlat-zero"
+  ],
+  "waves": 2
+}

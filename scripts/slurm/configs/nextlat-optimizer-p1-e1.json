@@ -1,0 +1,307 @@
+{
+  "schema_version": 2,
+  "campaign_id": "nextlat-minimal-optimizers-p1-e1-stage0-20260808",
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "architecture": "L/WK10/S9/R2",
+  "endpoint": "p1",
+  "training_budget_seconds": 60,
+  "stage0_seeds": [
+    601,
+    607
+  ],
+  "stage0_configurations": [
+    {
+      "id": "A0",
+      "family": "fused_adamw",
+      "kind": "fused_adamw",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03,
+      "ns_steps": 0
+    },
+    {
+      "id": "A1",
+      "family": "fused_adamw",
+      "kind": "fused_adamw",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03,
+      "ns_steps": 0
+    },
+    {
+      "id": "M0",
+      "family": "muon",
+      "kind": "muon",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03,
+      "ns_steps": 3
+    },
+    {
+      "id": "M1",
+      "family": "muon",
+      "kind": "muon",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.015,
+      "ns_steps": 3
+    },
+    {
+      "id": "L0",
+      "family": "lion",
+      "kind": "lion",
+      "lr": 3e-05,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "weight_decay": 0.3,
+      "ns_steps": 0
+    },
+    {
+      "id": "L1",
+      "family": "lion",
+      "kind": "lion",
+      "lr": 0.0001,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "weight_decay": 0.09,
+      "ns_steps": 0
+    },
+    {
+      "id": "R0",
+      "family": "radam",
+      "kind": "radam",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03,
+      "ns_steps": 0
+    },
+    {
+      "id": "R1",
+      "family": "radam",
+      "kind": "radam",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03,
+      "ns_steps": 0
+    }
+  ],
+  "expected": {
+    "configuration_count": 8,
+    "standalone_source_count": 8,
+    "task_count": 16,
+    "gpu_count": 8
+  },
+  "optimizer_contract": {
+    "trainable_parameter_tensors": 55,
+    "trainable_parameter_elements": 15500052,
+    "muon_matrix_tensors": 27,
+    "muon_matrix_elements": 15450112,
+    "adamw_fallback_tensors": 28,
+    "adamw_fallback_elements": 49940,
+    "muon_excluded_matrix_names": [
+      "backbone.vocab_embed.embedding",
+      "backbone.output_layer.linear.weight"
+    ]
+  },
+  "reference_sources": {
+    "lion": {
+      "repository": "https://github.com/google/automl",
+      "commit": "6a54c8741e7c3265d4547c4f35f47a0391122dc5",
+      "path": "lion/lion_pytorch.py",
+      "license": "Apache-2.0; notice retained in generated sources"
+    },
+    "native": {
+      "repository": "https://github.com/pytorch/pytorch",
+      "version": "2.12.1+cu130",
+      "apis": [
+        "torch.optim.AdamW",
+        "torch.optim.Muon",
+        "torch.optim.RAdam"
+      ]
+    }
+  },
+  "selection_policy": "Operational calibration only. The deterministic analyzer chooses one representative per family using only two-seed unweighted train fit (mean final train loss, then completed steps, then configuration ID). No ID/OOD efficacy metric, successor launch, or hosted submission is permitted.",
+  "stage1": {
+    "campaign_id": "nextlat-minimal-optimizers-p1-e1-stage1-20260808",
+    "predecessor": {
+      "operational_summary_sha256": "0d742eb6c0fb63fd04d2898bb2e1e5b377edaeab627b3bb27b2e5456c7eff5e8",
+      "required_safe_representatives": [
+        "A1",
+        "M1",
+        "L1",
+        "R0"
+      ]
+    },
+    "seeds": [
+      613,
+      617
+    ],
+    "representatives": [
+      "A1",
+      "M1",
+      "L1",
+      "R0"
+    ],
+    "treatment": {
+      "name": "KL-only NextLat",
+      "latent_loss_weight": 0.0,
+      "decoder_kl_weight": 0.1,
+      "auxiliary_remedy": "R2",
+      "auxiliary_schedule": "linear_1_250",
+      "ramp_start_objective_call": 1,
+      "ramp_full_objective_call": 250,
+      "auxiliary_gradient_scale": 1.0
+    },
+    "id_partition": {
+      "source_test_examples": 150,
+      "development_examples": 100,
+      "confirmation_examples": 50,
+      "rule": "Within each time_steps stratum, rank by SHA-256(instance_id); allocate the first 34/33/33 examples for t=1/2/3 to development and the remaining 16/17/17 to confirmation.",
+      "development_per_time_steps": {
+        "1": 34,
+        "2": 33,
+        "3": 33
+      },
+      "confirmation_per_time_steps": {
+        "1": 16,
+        "2": 17,
+        "3": 17
+      },
+      "selection_fields": [
+        "instance_id",
+        "time_steps"
+      ],
+      "outcomes_consulted": false,
+      "source_sha256": {
+        "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146",
+        "test.jsonl": "3f47f4d259c597d848518d1f415728d9efb328dd72e08b3fcb2c176d81ff4fa8",
+        "dataset_config.json": "6cdd6ed38f3a08ce57b62b574a8312c703b73373d11fa58e740f1ac586bda92f"
+      }
+    },
+    "efficacy_gates": {
+      "tail_trace_points": 5,
+      "component_sum_max_absolute_error": 1e-06,
+      "kl_target_mean_relative_max": 0.98,
+      "kl_target_each_seed_relative_max": 1.0,
+      "diffusion_mean_relative_max": 1.02,
+      "diffusion_each_seed_relative_max": 1.05,
+      "throughput_each_seed_relative_min": 0.9,
+      "completed_steps_each_seed_relative_min": 0.9,
+      "development_mean_loss_delta_max": 0.0,
+      "development_alternative_aggregate_correct_delta_min": 2,
+      "development_alternative_requires_each_seed_positive": true,
+      "mean_syntax_valid_rate_delta_min": -0.05,
+      "mean_length_match_rate_delta_min": -0.05,
+      "support_invalid_count_max": 0
+    },
+    "expected": {
+      "family_count": 4,
+      "configuration_count": 4,
+      "standalone_source_count": 8,
+      "pair_count": 8,
+      "task_count": 16,
+      "gpu_count": 8,
+      "waves": 2
+    },
+    "selection_policy": "One representative exists per family. Advance it only when every prespecified paired efficacy and health gate passes. Materialize no successor, launch no Stage 2, and make no hosted submission."
+  },
+  "stage2": {
+    "campaign_id": "nextlat-minimal-optimizers-p1-e1-stage2-confirmation-20260808",
+    "predecessor": {
+      "paired_selection_sha256": "4b6ff027dd587964c580fb111fef3db5c1903bd7ceef4e2f2b777bbc96f663df",
+      "stage1_graph_sha256": "cb7d085a82a09f5d554f52d98b677e988b35fc9ab7258ea54ff77725f04348fc",
+      "stage1_output_manifest_sha256": "015b6840467e9379fa1361995117e3fa51fd7026a7603c2ea10f86d1b7492a4a",
+      "required_sole_advanced_configuration": "L1"
+    },
+    "seeds": [
+      619,
+      631,
+      641,
+      643
+    ],
+    "configuration": "L1",
+    "treatment": {
+      "name": "KL-only NextLat",
+      "latent_loss_weight": 0.0,
+      "decoder_kl_weight": 0.1,
+      "auxiliary_remedy": "R2",
+      "auxiliary_schedule": "linear_1_250",
+      "ramp_start_objective_call": 1,
+      "ramp_full_objective_call": 250,
+      "auxiliary_gradient_scale": 1.0
+    },
+    "frozen_confirmation_partition": {
+      "predecessor_attestation_sha256": "5c12d8506d051fa8decc83c10d0910608690c82254845945bcdf2994896013b7",
+      "confirmation_jsonl_sha256": "89649df26784a6573e3992707d7eab1f9f1f2ec249e6f6ece19681fe34fba609",
+      "confirmation_ids_sha256": "80f3c1509bef3e227c9a6b94126d6dd5a7b7599886170f51b4cb9f96eab81f16",
+      "confirmation_examples": 50,
+      "confirmation_per_time_steps": {
+        "1": 16,
+        "2": 17,
+        "3": 17
+      },
+      "development_reuse": false,
+      "ood_access": false
+    },
+    "confirmation_gates": {
+      "tail_trace_points": 5,
+      "component_sum_max_absolute_error": 1e-06,
+      "aggregate_confirmation_public_correct_delta_min_exclusive": 0,
+      "positive_confirmation_seed_count_min": 3,
+      "mean_confirmation_token_loss_delta_max": 0.0,
+      "mean_tail_diffusion_ratio_max": 1.0,
+      "tail_diffusion_nonworse_seed_count_min": 3,
+      "mean_kl_target_ratio_max_exclusive": 1.0,
+      "aggregate_train_public_correct_relative_min": 0.9,
+      "mean_final_train_loss_ratio_max": 1.1,
+      "throughput_each_seed_relative_min": 0.9,
+      "completed_steps_each_seed_relative_min": 0.9,
+      "mean_syntax_valid_rate_delta_min": -0.05,
+      "mean_length_match_rate_delta_min": -0.05,
+      "support_invalid_count_max": 0
+    },
+    "expected": {
+      "configuration_count": 1,
+      "standalone_source_count": 2,
+      "pair_count": 4,
+      "task_count": 8,
+      "gpu_count": 8,
+      "waves": 1
+    },
+    "successor_policy": "If and only if every confirmation gate passes, materialize an immutable L1 handoff for the next conflict-method stage but do not launch it. Otherwise stop the branch. Never create or launch a hosted submission."
+  },
+  "stage0_data_policy": {
+    "runtime_files": [
+      "dataset_config.json",
+      "train.jsonl",
+      "train_probe.jsonl"
+    ],
+    "train_probe_examples": 32,
+    "id_access": false,
+    "ood_access": false
+  },
+  "stage0_representative_rule": "Within each family, minimize two-seed mean final unweighted train loss; break ties by more completed steps then configuration ID."
+}

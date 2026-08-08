@@ -1,0 +1,33 @@
+Third-party optimizer reference notices
+=======================================
+
+The Python files in this directory are pinned upstream reference snapshots used
+to review the standalone adaptations in
+../../nextlat-optimizer-p1-wave2-implementations.pyfrag. They are not imported
+at campaign runtime. Trailing whitespace was normalized and a final newline was
+added where absent; provenance.json records upstream and normalized hashes.
+
+AdEMAMix
+--------
+Copyright © 2024 Apple Inc. Licensed under the MIT License. The complete license
+is bundled as LICENSE.ademamix.MIT.txt. The pinned implementation states that it
+was adapted from PyTorch Adam; the complete pinned PyTorch license and NOTICE
+are bundled as LICENSE.pytorch.BSD-3-Clause.txt and NOTICE.pytorch.txt.
+Upstream publishes no separate NOTICE file at the pinned commit.
+
+Schedule-Free AdamW
+-------------------
+Copyright (c) Meta Platforms, Inc. and affiliates. Licensed under the Apache
+License 2.0. The complete license is bundled as
+LICENSE.schedule-free.Apache-2.0.txt. Upstream publishes no separate NOTICE file
+at the pinned commit.
+
+SOAP
+----
+Copyright (c) 2024 Nikhil Vyas. Licensed under the MIT License. The complete
+license is bundled as LICENSE.soap.MIT.txt. The implementation attributes code
+modified from PyTorch AdamW and GaLore's projector. Complete pinned PyTorch
+license/NOTICE files and the complete GaLore Apache-2.0 license are bundled as
+LICENSE.pytorch.BSD-3-Clause.txt, NOTICE.pytorch.txt, and
+LICENSE.galore.Apache-2.0.txt. SOAP and GaLore publish no separate NOTICE file at
+the pinned commits.

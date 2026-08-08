@@ -1,0 +1,209 @@
+# Standalone optimizer fragment injected into each generated p1 NextLat source.
+#
+# Lion is adapted from Google Research's Apache-2.0 implementation:
+# https://github.com/google/automl/blob/6a54c8741e7c3265d4547c4f35f47a0391122dc5/lion/lion_pytorch.py
+# Copyright 2023 Google Research. All Rights Reserved.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# AdamW, Muon, and RAdam use native APIs from the pinned Torch 2.12.1+cu130.
+
+from torch.optim.optimizer import Optimizer as TorchOptimizer
+
+
+class Lion(TorchOptimizer):
+    """Google Lion with decoupled weight decay and one momentum buffer."""
+
+    def __init__(self, params, lr=1e-4, betas=(0.9, 0.99), weight_decay=0.0):
+        if not 0.0 <= lr:
+            raise ValueError(f"invalid Lion learning rate: {lr}")
+        if not 0.0 <= betas[0] < 1.0 or not 0.0 <= betas[1] < 1.0:
+            raise ValueError(f"invalid Lion betas: {betas}")
+        if not 0.0 <= weight_decay:
+            raise ValueError(f"invalid Lion weight decay: {weight_decay}")
+        super().__init__(
+            params,
+            dict(lr=lr, betas=betas, weight_decay=weight_decay),
+        )
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        for group in self.param_groups:
+            beta1, beta2 = group["betas"]
+            for parameter in group["params"]:
+                gradient = parameter.grad
+                if gradient is None:
+                    continue
+                if gradient.is_sparse:
+                    raise RuntimeError("Lion does not support sparse gradients")
+                if group["weight_decay"]:
+                    parameter.mul_(1.0 - group["lr"] * group["weight_decay"])
+                state = self.state[parameter]
+                if not state:
+                    state["exp_avg"] = torch.zeros_like(
+                        parameter, memory_format=torch.preserve_format
+                    )
+                exp_avg = state["exp_avg"]
+                update = exp_avg.mul(beta1).add(gradient, alpha=1.0 - beta1)
+                parameter.add_(update.sign_(), alpha=-group["lr"])
+                exp_avg.mul_(beta2).add_(gradient, alpha=1.0 - beta2)
+        return loss
+
+
+class HybridOptimizer(TorchOptimizer):
+    """Scheduler-visible facade over disjoint native child optimizers."""
+
+    def __init__(self, optimizers):
+        # Deliberately do not register a second copy of child parameters in a
+        # TorchOptimizer base state. The public groups are the child group dicts,
+        # so LambdaLR writes directly through to both children.
+        self.optimizers = list(optimizers)
+        if not self.optimizers:
+            raise ValueError("HybridOptimizer requires at least one child")
+        self.param_groups = [
+            group for optimizer in self.optimizers for group in optimizer.param_groups
+        ]
+        self.state = {}
+        self.defaults = {}
+        self._step_count = 0
+
+    def zero_grad(self, set_to_none=True):
+        for optimizer in self.optimizers:
+            optimizer.zero_grad(set_to_none=set_to_none)
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        if closure is not None:
+            raise ValueError("HybridOptimizer does not support closures")
+        for optimizer in self.optimizers:
+            optimizer.step()
+        self._step_count += 1
+        return None
+
+    def state_dict(self):
+        return {
+            "schema_version": 1,
+            "children": [optimizer.state_dict() for optimizer in self.optimizers],
+        }
+
+    def load_state_dict(self, state_dict):
+        if state_dict.get("schema_version") != 1:
+            raise ValueError("HybridOptimizer state schema differs")
+        children = state_dict.get("children")
+        if not isinstance(children, list) or len(children) != len(self.optimizers):
+            raise ValueError("HybridOptimizer child-state coverage differs")
+        for optimizer, child_state in zip(self.optimizers, children, strict=True):
+            optimizer.load_state_dict(child_state)
+        self.param_groups = [
+            group for optimizer in self.optimizers for group in optimizer.param_groups
+        ]
+
+
+def _trainable_named_parameters(model):
+    named = [
+        (name, parameter)
+        for name, parameter in model.named_parameters()
+        if parameter.requires_grad
+    ]
+    if len(named) != 55 or sum(parameter.numel() for _, parameter in named) != 15_500_052:
+        raise ValueError("fixed p1 trainable-parameter contract changed")
+    return named
+
+
+def build_advanced_optimizer(model, spec):
+    named = _trainable_named_parameters(model)
+    parameters = [parameter for _, parameter in named]
+    cuda = spec.device_type == "cuda"
+    common = {
+        "lr": LEARNING_RATE,
+        "weight_decay": WEIGHT_DECAY,
+    }
+
+    if OPTIMIZER_KIND == "fused_adamw":
+        optimizer = torch.optim.AdamW(
+            parameters,
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            capturable=cuda,
+            fused=cuda,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "lion":
+        optimizer = Lion(parameters, betas=OPTIMIZER_BETAS, **common)
+    elif OPTIMIZER_KIND == "radam":
+        optimizer = torch.optim.RAdam(
+            parameters,
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            decoupled_weight_decay=True,
+            capturable=cuda,
+            foreach=cuda,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "muon":
+        excluded_matrices = {
+            "backbone.vocab_embed.embedding",
+            "backbone.output_layer.linear.weight",
+        }
+        muon_named = [
+            (name, parameter)
+            for name, parameter in named
+            if parameter.ndim == 2 and name not in excluded_matrices
+        ]
+        muon_ids = {id(parameter) for _, parameter in muon_named}
+        fallback_named = [
+            (name, parameter)
+            for name, parameter in named
+            if id(parameter) not in muon_ids
+        ]
+        if (
+            len(muon_named) != 27
+            or sum(parameter.numel() for _, parameter in muon_named) != 15_450_112
+        ):
+            raise ValueError("exact Muon matrix group changed")
+        if (
+            len(fallback_named) != 28
+            or sum(parameter.numel() for _, parameter in fallback_named) != 49_940
+        ):
+            raise ValueError("exact AdamW fallback group changed")
+        muon = torch.optim.Muon(
+            [parameter for _, parameter in muon_named],
+            momentum=0.95,
+            nesterov=True,
+            ns_steps=MUON_NS_STEPS,
+            adjust_lr_fn="match_rms_adamw",
+            **common,
+        )
+        fallback = torch.optim.AdamW(
+            [parameter for _, parameter in fallback_named],
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            capturable=cuda,
+            fused=cuda,
+            **common,
+        )
+        optimizer = HybridOptimizer([muon, fallback])
+    else:
+        raise ValueError(f"unknown OPTIMIZER_KIND={OPTIMIZER_KIND!r}")
+
+    return OptimizerBundle(
+        optimizer=optimizer,
+        scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer, lr_factor),
+    )
+
+
+def build_optimizer(model, spec: OptimizerSpec):
+    return build_advanced_optimizer(model, spec)

@@ -1,0 +1,737 @@
+{
+  "allocation_elapsed": "00:02:43",
+  "analysis_scope": "operational Stage-0 selection only; not a scientific or hosted result",
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "configurations": [
+    {
+      "advanced": false,
+      "advancement_rationale": null,
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "A0",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "ddd0e52856e747ca713a5127592ba5b4eb3c4d4489571057c1922868e322f001",
+      "family": "fused_adamw",
+      "learning_rate": 0.0003,
+      "ns_steps": 0,
+      "optimizer_kind": "fused_adamw",
+      "optimizer_state_bytes_post_step": 124000636,
+      "optimizer_state_elements_post_step": 31000159,
+      "optimizer_state_mib_post_step": 118.25622177124023,
+      "runs": [
+        {
+          "completed_training_steps": 583,
+          "examples_per_second": 2485.4436590208807,
+          "final_train_loss": 0.053582362830638885,
+          "id_test_exact_accuracy": 0.019999999552965164,
+          "id_test_loss": 2.7512803077697754,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "771918a268737c5f4b96c796b4d7e506dffb28a97bf80189e446ead79ee7e02c",
+          "run_id": "s0-a0-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.708764293050315,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.165,
+            "200": 0.145,
+            "300": 0.132,
+            "400": 0.117,
+            "500": 0.098
+          },
+          "training_seconds": 60.048836536007
+        },
+        {
+          "completed_training_steps": 577,
+          "examples_per_second": 2459.2912817116758,
+          "final_train_loss": 0.04861416295170784,
+          "id_test_exact_accuracy": 0.006666666828095913,
+          "id_test_loss": 2.7548820972442627,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "103e8322cc8283124c2f40d9c9e128fb82dc92a4aeff4b2f7144f29185e85511",
+          "run_id": "s0-a0-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.606606569186233,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.165,
+            "200": 0.14,
+            "300": 0.147,
+            "400": 0.112,
+            "500": 0.069
+          },
+          "training_seconds": 60.062832369003445
+        }
+      ],
+      "source_sha256": "103161ceb61c6b4001f2588abf05159a2538f1ea07505dcace45248d85d88101",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 580,
+        "examples_per_second": 2472.367470366278,
+        "final_train_loss": 0.05109826289117336,
+        "id_test_exact_accuracy": 0.013333333190530539,
+        "id_test_loss": 2.753081202507019,
+        "steps_per_second": 9.657685431118274,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.165,
+          "200": 0.14250000000000002,
+          "300": 0.1395,
+          "400": 0.1145,
+          "500": 0.0835
+        }
+      },
+      "weight_decay": 0.03
+    },
+    {
+      "advanced": true,
+      "advancement_rationale": "LR 6e-4 had lower final train loss on both seeds, a better fixed-step trajectory, and lower mean ID test loss than A0 with equivalent throughput.",
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "A1",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "329ee843ae08e82d79b46f1bfe37c2066157ba9987a4ad0e09e69df652490899",
+      "family": "fused_adamw",
+      "learning_rate": 0.0006,
+      "ns_steps": 0,
+      "optimizer_kind": "fused_adamw",
+      "optimizer_state_bytes_post_step": 124000636,
+      "optimizer_state_elements_post_step": 31000159,
+      "optimizer_state_mib_post_step": 118.25622177124023,
+      "runs": [
+        {
+          "completed_training_steps": 583,
+          "examples_per_second": 2485.417343963353,
+          "final_train_loss": 0.025028889998793602,
+          "id_test_exact_accuracy": 0.006666666828095913,
+          "id_test_loss": 2.749894618988037,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "27f234fd7ed56d63cabc078282728e0b04194dc1c15090404a83fca4f8b20e82",
+          "run_id": "s0-a1-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.708661499856847,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.159,
+            "200": 0.148,
+            "300": 0.127,
+            "400": 0.107,
+            "500": 0.071
+          },
+          "training_seconds": 60.049472320009954
+        },
+        {
+          "completed_training_steps": 577,
+          "examples_per_second": 2457.410338102669,
+          "final_train_loss": 0.031505364924669266,
+          "id_test_exact_accuracy": 0.03333333507180214,
+          "id_test_loss": 2.7229435443878174,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "667971fc928687306699de874543912c208b4c14bc2f1eb644b9c7d315af659d",
+          "run_id": "s0-a1-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.59925913321355,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.161,
+            "200": 0.137,
+            "300": 0.135,
+            "400": 0.103,
+            "500": 0.052
+          },
+          "training_seconds": 60.108805480995215
+        }
+      ],
+      "source_sha256": "ed44bf47a382f6ecaf9b6e586807292c5317ea887a2754ec83f331b2206903f9",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 580,
+        "examples_per_second": 2471.4138410330106,
+        "final_train_loss": 0.028267127461731434,
+        "id_test_exact_accuracy": 0.020000000949949026,
+        "id_test_loss": 2.7364190816879272,
+        "steps_per_second": 9.653960316535198,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.16,
+          "200": 0.14250000000000002,
+          "300": 0.131,
+          "400": 0.105,
+          "500": 0.0615
+        }
+      },
+      "weight_decay": 0.03
+    },
+    {
+      "advanced": false,
+      "advancement_rationale": null,
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "M0",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "07c983613e6c0f50febb5ac088b57d5cde3784b301adc96b297ecf8c5c06f987",
+      "family": "muon",
+      "learning_rate": 0.0003,
+      "ns_steps": 3,
+      "optimizer_kind": "muon",
+      "optimizer_state_bytes_post_step": 62200080,
+      "optimizer_state_elements_post_step": 15550020,
+      "optimizer_state_mib_post_step": 59.31861877441406,
+      "runs": [
+        {
+          "completed_training_steps": 581,
+          "examples_per_second": 2475.262507570683,
+          "final_train_loss": 0.14457686245441437,
+          "id_test_exact_accuracy": 0.02666666731238365,
+          "id_test_loss": 2.727783441543579,
+          "official_optimizer_state_elements": 15550020,
+          "result_sha256": "cf6ea4062e1e6fbde79d87d79b6ba1f26ec4faeb49519310a35bd3e8c82e2ae6",
+          "run_id": "s0-m0-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.66899417019798,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.28,
+            "200": 0.189,
+            "300": 0.156,
+            "400": 0.143,
+            "500": 0.127
+          },
+          "training_seconds": 60.08898027788382
+        },
+        {
+          "completed_training_steps": 577,
+          "examples_per_second": 2456.2967554518455,
+          "final_train_loss": 0.1136573776602745,
+          "id_test_exact_accuracy": 0.013333333656191826,
+          "id_test_loss": 2.7811129093170166,
+          "official_optimizer_state_elements": 15550020,
+          "result_sha256": "eba5c1807f9fe79454848f9ce128290d77f10f2a93512f09c1a017cebd6bcb83",
+          "run_id": "s0-m0-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.594909200983771,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.26,
+            "200": 0.17,
+            "300": 0.168,
+            "400": 0.135,
+            "500": 0.121
+          },
+          "training_seconds": 60.13605631003156
+        }
+      ],
+      "source_sha256": "5f9cb95162c4db74091e2c4bcd1613bd8c9bb89821dd0cd70760c5319b3b3006",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 579,
+        "examples_per_second": 2465.779631511264,
+        "final_train_loss": 0.12911712005734444,
+        "id_test_exact_accuracy": 0.02000000048428774,
+        "id_test_loss": 2.754448175430298,
+        "steps_per_second": 9.631951685590876,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.27,
+          "200": 0.1795,
+          "300": 0.162,
+          "400": 0.139,
+          "500": 0.124
+        }
+      },
+      "weight_decay": 0.03
+    },
+    {
+      "advanced": true,
+      "advancement_rationale": "LR 6e-4 had lower final train loss on both seeds, a better fixed-step trajectory, and lower mean ID test loss than M0 with equivalent throughput and state size.",
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "M1",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "cab6b31cebaf9a111bdbb30fe01e738cd69a3be5a794cfaec731c3359317e1b0",
+      "family": "muon",
+      "learning_rate": 0.0006,
+      "ns_steps": 3,
+      "optimizer_kind": "muon",
+      "optimizer_state_bytes_post_step": 62200080,
+      "optimizer_state_elements_post_step": 15550020,
+      "optimizer_state_mib_post_step": 59.31861877441406,
+      "runs": [
+        {
+          "completed_training_steps": 581,
+          "examples_per_second": 2476.11725727237,
+          "final_train_loss": 0.09868888556957245,
+          "id_test_exact_accuracy": 0.046666666865348816,
+          "id_test_loss": 2.723996639251709,
+          "official_optimizer_state_elements": 15550020,
+          "result_sha256": "3d7570f074815f732892af4bdced728fb38fd325e05a1b65f5356315eb8de420",
+          "run_id": "s0-m1-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.672333036220195,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.197,
+            "200": 0.163,
+            "300": 0.136,
+            "400": 0.126,
+            "500": 0.11
+          },
+          "training_seconds": 60.06823770690244
+        },
+        {
+          "completed_training_steps": 577,
+          "examples_per_second": 2457.4217659334968,
+          "final_train_loss": 0.042004164308309555,
+          "id_test_exact_accuracy": 0.013333333656191826,
+          "id_test_loss": 2.7598700523376465,
+          "official_optimizer_state_elements": 15550020,
+          "result_sha256": "60872d7c8f1a92a0391e6bd751bcd0bef0fa1a2ad2e3559fecf551fdf1908014",
+          "run_id": "s0-m1-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.599303773177722,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.186,
+            "200": 0.149,
+            "300": 0.149,
+            "400": 0.11,
+            "500": 0.085
+          },
+          "training_seconds": 60.108525955001824
+        }
+      ],
+      "source_sha256": "223232a7296dac0df5aac3ed894889ea399859cc59ea7e28382d5979081cce20",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 579,
+        "examples_per_second": 2466.7695116029336,
+        "final_train_loss": 0.070346524938941,
+        "id_test_exact_accuracy": 0.03000000026077032,
+        "id_test_loss": 2.7419333457946777,
+        "steps_per_second": 9.63581840469896,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.1915,
+          "200": 0.156,
+          "300": 0.14250000000000002,
+          "400": 0.118,
+          "500": 0.0975
+        }
+      },
+      "weight_decay": 0.015
+    },
+    {
+      "advanced": false,
+      "advancement_rationale": null,
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "config_id": "L0",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "ec8679d94c9535a960fcf2eea8099e3ce72e7f0c185e3e49707d289a6393b48b",
+      "family": "lion",
+      "learning_rate": 3e-05,
+      "ns_steps": 0,
+      "optimizer_kind": "lion",
+      "optimizer_state_bytes_post_step": 62000208,
+      "optimizer_state_elements_post_step": 15500052,
+      "optimizer_state_mib_post_step": 59.12800598144531,
+      "runs": [
+        {
+          "completed_training_steps": 583,
+          "examples_per_second": 2485.3339412640007,
+          "final_train_loss": 0.1091458648443222,
+          "id_test_exact_accuracy": 0.03333333507180214,
+          "id_test_loss": 2.7624008655548096,
+          "official_optimizer_state_elements": 15500052,
+          "result_sha256": "b7e5401ed65bbea5bbf33383b4704e6418b180594e0cb159293dfe7622874e5f",
+          "run_id": "s0-l0-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.708335708062503,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.247,
+            "200": 0.18,
+            "300": 0.153,
+            "400": 0.135,
+            "500": 0.128
+          },
+          "training_seconds": 60.051487456890754
+        },
+        {
+          "completed_training_steps": 577,
+          "examples_per_second": 2457.9782235281614,
+          "final_train_loss": 0.10577425360679626,
+          "id_test_exact_accuracy": 0.013333333656191826,
+          "id_test_loss": 2.754974842071533,
+          "official_optimizer_state_elements": 15500052,
+          "result_sha256": "fe7ea7d9412edcc36c97d5dfa127f16881685214a0dedd56e0ace25772172cb6",
+          "run_id": "s0-l0-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.60147743565688,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.23,
+            "200": 0.167,
+            "300": 0.173,
+            "400": 0.139,
+            "500": 0.115
+          },
+          "training_seconds": 60.09491808596067
+        }
+      ],
+      "source_sha256": "84950375e01827781586141e7026bae21ba5a2fc0342c978fd87d209326fc86d",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 580,
+        "examples_per_second": 2471.656082396081,
+        "final_train_loss": 0.10746005922555923,
+        "id_test_exact_accuracy": 0.023333334363996983,
+        "id_test_loss": 2.7586878538131714,
+        "steps_per_second": 9.65490657185969,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.2385,
+          "200": 0.1735,
+          "300": 0.16299999999999998,
+          "400": 0.137,
+          "500": 0.1215
+        }
+      },
+      "weight_decay": 0.3
+    },
+    {
+      "advanced": true,
+      "advancement_rationale": "LR 1e-4 had lower final train loss on both seeds, a better fixed-step trajectory, and lower mean ID test loss than L0 with equivalent throughput and state size.",
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "config_id": "L1",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "987f2d6e1aaeb4d90a8df6de7aa9ca2697123aff65ebdb58b9e5774c8ee23f28",
+      "family": "lion",
+      "learning_rate": 0.0001,
+      "ns_steps": 0,
+      "optimizer_kind": "lion",
+      "optimizer_state_bytes_post_step": 62000208,
+      "optimizer_state_elements_post_step": 15500052,
+      "optimizer_state_mib_post_step": 59.12800598144531,
+      "runs": [
+        {
+          "completed_training_steps": 583,
+          "examples_per_second": 2484.694754903313,
+          "final_train_loss": 0.08320368826389313,
+          "id_test_exact_accuracy": 0.02666666731238365,
+          "id_test_loss": 2.738239049911499,
+          "official_optimizer_state_elements": 15500052,
+          "result_sha256": "ce02eaa88d5c6c98417911a7c69fd519b18b05c0c6f197b1d3485d4e1e9529ae",
+          "run_id": "s0-l1-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.705838886341066,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.178,
+            "200": 0.158,
+            "300": 0.14,
+            "400": 0.122,
+            "500": 0.104
+          },
+          "training_seconds": 60.06693566904869
+        },
+        {
+          "completed_training_steps": 577,
+          "examples_per_second": 2457.520056268157,
+          "final_train_loss": 0.08670361340045929,
+          "id_test_exact_accuracy": 0.0,
+          "id_test_loss": 2.751335382461548,
+          "official_optimizer_state_elements": 15500052,
+          "result_sha256": "fa10561b63068da0bb3c3e23f56bd1385232f93a93d1d9d8d054ab8e29d93b0f",
+          "run_id": "s0-l1-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.599687719797489,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.184,
+            "200": 0.144,
+            "300": 0.15,
+            "400": 0.126,
+            "500": 0.096
+          },
+          "training_seconds": 60.1061218699906
+        }
+      ],
+      "source_sha256": "80ad325d4134aa16ccf1277f67d264cc945c3ac6f44da8557c087f8d05844b43",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 580,
+        "examples_per_second": 2471.1074055857353,
+        "final_train_loss": 0.08495365083217621,
+        "id_test_exact_accuracy": 0.013333333656191826,
+        "id_test_loss": 2.7447872161865234,
+        "steps_per_second": 9.652763303069278,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.181,
+          "200": 0.151,
+          "300": 0.14500000000000002,
+          "400": 0.124,
+          "500": 0.1
+        }
+      },
+      "weight_decay": 0.09
+    },
+    {
+      "advanced": true,
+      "advancement_rationale": "LR 3e-4 is the conservative RAdam representative: R1 did not win final train loss on both seeds, had worse mean ID test loss, and completed fewer steps; R0 remained finite and decreasing on both seeds.",
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "R0",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "978e4fb7dfc3363841b0afbbbd1c790a29e9bd1c186a058ba88fb9e2f2a83d6c",
+      "family": "radam",
+      "learning_rate": 0.0003,
+      "ns_steps": 0,
+      "optimizer_kind": "radam",
+      "optimizer_state_bytes_post_step": 124000636,
+      "optimizer_state_elements_post_step": 31000159,
+      "optimizer_state_mib_post_step": 118.25622177124023,
+      "runs": [
+        {
+          "completed_training_steps": 580,
+          "examples_per_second": 2474.295065980482,
+          "final_train_loss": 0.07086288183927536,
+          "id_test_exact_accuracy": 0.013333333656191826,
+          "id_test_loss": 2.753829002380371,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "f77d0c6e790d94375c4c8228044038df072563f76433b410243dd224c8df900e",
+          "run_id": "s0-r0-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.665215101486258,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.176,
+            "200": 0.156,
+            "300": 0.13,
+            "400": 0.127,
+            "500": 0.103
+          },
+          "training_seconds": 60.00901106803212
+        },
+        {
+          "completed_training_steps": 575,
+          "examples_per_second": 2448.4627605744968,
+          "final_train_loss": 0.038397785276174545,
+          "id_test_exact_accuracy": 0.02666666731238365,
+          "id_test_loss": 2.7370381355285645,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "84a991a458a33bb419e4665621be0ba196861293257155688471bfb71b32c3d3",
+          "run_id": "s0-r0-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.564307658494128,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.174,
+            "200": 0.147,
+            "300": 0.15,
+            "400": 0.121,
+            "500": 0.075
+          },
+          "training_seconds": 60.11935422103852
+        }
+      ],
+      "source_sha256": "17473c57a5e4cd2a3a29c7f9568e03497cdccd65fc840115e44520bd1493f573",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 577.5,
+        "examples_per_second": 2461.378913277489,
+        "final_train_loss": 0.05463033355772495,
+        "id_test_exact_accuracy": 0.02000000048428774,
+        "id_test_loss": 2.7454335689544678,
+        "steps_per_second": 9.614761379990192,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.175,
+          "200": 0.1515,
+          "300": 0.14,
+          "400": 0.124,
+          "500": 0.089
+        }
+      },
+      "weight_decay": 0.03
+    },
+    {
+      "advanced": false,
+      "advancement_rationale": null,
+      "all_optimizer_state_finite": true,
+      "all_optimizer_state_on_cuda": true,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "config_id": "R1",
+      "cuda_preflight_passed": true,
+      "cuda_preflight_sha256": "a9cb072ef8356482a2c0338bef4b785702a928767ae908b75f6a1d6ad2cd4aed",
+      "family": "radam",
+      "learning_rate": 0.0006,
+      "ns_steps": 0,
+      "optimizer_kind": "radam",
+      "optimizer_state_bytes_post_step": 124000636,
+      "optimizer_state_elements_post_step": 31000159,
+      "optimizer_state_mib_post_step": 118.25622177124023,
+      "runs": [
+        {
+          "completed_training_steps": 557,
+          "examples_per_second": 2376.328115343623,
+          "final_train_loss": 0.057126935571432114,
+          "id_test_exact_accuracy": 0.019999999552965164,
+          "id_test_loss": 2.7749247550964355,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "3d306359116abe431ca68ca5d8d4ded66af871eacd5ef6f55565b67c89a211fd",
+          "run_id": "s0-r1-zero-seed601",
+          "seed": 601,
+          "steps_per_second": 9.282531700561027,
+          "train_loss_checkpoints": {
+            "1": 1.05,
+            "100": 0.168,
+            "200": 0.146,
+            "300": 0.128,
+            "400": 0.114,
+            "500": 0.079
+          },
+          "training_seconds": 60.005181556916796
+        },
+        {
+          "completed_training_steps": 551,
+          "examples_per_second": 2345.0822346489854,
+          "final_train_loss": 0.0634678527712822,
+          "id_test_exact_accuracy": 0.02666666731238365,
+          "id_test_loss": 2.7614405155181885,
+          "official_optimizer_state_elements": 31000159,
+          "result_sha256": "d706d3769615360abd3d6ec83a705c19d9a54f741fd0418a032bfc65217b4bce",
+          "run_id": "s0-r1-zero-seed607",
+          "seed": 607,
+          "steps_per_second": 9.1604774790976,
+          "train_loss_checkpoints": {
+            "1": 1.077,
+            "100": 0.172,
+            "200": 0.136,
+            "300": 0.146,
+            "400": 0.114,
+            "500": 0.077
+          },
+          "training_seconds": 60.1497030321043
+        }
+      ],
+      "source_sha256": "d95c50eb774894544ce170b5611645001471cd097e7d25e4eb5db05ada7df01b",
+      "state_roundtrip": "passed",
+      "two_seed_means": {
+        "completed_training_steps": 554,
+        "examples_per_second": 2360.705174996304,
+        "final_train_loss": 0.060297394171357155,
+        "id_test_exact_accuracy": 0.023333333432674408,
+        "id_test_loss": 2.768182635307312,
+        "steps_per_second": 9.221504589829312,
+        "train_loss_checkpoints": {
+          "1": 1.0635,
+          "100": 0.16999999999999998,
+          "200": 0.14100000000000001,
+          "300": 0.137,
+          "400": 0.114,
+          "500": 0.078
+        }
+      },
+      "weight_decay": 0.03
+    }
+  ],
+  "hosted_submission": false,
+  "immutable_manifest_sha256": "e434ce37b8f523e27cd7ae8ecf8789e17cd7eed4a820fa9ac6514c73494c3df7",
+  "maximum_one_lr_advanced_per_family": true,
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "paired_stage1_rationale": "All four representatives passed isolated CUDA state/device/roundtrip gates and completed two finite, decreasing 60-second zero-control traces. A paired stage is needed to test optimizer-by-NextLat interaction; Stage 0 alone does not establish quality.",
+  "paired_stage1_warranted": true,
+  "repo_head": "4213ade1525365fa2fe3e808d3f67ca6713724b2",
+  "run_root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage0-20260808T111004Z-retry1",
+  "safe_representatives": [
+    {
+      "config_id": "A1",
+      "family": "fused_adamw",
+      "learning_rate": 0.0006,
+      "rationale": "LR 6e-4 had lower final train loss on both seeds, a better fixed-step trajectory, and lower mean ID test loss than A0 with equivalent throughput."
+    },
+    {
+      "config_id": "M1",
+      "family": "muon",
+      "learning_rate": 0.0006,
+      "rationale": "LR 6e-4 had lower final train loss on both seeds, a better fixed-step trajectory, and lower mean ID test loss than M0 with equivalent throughput and state size."
+    },
+    {
+      "config_id": "L1",
+      "family": "lion",
+      "learning_rate": 0.0001,
+      "rationale": "LR 1e-4 had lower final train loss on both seeds, a better fixed-step trajectory, and lower mean ID test loss than L0 with equivalent throughput and state size."
+    },
+    {
+      "config_id": "R0",
+      "family": "radam",
+      "learning_rate": 0.0003,
+      "rationale": "LR 3e-4 is the conservative RAdam representative: R1 did not win final train loss on both seeds, had worse mean ID test loss, and completed fewer steps; R0 remained finite and decreasing on both seeds."
+    }
+  ],
+  "schema_version": 1,
+  "selection_data_policy": {
+    "accessed": [
+      "training steps/time",
+      "structured train loss",
+      "final train loss",
+      "in-domain test loss",
+      "in-domain test exact accuracy",
+      "optimizer state/device/roundtrip"
+    ],
+    "excluded": [
+      "OOD split",
+      "OOD-N/depth profiles",
+      "aggregate official score"
+    ],
+    "ood_used_for_selection": false
+  },
+  "slurm_exit_code": "0:0",
+  "slurm_job_id": 20227,
+  "slurm_state": "COMPLETED",
+  "stage0_output_manifest_sha256": "e2e060c06ddbc7f1deebb828a9e69e049bd73872cc0d12244d226da2e7643abb",
+  "stage1_launched_or_materialized": false,
+  "task_file_sha256": "6b43a87975e792e3cf404e58239db7ad6e6fc61e997ecaae815bf94076870030",
+  "verification": {
+    "cuda_preflight_configuration_count": 8,
+    "cuda_preflight_failed_count": 0,
+    "immutable_hash_bad_count": 0,
+    "official_run_count": 16,
+    "overall_exit_code": 0,
+    "stage0_output_hash_bad_count": 0,
+    "worker_failed_count": 0
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "campaign_id": "nextlat-optimizer-second-wave-p1-e1-stage0-20260808",
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "architecture": "L/WK10/S9/R2",
+  "endpoint": "p1",
+  "training_budget_seconds": 60,
+  "stage0_seeds": [
+    733,
+    739
+  ],
+  "stage0_configurations": [
+    {
+      "id": "B0",
+      "family": "baseline",
+      "kind": "fused_adamw",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03
+    },
+    {
+      "id": "E0",
+      "family": "ademamix",
+      "kind": "ademamix",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "beta3": 0.9999,
+      "alpha": 2.0,
+      "optimizer_warmup": 250,
+      "weight_decay": 0.03
+    },
+    {
+      "id": "E1",
+      "family": "ademamix",
+      "kind": "ademamix",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "beta3": 0.9999,
+      "alpha": 5.0,
+      "optimizer_warmup": 250,
+      "weight_decay": 0.03
+    },
+    {
+      "id": "E2",
+      "family": "ademamix",
+      "kind": "ademamix",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "beta3": 0.9999,
+      "alpha": 5.0,
+      "optimizer_warmup": 250,
+      "weight_decay": 0.015
+    },
+    {
+      "id": "S0",
+      "family": "schedule_free_adamw",
+      "kind": "schedule_free_adamw",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "optimizer_warmup": 30,
+      "weight_decay": 0.03
+    },
+    {
+      "id": "S1",
+      "family": "schedule_free_adamw",
+      "kind": "schedule_free_adamw",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "optimizer_warmup": 30,
+      "weight_decay": 0.015
+    },
+    {
+      "id": "S2",
+      "family": "schedule_free_adamw",
+      "kind": "schedule_free_adamw",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "optimizer_warmup": 30,
+      "weight_decay": 0.009
+    },
+    {
+      "id": "P0",
+      "family": "bounded_soap",
+      "kind": "bounded_soap",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.03,
+      "precondition_frequency": 20,
+      "max_preconditioner_dim": 512
+    },
+    {
+      "id": "P1",
+      "family": "bounded_soap",
+      "kind": "bounded_soap",
+      "lr": 0.001,
+      "betas": [
+        0.95,
+        0.95
+      ],
+      "weight_decay": 0.009,
+      "precondition_frequency": 20,
+      "max_preconditioner_dim": 512
+    },
+    {
+      "id": "F0",
+      "family": "device_safe_adafactor",
+      "kind": "device_safe_adafactor",
+      "lr": 0.003,
+      "beta2_decay": -0.8,
+      "weight_decay": 0.03
+    },
+    {
+      "id": "F1",
+      "family": "device_safe_adafactor",
+      "kind": "device_safe_adafactor",
+      "lr": 0.01,
+      "beta2_decay": -0.8,
+      "weight_decay": 0.009
+    },
+    {
+      "id": "N0",
+      "family": "capturable_nadam",
+      "kind": "capturable_nadam",
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "momentum_decay": 0.004,
+      "weight_decay": 0.03
+    },
+    {
+      "id": "N1",
+      "family": "capturable_nadam",
+      "kind": "capturable_nadam",
+      "lr": 0.0006,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "momentum_decay": 0.004,
+      "weight_decay": 0.015
+    },
+    {
+      "id": "U0",
+      "family": "native_muon",
+      "kind": "native_muon",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.009,
+      "ns_steps": 3
+    },
+    {
+      "id": "U1",
+      "family": "native_muon",
+      "kind": "native_muon",
+      "lr": 0.002,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.0045,
+      "ns_steps": 3
+    },
+    {
+      "id": "U2",
+      "family": "native_muon",
+      "kind": "native_muon",
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.98
+      ],
+      "weight_decay": 0.009,
+      "ns_steps": 5
+    }
+  ],
+  "expected": {
+    "configuration_count": 16,
+    "task_count": 32,
+    "gpu_count": 8,
+    "waves": 4
+  },
+  "operational_gates": {
+    "minimum_baseline_update_ratio_each_seed": 0.6,
+    "fixed_trajectory_steps": [
+      100,
+      200,
+      300
+    ],
+    "require_negative_fixed_trajectory_slope": true,
+    "maximum_representatives_per_family": 1,
+    "selection_inputs": [
+      "finite train loss",
+      "fixed-step train trajectory",
+      "completed updates",
+      "recursive optimizer state bytes",
+      "GPU process memory"
+    ],
+    "forbidden_selection_inputs": [
+      "ID efficacy",
+      "OOD efficacy",
+      "hosted score"
+    ]
+  },
+  "reference_sources": {
+    "ademamix": {
+      "repository": "https://github.com/apple/ml-ademamix",
+      "commit": "c3d73c09f1287e5c33b95189bb0aa7de0a5a7667",
+      "path": "pytorch/ademamix.py",
+      "source_sha256": "e4d247f2f780cd35104f15f10c1802afa5edf5e1732734c24b4a4ae8ca23cc19",
+      "license": "MIT",
+      "repository_source_sha256": "3c1a2c2c623cdc48a3bc48f6503f6fb91ea0964b9a0670122f888cdd763c558d"
+    },
+    "schedule_free_adamw": {
+      "repository": "https://github.com/facebookresearch/schedule_free",
+      "commit": "70785b53e778d0e872c0bbb75ff4ee54ee10c291",
+      "path": "schedulefree/adamw_schedulefree.py",
+      "source_sha256": "eccb8691b9faa5e64f5160575637c6211ac6edfc00442c12a9013b2637e1bd50",
+      "license": "Apache-2.0",
+      "repository_source_sha256": "eccb8691b9faa5e64f5160575637c6211ac6edfc00442c12a9013b2637e1bd50"
+    },
+    "soap": {
+      "repository": "https://github.com/nikhilvyas/SOAP",
+      "commit": "a1e553530fde97d0e6b307d7c82ac6d38b072340",
+      "path": "soap.py",
+      "source_sha256": "9e9021335ad02371584622fa256e73fe75f3eb74446a8d8a216e956534148f6b",
+      "license": "MIT",
+      "repository_source_sha256": "4f77f67a4cc346f668ac9c9c79e1c9effc1b9709dd77234db93ca7ff164b1906"
+    },
+    "native_torch": {
+      "repository": "https://github.com/pytorch/pytorch",
+      "version": "2.12.1+cu130",
+      "commit": "7269437d655783a26cba32aa88195b741ff496aa",
+      "apis": [
+        "AdamW",
+        "Muon",
+        "NAdam",
+        "Adafactor"
+      ],
+      "license": "BSD-3-Clause"
+    }
+  },
+  "data_policy": {
+    "runtime_files": [
+      "dataset_config.json",
+      "train.jsonl",
+      "train_probe.jsonl"
+    ],
+    "train_probe_rule": "first 32 physical records of frozen train.jsonl, copied before launch only to satisfy the unmodified official runner lifecycle",
+    "selection_uses_train_probe_metrics": false,
+    "id_present": false,
+    "ood_present": false
+  },
+  "successor_policy": "No paired efficacy, successor materialization, hosted job, or public-test selection is authorized.",
+  "reference_bundle": {
+    "provenance": "reference/nextlat-optimizer-wave2/provenance.json",
+    "provenance_sha256": "67b5d53c8ce003b2b902ac69bce93ca19dbdef986dc5aa34345ea1a6b97ef2ba",
+    "complete_licenses_and_notices": true
+  }
+}

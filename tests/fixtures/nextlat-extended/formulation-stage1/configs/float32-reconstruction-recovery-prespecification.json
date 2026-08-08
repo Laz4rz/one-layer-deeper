@@ -1,0 +1,16 @@
+{
+  "confirmation_materialized": false,
+  "correction": "round serialized scalar components to IEEE float32 and perform the source-identical float32 addition before comparison; future telemetry computes the tensor identity before scalar extraction",
+  "hosted_submission": false,
+  "input_artifacts": "existing complete 74-run component traces; no reruns",
+  "kind": "analysis-only-float32-component-reconstruction-correction",
+  "maximum_corrected_error": 0.0,
+  "muon_materialized": false,
+  "observed_issue": "the original wrapper converted float32 total/diffusion/weighted tensors to Python doubles before adding components, so large L1 first-step losses reported up to 1.77e-4 artificial error",
+  "official_run_count_added": 0,
+  "ood_materialized": false,
+  "schema_version": 1,
+  "scientific_source_change": false,
+  "selection_changed": false,
+  "stage2_materialized": false
+}

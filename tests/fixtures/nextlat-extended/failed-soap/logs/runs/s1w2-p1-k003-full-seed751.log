@@ -1,0 +1,51 @@
+{
+  "manifest": "nextlat-wave2-paired-development-id-seed751",
+  "model_spec": {
+    "vocab_size": 17,
+    "max_seq_len": 13,
+    "maximum_model_state_elements": 500000000
+  },
+  "training_batch_size": 256,
+  "evaluation_batch_size": 256,
+  "max_training_steps": 100000,
+  "total_training_time_seconds": 60.0,
+  "training_time_seconds_per_seed": 60.0,
+  "evaluation_time_seconds_per_seed": 30.0,
+  "seeds": [
+    751
+  ]
+}
+step=1 loss=1.191084 accuracy=0.000000 elapsed=2.7s budget=60.0s
+Traceback (most recent call last):
+  File "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/scripts/nextlat-optimizer-p1-wave2-stage1-telemetry.py", line 852, in <module>
+    main()
+    ~~~~^^
+  File "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/scripts/nextlat-optimizer-p1-wave2-stage1-telemetry.py", line 710, in main
+    official_result = runner.run_submission_file(
+        source_path,
+        manifest_path,
+        include_structured_metrics=True,
+    )
+  File "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/evaluator/benchmark/runner.py", line 757, in run_submission_file
+    _run_seed(
+    ~~~~~~~~~^
+        submission,
+        ^^^^^^^^^^^
+    ...<7 lines>...
+        metric_recorder,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/evaluator/benchmark/runner.py", line 589, in _run_seed
+    final_loss, steps, training_seconds, optimizer_state_elements = _train(
+                                                                    ~~~~~~^
+        raw_model=model,
+        ^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+        metric_recorder=metric_recorder,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/evaluator/benchmark/runner.py", line 352, in _train
+    raise FloatingPointError(f"non-finite training loss at step {step}")
+FloatingPointError: non-finite training loss at step 8

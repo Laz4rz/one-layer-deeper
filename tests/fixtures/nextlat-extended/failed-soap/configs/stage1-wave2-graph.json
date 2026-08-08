@@ -1,0 +1,185 @@
+{
+  "architecture": "L/WK10/S9/R2",
+  "automatic_successor_launch": false,
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "campaign_id": "nextlat-optimizer-wave2-paired-efficacy-p1-e1-20260808",
+  "configuration_ids": [
+    "A1",
+    "E0",
+    "S2",
+    "P1",
+    "F1",
+    "N1",
+    "U1"
+  ],
+  "confirmation_files_materialized": 0,
+  "development_partition_attestation_sha256": "8406a2f9abb0aedd7438644961fc008c4301845d3131fa387ac9b4456b55cda8",
+  "efficacy_gates": {
+    "auxiliary_target_each_seed_relative_max": 1.0,
+    "auxiliary_target_mean_relative_max": 0.98,
+    "completed_steps_each_seed_relative_min": 0.9,
+    "component_sum_max_absolute_error": 1e-06,
+    "development_aggregate_exact_correct_delta_min": 0,
+    "development_gate_operator": "mean token loss non-worse OR aggregate exact-correct count non-worse",
+    "development_mean_token_loss_delta_max": 0.0,
+    "diffusion_each_seed_relative_max": 1.05,
+    "diffusion_mean_relative_max": 1.02,
+    "fit_each_seed_final_train_loss_relative_max": 1.15,
+    "fit_mean_final_train_loss_relative_max": 1.05,
+    "mean_length_match_rate_delta_min": -0.05,
+    "mean_syntax_valid_rate_delta_min": -0.05,
+    "support_invalid_count_max": 0,
+    "tail_trace_points": 5,
+    "throughput_each_seed_relative_min": 0.9
+  },
+  "families": [
+    "fused_adamw",
+    "ademamix",
+    "schedule_free_adamw",
+    "bounded_soap",
+    "device_safe_adafactor",
+    "capturable_nadam",
+    "native_muon"
+  ],
+  "gpu_count": 8,
+  "hosted_submission": false,
+  "implementations_sha256": "a25843908dedb58cd23871fbaa5fa2467734feeeb8077095ce6c4f22c393de1b",
+  "kl_weights": [
+    0.01,
+    0.03,
+    0.1
+  ],
+  "maximum_concurrent_tasks": 8,
+  "ood_files_materialized": 0,
+  "pair_count": 42,
+  "schema_version": 1,
+  "seeds": [
+    743,
+    751
+  ],
+  "selection": {
+    "eligible_rank_order": [
+      "mean development token loss delta ascending",
+      "aggregate development exact-correct delta descending",
+      "mean auxiliary target ratio ascending",
+      "mean diffusion ratio ascending",
+      "KL weight ascending",
+      "optimizer ID ascending"
+    ],
+    "maximum_advanced_cells": 3,
+    "maximum_advanced_per_optimizer_family": 1,
+    "selection_partition": "frozen development ID only"
+  },
+  "source_sha256": {
+    "A1-k001": {
+      "nextlat-full": "04a511c293cc2115eb035655d1c1cba479f8fa1d9970dfd67ea493ea2c342652",
+      "nextlat-zero": "262a147136ee1bf8f0c67cff4639c65a0b9cee3a6c53608b5f40c612d25ab498"
+    },
+    "A1-k003": {
+      "nextlat-full": "73b9a194f0ea4d9f117e2761433f7673c62237d0427b1ecf83f651e43c182d01",
+      "nextlat-zero": "262a147136ee1bf8f0c67cff4639c65a0b9cee3a6c53608b5f40c612d25ab498"
+    },
+    "A1-k010": {
+      "nextlat-full": "93b821a8e2beb34ad41eb4aa0b26ba452541e815787c9afe9ea0ce3160b5ec3d",
+      "nextlat-zero": "262a147136ee1bf8f0c67cff4639c65a0b9cee3a6c53608b5f40c612d25ab498"
+    },
+    "E0-k001": {
+      "nextlat-full": "c8f76bf38c2a33e968524e3ef0f5e659976d39d2f7761106cb1c79e604d855a5",
+      "nextlat-zero": "696d9d541dc7c5d05da778766f53ad0590d72e1bb9530a8e2ac0e9c113d4ec7b"
+    },
+    "E0-k003": {
+      "nextlat-full": "5d11ec2c227162cf1bf4a8ef3bb327610694f2e12e0171aa88132c6e3c37bfe1",
+      "nextlat-zero": "696d9d541dc7c5d05da778766f53ad0590d72e1bb9530a8e2ac0e9c113d4ec7b"
+    },
+    "E0-k010": {
+      "nextlat-full": "9be7dae58dcdad18f17e68df15d0f3ca35c59272cf4c47be7016c623b99eadee",
+      "nextlat-zero": "696d9d541dc7c5d05da778766f53ad0590d72e1bb9530a8e2ac0e9c113d4ec7b"
+    },
+    "F1-k001": {
+      "nextlat-full": "e72a20c40bcafa251ac4610fc64a869ca78fbcc9466b571bcd546f8304bae8c8",
+      "nextlat-zero": "a3697809706f8d667f69281d8fd86a2250b256d3527ba313803bb5e83083e317"
+    },
+    "F1-k003": {
+      "nextlat-full": "446afc15a2144a3d010d2519eb143286132622e642b3df646f654d7cd3a067fc",
+      "nextlat-zero": "a3697809706f8d667f69281d8fd86a2250b256d3527ba313803bb5e83083e317"
+    },
+    "F1-k010": {
+      "nextlat-full": "8122c1dd5b0aa0c4e0622f71b0918982076e062d303b98a31d10b46d3b5e6747",
+      "nextlat-zero": "a3697809706f8d667f69281d8fd86a2250b256d3527ba313803bb5e83083e317"
+    },
+    "N1-k001": {
+      "nextlat-full": "ea1487368a21fd3dc17cec355d1c3fb74a6b2581c3de83d06afa050bd7bb25d8",
+      "nextlat-zero": "15e9b61c5d33b8a0247b97267a2463dc561ed56818a4b6b4f84c6a84678a4b6b"
+    },
+    "N1-k003": {
+      "nextlat-full": "0631e926d0686665e9eeb9576e896df5b648d1ba3d1f51c0646c3d5c94641db7",
+      "nextlat-zero": "15e9b61c5d33b8a0247b97267a2463dc561ed56818a4b6b4f84c6a84678a4b6b"
+    },
+    "N1-k010": {
+      "nextlat-full": "e7890acfab8c35a28062ed8c42a385951f915249e6947f9edd2e8ecc9a2bc185",
+      "nextlat-zero": "15e9b61c5d33b8a0247b97267a2463dc561ed56818a4b6b4f84c6a84678a4b6b"
+    },
+    "P1-k001": {
+      "nextlat-full": "3cf0702e1473bec41ce7d56720753a7a7e849e80a3f295d8a911751bbd3cf003",
+      "nextlat-zero": "c273621a2c874f48cd22a2079d6e6b6c8d038f24c88ff98a9fb21f2c7e207592"
+    },
+    "P1-k003": {
+      "nextlat-full": "7d35630c348930d417ead0f20006d877af31344706587ead4b979e0faaf10007",
+      "nextlat-zero": "c273621a2c874f48cd22a2079d6e6b6c8d038f24c88ff98a9fb21f2c7e207592"
+    },
+    "P1-k010": {
+      "nextlat-full": "486d1bcbf60d3337ee283368924d3bb701cce621d16b631d261cfd942b57b32b",
+      "nextlat-zero": "c273621a2c874f48cd22a2079d6e6b6c8d038f24c88ff98a9fb21f2c7e207592"
+    },
+    "S2-k001": {
+      "nextlat-full": "6e5adcad1a076d96f7cceae32afb9d542cbc2654ab3819f078c0d69dcfeceea5",
+      "nextlat-zero": "9b8c4d9b6d795f55745aca3a77e2af22b92ee4ed3f8af430967c334dc3b73e53"
+    },
+    "S2-k003": {
+      "nextlat-full": "538512a86758aafce8ff5264bf545f0741a2af0ab23eac4b2887bcb3a21db8d5",
+      "nextlat-zero": "9b8c4d9b6d795f55745aca3a77e2af22b92ee4ed3f8af430967c334dc3b73e53"
+    },
+    "S2-k010": {
+      "nextlat-full": "3c1f5657397d5423770fd773c13ff411c26efba333fd4230173d45e9274a6809",
+      "nextlat-zero": "9b8c4d9b6d795f55745aca3a77e2af22b92ee4ed3f8af430967c334dc3b73e53"
+    },
+    "U1-k001": {
+      "nextlat-full": "d5172258ad4b061bc7987cb34566e91936ac5c7c25f1cb6236ea13995bf737d8",
+      "nextlat-zero": "9c5020a6518ed4db39b6dd54a6ddb1eafceb8516dd050d0879ccae1c148c66a9"
+    },
+    "U1-k003": {
+      "nextlat-full": "7033d4c3d8f75dbc41bc929dea9af5bda424cbc06d91dc19052bb96d5c1c7080",
+      "nextlat-zero": "9c5020a6518ed4db39b6dd54a6ddb1eafceb8516dd050d0879ccae1c148c66a9"
+    },
+    "U1-k010": {
+      "nextlat-full": "92a440a01680ed58bf324f16a53e873d3f27bf294a26aced7de5c7a463c9dd35",
+      "nextlat-zero": "9c5020a6518ed4db39b6dd54a6ddb1eafceb8516dd050d0879ccae1c148c66a9"
+    }
+  },
+  "standalone_source_count": 42,
+  "status": "prepared-not-launched",
+  "task_count": 84,
+  "task_file_sha256": "7c19c1f98cf2447aff9c33a18b89a9159c8d898602ffd3212b462353a794a4a3",
+  "treatment": {
+    "auxiliary_gradient_scale": 1.0,
+    "auxiliary_remedy": "R2",
+    "auxiliary_schedule": "linear_1_250",
+    "decoder_kl_weights": [
+      0.01,
+      0.03,
+      0.1
+    ],
+    "latent_loss_weight": 0.0,
+    "name": "KL-only NextLat weight grid",
+    "ramp_full_objective_call": 250,
+    "ramp_start_objective_call": 1,
+    "zero_control_weight": 0.0
+  },
+  "variants": [
+    "nextlat-full",
+    "nextlat-zero"
+  ],
+  "wave1_stage0_summary_sha256": "0d742eb6c0fb63fd04d2898bb2e1e5b377edaeab627b3bb27b2e5456c7eff5e8",
+  "wave2_stage0_summary_sha256": "0e99d81f513d07df722659fbfb3e5c2494ab569703f886fa9db959b1d3a69fcc",
+  "weight_cell_count": 21
+}

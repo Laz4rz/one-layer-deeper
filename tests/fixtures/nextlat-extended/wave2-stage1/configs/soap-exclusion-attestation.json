@@ -1,0 +1,36 @@
+{
+  "evidence_use": "SOAP operational exclusion only",
+  "excluded_config_id": "P1",
+  "excluded_family": "bounded_soap",
+  "failed_treatment_run_ids": [
+    "s1w2-p1-k001-full-seed743",
+    "s1w2-p1-k001-full-seed751",
+    "s1w2-p1-k003-full-seed743",
+    "s1w2-p1-k003-full-seed751",
+    "s1w2-p1-k010-full-seed743",
+    "s1w2-p1-k010-full-seed751"
+  ],
+  "failed_treatment_steps": {
+    "s1w2-p1-k001-full-seed743": 7,
+    "s1w2-p1-k001-full-seed751": 8,
+    "s1w2-p1-k003-full-seed743": 7,
+    "s1w2-p1-k003-full-seed751": 8,
+    "s1w2-p1-k010-full-seed743": 7,
+    "s1w2-p1-k010-full-seed751": 8
+  },
+  "matched_zero_controls_completed": 6,
+  "partial_efficacy_ranking_performed": false,
+  "partial_non_soap_results_analyzed": false,
+  "partial_run_metrics_accessed": false,
+  "schema_version": 1,
+  "source_campaign": "nextlat-optimizer-p1-wave2-stage1-20260808T140500Z",
+  "source_campaign_execution_state": "failed:1",
+  "source_graph_sha256": "dc6036647be19828a1e7d4d6e8a2bdcec8a485fbde89390686172f756fd34dbd",
+  "source_immutable_manifest_sha256": "8fd8e2e8ac509a353adfd5959455b5b272d333c3ee326f363597a68a60d2242c",
+  "source_manual_analysis_exit_code": 1,
+  "source_selection_artifact_present": false,
+  "source_slurm_job_id": "20239",
+  "source_tasks_sha256": "7c19c1f98cf2447aff9c33a18b89a9159c8d898602ffd3212b462353a794a4a3",
+  "source_worker_phase_exit_code": 1,
+  "status": "attested-operational-exclusion-only"
+}

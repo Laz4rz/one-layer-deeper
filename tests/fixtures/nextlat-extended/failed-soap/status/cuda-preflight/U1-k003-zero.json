@@ -1,0 +1,44 @@
+{
+  "all_state_finite": true,
+  "all_state_on_device": true,
+  "config_id": "U1",
+  "cuda_wiring": {
+    "fallback_capturable": true,
+    "fallback_fused": true,
+    "ns_steps": 3
+  },
+  "device": "cuda",
+  "elapsed_seconds": 4.854625748004764,
+  "initial_official_state_elements": 0,
+  "initial_recursive_state_elements": 0,
+  "optimizer_kind": "native_muon",
+  "options": {
+    "fallback_capturable": true,
+    "fallback_fused": true,
+    "ns_steps": 3
+  },
+  "parameter_groups": [
+    {
+      "group_index": 0,
+      "parameter_count": 27,
+      "parameter_elements": 15450112,
+      "parameter_names_sha256": "62cc1e6e305a3c7fe34eef52304bcaee2cf67d2b5ea46fcfe227aa40f355e368"
+    },
+    {
+      "group_index": 1,
+      "parameter_count": 28,
+      "parameter_elements": 49940,
+      "parameter_names_sha256": "02b7805af7561368e042cbd70795d265b40dbcfab7ecdd74c4eb70c93310f55a"
+    }
+  ],
+  "post_step_official_state_elements": 15550020,
+  "post_step_recursive_state_bytes": 62200080,
+  "post_step_recursive_state_elements": 15550020,
+  "post_step_recursive_state_tensor_count": 111,
+  "schedule_free_lifecycle": null,
+  "schema_version": 1,
+  "source": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/submissions/wave2-stage1/u1-k003-zero.py",
+  "source_sha256": "9c5020a6518ed4db39b6dd54a6ddb1eafceb8516dd050d0879ccae1c148c66a9",
+  "state_roundtrip": "passed",
+  "status": "passed"
+}

@@ -1,0 +1,24 @@
+{
+  "change": "retain objective_total_error >1e-6 as fatal; represent component_sum_error >1e-6 as a per-formulation failed promotion gate",
+  "confirmation_materialized": false,
+  "hosted_submission": false,
+  "kind": "analysis-only-component-gate-recovery",
+  "muon_materialized": false,
+  "official_run_count_added": 0,
+  "ood_materialized": false,
+  "previous_jobs": [
+    {
+      "job_id": "20259",
+      "outcome": "72 formulation runs passed; two legacy anchors stopped before training due wrapper-only missing-field error"
+    },
+    {
+      "job_id": "20260",
+      "outcome": "two legacy anchors passed official-shaped runs; analysis stopped on a prespecified gate failure incorrectly treated as campaign corruption"
+    }
+  ],
+  "rationale": "component reconstruction threshold is a Stage-1 screen gate. Failing it must exclude that formulation, not abort analysis of all complete finite artifacts.",
+  "required_successful_stage1_official_runs": 74,
+  "schema_version": 1,
+  "scientific_source_change": false,
+  "stage2_materialized": false
+}

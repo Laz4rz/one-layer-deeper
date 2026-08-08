@@ -1,0 +1,69 @@
+{
+  "automatic_successor_stages": false,
+  "base_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+  "campaign_id": "nextlat-optimizer-second-wave-p1-e1-stage0-20260808",
+  "configuration_ids": [
+    "B0",
+    "E0",
+    "E1",
+    "E2",
+    "S0",
+    "S1",
+    "S2",
+    "P0",
+    "P1",
+    "F0",
+    "F1",
+    "N0",
+    "N1",
+    "U0",
+    "U1",
+    "U2"
+  ],
+  "families": {
+    "ademamix": 3,
+    "baseline": 1,
+    "bounded_soap": 2,
+    "capturable_nadam": 2,
+    "device_safe_adafactor": 2,
+    "native_muon": 3,
+    "schedule_free_adamw": 3
+  },
+  "gpu_count": 8,
+  "hosted_submission": false,
+  "implementations_sha256": "a25843908dedb58cd23871fbaa5fa2467734feeeb8077095ce6c4f22c393de1b",
+  "runtime_data_sha256": {
+    "dataset_config.json": "6cdd6ed38f3a08ce57b62b574a8312c703b73373d11fa58e740f1ac586bda92f",
+    "train.jsonl": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146",
+    "train_probe.jsonl": "acbcf5126ccbe531760f5163dc82b09eb55e5e715436ae018d8aaa4fdddc32b9"
+  },
+  "schema_version": 1,
+  "seeds": [
+    733,
+    739
+  ],
+  "source_sha256": {
+    "B0": "0749f0701e7e8e069a6b71b9f8f6ceea6d43a17576ddd6bd44533012fec86a93",
+    "E0": "696d9d541dc7c5d05da778766f53ad0590d72e1bb9530a8e2ac0e9c113d4ec7b",
+    "E1": "758626d97b0d0a35422b88e4b0f09bef62b5e785c39a666c6839ae626be380c3",
+    "E2": "fe237379b77c65b44cc5591df88c539ac637122aa87160da9b6ea2b4c1b9e381",
+    "F0": "1d2dad711cd35383de199b00e1d35a219591f52f7788792ce91e4c9557e0afd9",
+    "F1": "a3697809706f8d667f69281d8fd86a2250b256d3527ba313803bb5e83083e317",
+    "N0": "e7308d731aae64d98d36cfc14a5650f513becdfcd41d30f78090c78988869411",
+    "N1": "15e9b61c5d33b8a0247b97267a2463dc561ed56818a4b6b4f84c6a84678a4b6b",
+    "P0": "957fe72b438e4f55481f40026b959c246f1c183972506ae6435a44bfd9f4d4a1",
+    "P1": "c273621a2c874f48cd22a2079d6e6b6c8d038f24c88ff98a9fb21f2c7e207592",
+    "S0": "9e5c369feb950ce6cd14c08fcb4cd94dbecb49da87f7a79f9bff8d93f5a88401",
+    "S1": "fb1b68f1e30150b27429761ecae1ac568c1c3c8ff0ea463528a219746677ce11",
+    "S2": "9b8c4d9b6d795f55745aca3a77e2af22b92ee4ed3f8af430967c334dc3b73e53",
+    "U0": "1b9ac2cfbe63021a9da0a30fa228ea7edbb463e3f81a9696eade79a87faf9a6b",
+    "U1": "9c5020a6518ed4db39b6dd54a6ddb1eafceb8516dd050d0879ccae1c148c66a9",
+    "U2": "c964b083f3c2135b8758fd0d76827adda120385661b845236519580b42a6fda0"
+  },
+  "standalone_source_count": 16,
+  "status": "prepared-not-launched",
+  "task_count": 32,
+  "task_file_sha256": "c7df018464dc8482d66c0c6a98609aaa99268b8f2c111c79b23c736d5b25680c",
+  "train_only": true,
+  "waves": 4
+}

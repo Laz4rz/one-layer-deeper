@@ -1,0 +1,75 @@
+{
+  "normalization": "Reference Python snapshots preserve code but strip trailing whitespace and end with one newline. upstream_sha256 is the fetched byte hash; repository_sha256 is the normalized hash.",
+  "notices": "THIRD_PARTY_NOTICES.txt",
+  "references": [
+    {
+      "commit": "c3d73c09f1287e5c33b95189bb0aa7de0a5a7667",
+      "license_file": "LICENSE.ademamix.MIT.txt",
+      "license_sha256": "c5ef5d10d14a49fedaa91b6b985e484d161bd5a422934d3f4cf774c6af1c4cb6",
+      "name": "AdEMAMix",
+      "notice_file": null,
+      "repository": "https://github.com/apple/ml-ademamix",
+      "repository_sha256": "3c1a2c2c623cdc48a3bc48f6503f6fb91ea0964b9a0670122f888cdd763c558d",
+      "snapshot": "ademamix-c3d73c09.py",
+      "spdx": "MIT",
+      "transitive_attribution": [
+        "PyTorch"
+      ],
+      "upstream_path": "pytorch/ademamix.py",
+      "upstream_sha256": "e4d247f2f780cd35104f15f10c1802afa5edf5e1732734c24b4a4ae8ca23cc19"
+    },
+    {
+      "commit": "70785b53e778d0e872c0bbb75ff4ee54ee10c291",
+      "license_file": "LICENSE.schedule-free.Apache-2.0.txt",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "name": "Schedule-Free AdamW",
+      "notice_file": null,
+      "repository": "https://github.com/facebookresearch/schedule_free",
+      "repository_sha256": "eccb8691b9faa5e64f5160575637c6211ac6edfc00442c12a9013b2637e1bd50",
+      "snapshot": "adamw-schedule-free-70785b53.py",
+      "spdx": "Apache-2.0",
+      "transitive_attribution": [],
+      "upstream_path": "schedulefree/adamw_schedulefree.py",
+      "upstream_sha256": "eccb8691b9faa5e64f5160575637c6211ac6edfc00442c12a9013b2637e1bd50"
+    },
+    {
+      "commit": "a1e553530fde97d0e6b307d7c82ac6d38b072340",
+      "license_file": "LICENSE.soap.MIT.txt",
+      "license_sha256": "c77e3df866b9eed32fa87976d0d9f1912d8a6fb697ce522cecdc0d5dee309188",
+      "name": "SOAP",
+      "notice_file": null,
+      "repository": "https://github.com/nikhilvyas/SOAP",
+      "repository_sha256": "4f77f67a4cc346f668ac9c9c79e1c9effc1b9709dd77234db93ca7ff164b1906",
+      "snapshot": "soap-a1e55353.py",
+      "spdx": "MIT",
+      "transitive_attribution": [
+        "PyTorch",
+        "GaLore"
+      ],
+      "upstream_path": "soap.py",
+      "upstream_sha256": "9e9021335ad02371584622fa256e73fe75f3eb74446a8d8a216e956534148f6b"
+    }
+  ],
+  "schema_version": 1,
+  "transitive_licenses": [
+    {
+      "commit": "7269437d655783a26cba32aa88195b741ff496aa",
+      "license_file": "LICENSE.pytorch.BSD-3-Clause.txt",
+      "license_sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+      "name": "PyTorch",
+      "notice_file": "NOTICE.pytorch.txt",
+      "notice_sha256": "c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0",
+      "repository": "https://github.com/pytorch/pytorch",
+      "spdx": "BSD-3-Clause"
+    },
+    {
+      "commit": "55b841924f6fbb081278e57cec7fd797623bd6e2",
+      "license_file": "LICENSE.galore.Apache-2.0.txt",
+      "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "name": "GaLore",
+      "notice_file": null,
+      "repository": "https://github.com/jiaweizzhao/GaLore",
+      "spdx": "Apache-2.0"
+    }
+  ]
+}

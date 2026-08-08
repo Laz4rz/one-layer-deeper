@@ -1,0 +1,41 @@
+{
+  "all_state_finite": true,
+  "all_state_on_device": true,
+  "config_id": "S2",
+  "cuda_wiring": {
+    "external_scheduler": false,
+    "foreach": true,
+    "train_mode": true
+  },
+  "device": "cuda",
+  "elapsed_seconds": 5.456511175725609,
+  "initial_official_state_elements": 0,
+  "initial_recursive_state_elements": 0,
+  "optimizer_kind": "schedule_free_adamw",
+  "options": {
+    "external_scheduler": false,
+    "foreach": true,
+    "train_mode": true
+  },
+  "parameter_groups": [
+    {
+      "group_index": 0,
+      "parameter_count": 55,
+      "parameter_elements": 15500052,
+      "parameter_names_sha256": "5db27f00ef335b410385babb39ac8129ad5e52a4d5c66ffd69ba6a692cd57b64"
+    }
+  ],
+  "post_step_official_state_elements": 31000104,
+  "post_step_recursive_state_bytes": 124000416,
+  "post_step_recursive_state_elements": 31000104,
+  "post_step_recursive_state_tensor_count": 110,
+  "schedule_free_lifecycle": {
+    "maximum_parameter_roundtrip_error": 1.862645149230957e-09,
+    "status": "passed"
+  },
+  "schema_version": 1,
+  "source": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/submissions/wave2-stage1/s2-k001-zero.py",
+  "source_sha256": "9b8c4d9b6d795f55745aca3a77e2af22b92ee4ed3f8af430967c334dc3b73e53",
+  "state_roundtrip": "passed",
+  "status": "passed"
+}

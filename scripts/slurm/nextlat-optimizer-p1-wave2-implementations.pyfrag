@@ -1,0 +1,673 @@
+# Standalone optimizer implementations for the bounded second-wave screen.
+#
+# AdEMAMix is adapted from Apple ml-ademamix at pinned commit
+# c3d73c09f1287e5c33b95189bb0aa7de0a5a7667, pytorch/ademamix.py.
+# Copyright (c) 2024 Apple Inc. MIT License: permission is hereby granted,
+# free of charge, to any person obtaining a copy of this software and
+# associated documentation files (the "Software"), to deal in the Software
+# without restriction, including without limitation the rights to use, copy,
+# modify, merge, publish, distribute, sublicense, and/or sell copies, subject
+# to inclusion of this notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+# WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+#
+# Schedule-Free AdamW is adapted from Meta schedule_free at pinned commit
+# 70785b53e778d0e872c0bbb75ff4ee54ee10c291,
+# schedulefree/adamw_schedulefree.py. Copyright (c) Meta Platforms, Inc. and
+# affiliates. Licensed under Apache-2.0; http://www.apache.org/licenses/LICENSE-2.0
+# Unless required by applicable law or agreed to in writing, software is
+# distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
+# This adaptation adds an evaluator-lifecycle model mode hook.
+#
+# BoundedSOAP is adapted from Nikhil Vyas SOAP at pinned commit
+# a1e553530fde97d0e6b307d7c82ac6d38b072340, soap.py.
+# Copyright (c) 2024 Nikhil Vyas. MIT License: permission is hereby granted,
+# free of charge, to any person obtaining a copy of this software and
+# associated documentation files (the "Software"), to deal in the Software
+# without restriction, including without limitation the rights to use, copy,
+# modify, merge, publish, distribute, sublicense, and/or sell copies, subject
+# to inclusion of this notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+# WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+#
+# DeviceSafeAdafactor is adapted from the native PyTorch 2.12.1+cu130 API at
+# commit 7269437d655783a26cba32aa88195b741ff496aa. Copyright (c) PyTorch
+# contributors. BSD-3-Clause licensed. Native AdamW, Muon, and NAdam use the
+# same pinned build. No generated source requires a non-Torch dependency.
+
+from torch.optim.optimizer import Optimizer as TorchOptimizer
+
+
+class AdEMAMix(TorchOptimizer):
+    """Apple AdEMAMix with fast/slow first moments and beta3/alpha warmup."""
+
+    def __init__(
+        self,
+        params,
+        lr,
+        betas,
+        alpha,
+        beta3_warmup,
+        alpha_warmup,
+        eps,
+        weight_decay,
+    ):
+        if lr < 0 or eps < 0 or alpha < 0 or weight_decay < 0:
+            raise ValueError("invalid AdEMAMix scalar option")
+        if len(betas) != 3 or any(not 0 <= beta < 1 for beta in betas):
+            raise ValueError("invalid AdEMAMix betas")
+        super().__init__(
+            params,
+            dict(
+                lr=lr,
+                betas=betas,
+                alpha=alpha,
+                beta3_warmup=beta3_warmup,
+                alpha_warmup=alpha_warmup,
+                eps=eps,
+                weight_decay=weight_decay,
+            ),
+        )
+
+    @staticmethod
+    def _linear_warmup(step, end, warmup):
+        return end if warmup is None or step >= warmup else end * step / warmup
+
+    @staticmethod
+    def _beta3_warmup(step, beta1, beta3, warmup):
+        if warmup is None or step >= warmup:
+            return beta3
+        half_life_1 = math.log(0.5) / math.log(beta1 + 1e-8) - 1
+        half_life_3 = math.log(0.5) / math.log(beta3 + 1e-8) - 1
+        progress = step / warmup
+        half_life = (1 - progress) * half_life_1 + progress * half_life_3
+        return math.pow(0.5, 1 / (half_life + 1))
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        for group in self.param_groups:
+            beta1, beta2, beta3_final = group["betas"]
+            for parameter in group["params"]:
+                gradient = parameter.grad
+                if gradient is None:
+                    continue
+                if gradient.is_sparse:
+                    raise RuntimeError("AdEMAMix does not support sparse gradients")
+                state = self.state[parameter]
+                if not state:
+                    state["step"] = 0
+                    state["exp_avg_fast"] = torch.zeros_like(
+                        parameter, memory_format=torch.preserve_format
+                    )
+                    state["exp_avg_slow"] = torch.zeros_like(
+                        parameter, memory_format=torch.preserve_format
+                    )
+                    state["exp_avg_sq"] = torch.zeros_like(
+                        parameter, memory_format=torch.preserve_format
+                    )
+                state["step"] += 1
+                step = state["step"]
+                alpha = self._linear_warmup(
+                    step, group["alpha"], group["alpha_warmup"]
+                )
+                beta3 = self._beta3_warmup(
+                    step, beta1, beta3_final, group["beta3_warmup"]
+                )
+                fast = state["exp_avg_fast"]
+                slow = state["exp_avg_slow"]
+                square = state["exp_avg_sq"]
+                fast.mul_(beta1).add_(gradient, alpha=1 - beta1)
+                slow.mul_(beta3).add_(gradient, alpha=1 - beta3)
+                square.mul_(beta2).addcmul_(gradient, gradient, value=1 - beta2)
+                denominator = square.sqrt().div_(math.sqrt(1 - beta2**step)).add_(
+                    group["eps"]
+                )
+                update = fast.div(1 - beta1**step).add_(slow, alpha=alpha).div_(
+                    denominator
+                )
+                parameter.mul_(1 - group["lr"] * group["weight_decay"])
+                parameter.add_(update, alpha=-group["lr"])
+        return loss
+
+
+class AdamWScheduleFree(TorchOptimizer):
+    """Meta Schedule-Free AdamW, foreach-backed, with no inner momentum."""
+
+    def __init__(
+        self,
+        params,
+        lr,
+        betas,
+        eps,
+        weight_decay,
+        warmup_steps,
+        foreach,
+    ):
+        super().__init__(
+            params,
+            dict(
+                lr=lr,
+                betas=betas,
+                eps=eps,
+                weight_decay=weight_decay,
+                warmup_steps=warmup_steps,
+                r=0.0,
+                weight_lr_power=2.0,
+                inner_momentum=0.0,
+                foreach=foreach,
+                k=0,
+                train_mode=False,
+                weight_sum=0.0,
+                lr_max=-1.0,
+                scheduled_lr=0.0,
+            ),
+        )
+
+    @torch.no_grad()
+    def eval(self):
+        for group in self.param_groups:
+            if group["train_mode"]:
+                beta1, _ = group["betas"]
+                for parameter in group["params"]:
+                    state = self.state[parameter]
+                    if "z" in state:
+                        parameter.lerp_(state["z"], weight=1 - 1 / beta1)
+                group["train_mode"] = False
+
+    @torch.no_grad()
+    def train(self):
+        for group in self.param_groups:
+            if not group["train_mode"]:
+                beta1, _ = group["betas"]
+                for parameter in group["params"]:
+                    state = self.state[parameter]
+                    if "z" in state:
+                        parameter.lerp_(state["z"], weight=1 - beta1)
+                group["train_mode"] = True
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        if not all(group["train_mode"] for group in self.param_groups):
+            raise RuntimeError("Schedule-Free optimizer is not in train mode")
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        for group in self.param_groups:
+            beta1, beta2 = group["betas"]
+            k = group["k"]
+            schedule = (k + 1) / group["warmup_steps"] if k < group["warmup_steps"] else 1.0
+            learning_rate = group["lr"] * schedule
+            group["scheduled_lr"] = learning_rate
+            group["lr_max"] = max(learning_rate, group["lr_max"])
+            weight = ((k + 1) ** group["r"]) * (
+                group["lr_max"] ** group["weight_lr_power"]
+            )
+            group["weight_sum"] += weight
+            checkpoint_weight = weight / group["weight_sum"] if group["weight_sum"] else 0.0
+            active = [p for p in group["params"] if p.grad is not None]
+            for parameter in active:
+                state = self.state[parameter]
+                if "z" not in state:
+                    state["z"] = parameter.detach().clone(
+                        memory_format=torch.preserve_format
+                    )
+                    state["exp_avg_sq"] = torch.zeros_like(
+                        parameter, memory_format=torch.preserve_format
+                    )
+            if group["foreach"] and active:
+                parameters = tuple(active)
+                gradients = tuple(p.grad for p in active)
+                squares = tuple(self.state[p]["exp_avg_sq"] for p in active)
+                z_values = tuple(self.state[p]["z"] for p in active)
+                torch._foreach_mul_(squares, beta2)
+                torch._foreach_addcmul_(squares, gradients, gradients, value=1 - beta2)
+                denominators = torch._foreach_div(squares, 1 - beta2 ** (k + 1))
+                torch._foreach_sqrt_(denominators)
+                torch._foreach_add_(denominators, group["eps"])
+                normalized = torch._foreach_div(gradients, denominators)
+                if group["weight_decay"]:
+                    torch._foreach_add_(
+                        normalized, parameters, alpha=group["weight_decay"]
+                    )
+                torch._foreach_lerp_(parameters, z_values, weight=checkpoint_weight)
+                torch._foreach_add_(
+                    parameters,
+                    normalized,
+                    alpha=learning_rate * (beta1 * (1 - checkpoint_weight) - 1),
+                )
+                torch._foreach_sub_(z_values, normalized, alpha=learning_rate)
+            else:
+                for parameter in active:
+                    gradient = parameter.grad
+                    state = self.state[parameter]
+                    square, z_value = state["exp_avg_sq"], state["z"]
+                    square.mul_(beta2).addcmul_(gradient, gradient, value=1 - beta2)
+                    normalized = gradient.div(
+                        square.div(1 - beta2 ** (k + 1)).sqrt().add_(group["eps"])
+                    )
+                    if group["weight_decay"]:
+                        normalized.add_(parameter, alpha=group["weight_decay"])
+                    parameter.lerp_(z_value, weight=checkpoint_weight)
+                    parameter.add_(
+                        normalized,
+                        alpha=learning_rate
+                        * (beta1 * (1 - checkpoint_weight) - 1),
+                    )
+                    z_value.sub_(normalized, alpha=learning_rate)
+            group["k"] = k + 1
+        return loss
+
+
+def wire_schedule_free_modes(model, optimizer):
+    """Synchronize official model.train()/eval() calls with Schedule-Free state."""
+    original_train = model.train
+
+    def synchronized_train(mode=True):
+        result = original_train(mode)
+        optimizer.train() if mode else optimizer.eval()
+        return result
+
+    model.train = synchronized_train
+    optimizer.train()
+
+
+class BoundedSOAP(TorchOptimizer):
+    """SOAP with factor dimensions capped at 512 and explicit recursive state."""
+
+    def __init__(
+        self,
+        params,
+        lr,
+        betas,
+        eps,
+        weight_decay,
+        precondition_frequency,
+        max_preconditioner_dim,
+    ):
+        if not 1 <= max_preconditioner_dim <= 512:
+            raise ValueError("SOAP preconditioner cap must be in [1, 512]")
+        if precondition_frequency < 1:
+            raise ValueError("SOAP precondition frequency must be positive")
+        super().__init__(
+            params,
+            dict(
+                lr=lr,
+                betas=betas,
+                eps=eps,
+                weight_decay=weight_decay,
+                precondition_frequency=precondition_frequency,
+                max_preconditioner_dim=max_preconditioner_dim,
+            ),
+        )
+
+    @staticmethod
+    def _project(tensor, bases, back=False):
+        projected = tensor
+        for basis in bases:
+            if basis is None:
+                projected = projected.permute(
+                    list(range(1, projected.ndim)) + [0]
+                )
+            else:
+                projected = torch.tensordot(
+                    projected, basis, dims=[[0], [1 if back else 0]]
+                )
+        return projected
+
+    @staticmethod
+    def _orthogonal_matrices(factors):
+        bases = []
+        for factor in factors:
+            if factor is None:
+                bases.append(None)
+                continue
+            _, basis = torch.linalg.eigh(
+                factor.float()
+                + 1e-30
+                * torch.eye(factor.shape[0], device=factor.device, dtype=torch.float32)
+            )
+            bases.append(torch.flip(basis, [1]).to(factor.dtype))
+        return bases
+
+    def _initialize_preconditioner(self, gradient, state, group):
+        cap = group["max_preconditioner_dim"]
+        state["GG"] = [
+            torch.zeros(size, size, device=gradient.device, dtype=torch.float32)
+            if size <= cap
+            else None
+            for size in gradient.shape
+        ]
+        if gradient.ndim == 1:
+            state["GG"] = [None]
+        state["Q"] = None
+
+    def _update_preconditioner(self, gradient, state, group):
+        bases = state["Q"]
+        if bases is not None:
+            state["exp_avg"] = self._project(state["exp_avg"], bases, back=True)
+        if gradient.ndim > 1:
+            dimensions = list(range(gradient.ndim))
+            for axis, factor in enumerate(state["GG"]):
+                if factor is None:
+                    continue
+                contract = [index for index in dimensions if index != axis]
+                outer = torch.tensordot(gradient, gradient, dims=[contract, contract])
+                factor.lerp_(outer.float(), 1 - group["betas"][1])
+        if bases is None:
+            state["Q"] = self._orthogonal_matrices(state["GG"])
+        elif state["step"] and state["step"] % group["precondition_frequency"] == 0:
+            reordered_square = state["exp_avg_sq"]
+            new_bases = []
+            for axis, (factor, basis) in enumerate(zip(state["GG"], bases, strict=True)):
+                if factor is None:
+                    new_bases.append(None)
+                    continue
+                estimates = torch.diag(basis.float().T @ factor.float() @ basis.float())
+                order = torch.argsort(estimates, descending=True)
+                reordered_square = reordered_square.index_select(axis, order)
+                power = factor.float() @ basis.float()[:, order]
+                orthogonal, _ = torch.linalg.qr(power)
+                new_bases.append(orthogonal.to(basis.dtype))
+            state["exp_avg_sq"] = reordered_square
+            state["Q"] = new_bases
+        if state["step"]:
+            state["exp_avg"] = self._project(state["exp_avg"], state["Q"])
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        for group in self.param_groups:
+            beta1, beta2 = group["betas"]
+            for parameter in group["params"]:
+                gradient = parameter.grad
+                if gradient is None:
+                    continue
+                if gradient.is_sparse:
+                    raise RuntimeError("SOAP does not support sparse gradients")
+                state = self.state[parameter]
+                if not state:
+                    state["step"] = 0
+                    state["exp_avg"] = torch.zeros_like(parameter)
+                    state["exp_avg_sq"] = torch.zeros_like(parameter)
+                    self._initialize_preconditioner(gradient, state, group)
+                    self._update_preconditioner(gradient, state, group)
+                    continue
+                projected = self._project(gradient, state["Q"])
+                state["step"] += 1
+                state["exp_avg"].mul_(beta1).add_(projected, alpha=1 - beta1)
+                state["exp_avg_sq"].mul_(beta2).addcmul_(
+                    projected, projected, value=1 - beta2
+                )
+                step = state["step"]
+                step_size = (
+                    group["lr"]
+                    * math.sqrt(1 - beta2**step)
+                    / (1 - beta1**step)
+                )
+                normalized = self._project(
+                    state["exp_avg"] / state["exp_avg_sq"].sqrt().add_(group["eps"]),
+                    state["Q"],
+                    back=True,
+                )
+                parameter.mul_(1 - group["lr"] * group["weight_decay"])
+                parameter.add_(normalized, alpha=-step_size)
+                self._update_preconditioner(gradient, state, group)
+        return loss
+
+
+class DeviceSafeAdafactor(TorchOptimizer):
+    """PyTorch-style Adafactor with one Python group step and device tensor state."""
+
+    def __init__(
+        self,
+        params,
+        lr,
+        beta2_decay,
+        eps=(None, 1e-3),
+        d=1.0,
+        weight_decay=0.0,
+    ):
+        super().__init__(
+            params,
+            dict(
+                lr=lr,
+                beta2_decay=beta2_decay,
+                eps=eps,
+                d=d,
+                weight_decay=weight_decay,
+                step=0,
+                capturable=False,
+                device_safe_group_step=True,
+            ),
+        )
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        for group in self.param_groups:
+            group["step"] += 1
+            step = group["step"]
+            beta2_weight = step ** group["beta2_decay"]
+            rho = min(group["lr"], 1 / math.sqrt(step))
+            eps1, eps2 = group["eps"]
+            for parameter in group["params"]:
+                gradient = parameter.grad
+                if gradient is None:
+                    continue
+                if gradient.is_sparse or torch.is_complex(parameter):
+                    raise RuntimeError("Adafactor requires dense real gradients")
+                state = self.state[parameter]
+                if not state:
+                    if gradient.ndim > 1:
+                        row_shape = list(gradient.shape)
+                        row_shape[-1] = 1
+                        column_shape = list(gradient.shape)
+                        column_shape[-2] = 1
+                        state["row_var"] = gradient.new_zeros(row_shape)
+                        state["col_var"] = gradient.new_zeros(column_shape)
+                    else:
+                        state["variance"] = torch.zeros_like(gradient)
+                epsilon = torch.finfo(parameter.dtype).eps if eps1 is None else eps1
+                alpha = max(
+                    eps2, float(parameter.norm().item()) / math.sqrt(parameter.numel())
+                ) * rho
+                parameter.mul_(1 - group["lr"] * group["weight_decay"])
+                if gradient.ndim > 1:
+                    row = state["row_var"]
+                    column = state["col_var"]
+                    row_mean = gradient.norm(dim=-1, keepdim=True).square_().div_(
+                        gradient.size(-1)
+                    )
+                    column_mean = gradient.norm(dim=-2, keepdim=True).square_().div_(
+                        gradient.size(-2)
+                    )
+                    row.lerp_(row_mean, beta2_weight)
+                    column.lerp_(column_mean, beta2_weight)
+                    variance = row @ column
+                    variance.div_(row.mean(dim=-2, keepdim=True).clamp_(min=epsilon))
+                else:
+                    state["variance"].lerp_(gradient.square(), beta2_weight)
+                    variance = state["variance"].clone()
+                update = variance.clamp_(min=epsilon * epsilon).rsqrt_().mul_(gradient)
+                clipping = max(
+                    1.0,
+                    float(update.norm().item())
+                    / (math.sqrt(update.numel()) * group["d"]),
+                )
+                parameter.add_(update, alpha=-alpha / clipping)
+        return loss
+
+
+class HybridOptimizer(TorchOptimizer):
+    """Scheduler-visible facade over disjoint native Muon and AdamW children."""
+
+    def __init__(self, optimizers):
+        self.optimizers = list(optimizers)
+        self.param_groups = [
+            group for optimizer in self.optimizers for group in optimizer.param_groups
+        ]
+        self.state = {}
+        self.defaults = {}
+        self._step_count = 0
+
+    def zero_grad(self, set_to_none=True):
+        for optimizer in self.optimizers:
+            optimizer.zero_grad(set_to_none=set_to_none)
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        if closure is not None:
+            raise ValueError("hybrid optimizer does not support closures")
+        for optimizer in self.optimizers:
+            optimizer.step()
+        self._step_count += 1
+
+    def state_dict(self):
+        return {
+            "schema_version": 1,
+            "children": [optimizer.state_dict() for optimizer in self.optimizers],
+        }
+
+    def load_state_dict(self, state_dict):
+        if state_dict.get("schema_version") != 1:
+            raise ValueError("hybrid optimizer state schema differs")
+        children = state_dict.get("children")
+        if not isinstance(children, list) or len(children) != len(self.optimizers):
+            raise ValueError("hybrid child state coverage differs")
+        for optimizer, state in zip(self.optimizers, children, strict=True):
+            optimizer.load_state_dict(state)
+        self.param_groups = [
+            group for optimizer in self.optimizers for group in optimizer.param_groups
+        ]
+
+
+def _wave2_trainable_named_parameters(model):
+    named = [
+        (name, parameter)
+        for name, parameter in model.named_parameters()
+        if parameter.requires_grad
+    ]
+    if len(named) != 55 or sum(parameter.numel() for _, parameter in named) != 15_500_052:
+        raise ValueError("fixed p1 trainable-parameter contract changed")
+    return named
+
+
+def build_advanced_optimizer(model, spec):
+    named = _wave2_trainable_named_parameters(model)
+    parameters = [parameter for _, parameter in named]
+    cuda = spec.device_type == "cuda"
+    common = {"lr": LEARNING_RATE, "weight_decay": WEIGHT_DECAY}
+    scheduler = None
+    if OPTIMIZER_KIND == "fused_adamw":
+        optimizer = torch.optim.AdamW(
+            parameters,
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            capturable=cuda,
+            fused=cuda,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "ademamix":
+        optimizer = AdEMAMix(
+            parameters,
+            betas=(*OPTIMIZER_BETAS, OPTIMIZER_BETA3),
+            alpha=OPTIMIZER_ALPHA,
+            beta3_warmup=OPTIMIZER_WARMUP,
+            alpha_warmup=OPTIMIZER_WARMUP,
+            eps=ADAM_EPS,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "schedule_free_adamw":
+        optimizer = AdamWScheduleFree(
+            parameters,
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            warmup_steps=OPTIMIZER_WARMUP,
+            foreach=cuda,
+            **common,
+        )
+        wire_schedule_free_modes(model, optimizer)
+    elif OPTIMIZER_KIND == "bounded_soap":
+        optimizer = BoundedSOAP(
+            parameters,
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            precondition_frequency=PRECONDITION_FREQUENCY,
+            max_preconditioner_dim=MAX_PRECONDITIONER_DIM,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "device_safe_adafactor":
+        optimizer = DeviceSafeAdafactor(
+            parameters,
+            beta2_decay=ADAFACTOR_BETA2_DECAY,
+            eps=(None, 1e-3),
+            d=1.0,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "capturable_nadam":
+        optimizer = torch.optim.NAdam(
+            parameters,
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            momentum_decay=NADAM_MOMENTUM_DECAY,
+            decoupled_weight_decay=True,
+            capturable=cuda,
+            foreach=cuda,
+            **common,
+        )
+    elif OPTIMIZER_KIND == "native_muon":
+        excluded = {
+            "backbone.vocab_embed.embedding",
+            "backbone.output_layer.linear.weight",
+        }
+        muon_named = [
+            (name, parameter)
+            for name, parameter in named
+            if parameter.ndim == 2 and name not in excluded
+        ]
+        muon_ids = {id(parameter) for _, parameter in muon_named}
+        fallback_named = [
+            (name, parameter) for name, parameter in named if id(parameter) not in muon_ids
+        ]
+        if (
+            len(muon_named),
+            sum(parameter.numel() for _, parameter in muon_named),
+            len(fallback_named),
+            sum(parameter.numel() for _, parameter in fallback_named),
+        ) != (27, 15_450_112, 28, 49_940):
+            raise ValueError("exact Muon/fallback grouping changed")
+        muon = torch.optim.Muon(
+            [parameter for _, parameter in muon_named],
+            momentum=0.95,
+            nesterov=True,
+            ns_steps=MUON_NS_STEPS,
+            adjust_lr_fn="match_rms_adamw",
+            **common,
+        )
+        fallback = torch.optim.AdamW(
+            [parameter for _, parameter in fallback_named],
+            betas=OPTIMIZER_BETAS,
+            eps=ADAM_EPS,
+            capturable=cuda,
+            fused=cuda,
+            **common,
+        )
+        optimizer = HybridOptimizer([muon, fallback])
+    else:
+        raise ValueError(f"unknown OPTIMIZER_KIND={OPTIMIZER_KIND!r}")
+    if OPTIMIZER_KIND != "schedule_free_adamw":
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_factor)
+    return OptimizerBundle(optimizer=optimizer, scheduler=scheduler)
+
+
+def build_optimizer(model, spec: OptimizerSpec):
+    return build_advanced_optimizer(model, spec)

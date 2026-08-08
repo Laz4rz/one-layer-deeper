@@ -1,0 +1,36 @@
+{
+  "all_state_finite": true,
+  "all_state_on_device": true,
+  "config_id": "A1",
+  "cuda_wiring": {
+    "capturable": true,
+    "fused": true
+  },
+  "device": "cuda",
+  "elapsed_seconds": 5.693271338008344,
+  "initial_official_state_elements": 0,
+  "initial_recursive_state_elements": 0,
+  "optimizer_kind": "fused_adamw",
+  "options": {
+    "capturable": true,
+    "fused": true
+  },
+  "parameter_groups": [
+    {
+      "group_index": 0,
+      "parameter_count": 55,
+      "parameter_elements": 15500052,
+      "parameter_names_sha256": "5db27f00ef335b410385babb39ac8129ad5e52a4d5c66ffd69ba6a692cd57b64"
+    }
+  ],
+  "post_step_official_state_elements": 31000159,
+  "post_step_recursive_state_bytes": 124000636,
+  "post_step_recursive_state_elements": 31000159,
+  "post_step_recursive_state_tensor_count": 165,
+  "schedule_free_lifecycle": null,
+  "schema_version": 1,
+  "source": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z/submissions/wave2-stage1/a1-k001-zero.py",
+  "source_sha256": "262a147136ee1bf8f0c67cff4639c65a0b9cee3a6c53608b5f40c612d25ab498",
+  "state_roundtrip": "passed",
+  "status": "passed"
+}

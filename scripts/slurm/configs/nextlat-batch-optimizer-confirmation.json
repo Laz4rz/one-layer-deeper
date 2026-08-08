@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "campaign_id": "nextlat-batch-optimizer-p1-confirmation-20260808",
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "architecture": "L 4x512 / WK10 / S9 / R2",
+  "endpoint": "p1",
+  "training_budget_seconds": 60,
+  "predecessor": {
+    "selection_sha256": "6fc8054e45c0878bf06f9d293aec8eb0b9ef2b4662952d0289fa275b1c1b19f6",
+    "lifecycle_resolution_sha256": "4dd2bb71590f6c9ddec562c13357076fb1f04a714d090e36234bdee04722cd2c",
+    "graph_sha256": "3e49c42d1f24e7a96f7d48dc2a1b1a5bf4d1c1eaf437542c269194e266e599fc",
+    "tasks_sha256": "f0670d5c1955eb2824f7a344e5c8421c1a257f5b59e777034128af858bbb8117",
+    "immutable_manifest_sha256": "3405612aafc790b7114b0323121f652bcdfba0ad5ecd35a93031634dcfb7481b",
+    "resolved_output_manifest_sha256": "17257c68871bceb2ab284ecd329721798f293d3f84fe26bef9d3954aec67743c",
+    "required_advanced_cell": "U-b128-lr06"
+  },
+  "seeds": [
+    887,
+    907,
+    911,
+    919
+  ],
+  "cell": {
+    "cell_id": "U-b128-lr06",
+    "family": "native_muon",
+    "kind": "native_muon",
+    "batch_size": 128,
+    "kl_weight": 0.1,
+    "lr": 0.0006,
+    "betas": [
+      0.9,
+      0.98
+    ],
+    "weight_decay": 0.03,
+    "ns_steps": 3
+  },
+  "treatment": {
+    "name": "KL-only NextLat",
+    "latent_loss_weight": 0.0,
+    "decoder_kl_weight": 0.1,
+    "zero_control_weight": 0.0,
+    "auxiliary_remedy": "R2",
+    "auxiliary_schedule": "linear_1_250",
+    "ramp_start_objective_call": 1,
+    "ramp_full_objective_call": 250,
+    "auxiliary_gradient_scale": 1.0
+  },
+  "frozen_confirmation_partition": {
+    "predecessor_attestation_sha256": "5c12d8506d051fa8decc83c10d0910608690c82254845945bcdf2994896013b7",
+    "confirmation_jsonl_sha256": "89649df26784a6573e3992707d7eab1f9f1f2ec249e6f6ece19681fe34fba609",
+    "confirmation_ids_sha256": "80f3c1509bef3e227c9a6b94126d6dd5a7b7599886170f51b4cb9f96eab81f16",
+    "train_jsonl_sha256": "d64fae6d2077b40db4dd962624dfa9575a072e8fa4950470aeeff081b0cd3146",
+    "confirmation_examples": 50,
+    "confirmation_per_time_steps": {
+      "1": 16,
+      "2": 17,
+      "3": 17
+    },
+    "development_reuse": false,
+    "ood_access": false
+  },
+  "dataloader_accounting": {
+    "drop_last": true,
+    "physical_train_examples": 600,
+    "train_batch_size": 128,
+    "batches_per_cycle": 4,
+    "examples_per_complete_cycle": 512,
+    "discarded_examples_per_complete_cycle": 88,
+    "require_multiple_cycles": true,
+    "report_steps_per_second": true,
+    "report_examples_per_second": true
+  },
+  "confirmation_gates": {
+    "tail_trace_points": 5,
+    "component_sum_max_absolute_error": 1e-06,
+    "aggregate_confirmation_exact_correct_delta_min_exclusive": 0,
+    "positive_confirmation_seed_count_min": 3,
+    "mean_confirmation_token_loss_delta_max": 0.0,
+    "mean_tail_diffusion_ratio_max": 1.0,
+    "tail_diffusion_nonworse_seed_count_min": 3,
+    "mean_auxiliary_target_ratio_max_exclusive": 1.0,
+    "auxiliary_nonworse_seed_count_min": 3,
+    "mean_final_train_loss_ratio_max": 1.1,
+    "final_train_loss_each_seed_ratio_max": 1.15,
+    "steps_throughput_each_seed_relative_min": 0.9,
+    "examples_throughput_each_seed_relative_min": 0.9,
+    "completed_steps_each_seed_relative_min": 0.9,
+    "mean_syntax_valid_rate_delta_min": -0.05,
+    "mean_length_match_rate_delta_min": -0.05,
+    "support_invalid_count_max": 0
+  },
+  "final_replication": {
+    "materialize_only_if_confirmation_passes": true,
+    "seeds": [
+      929,
+      937,
+      941,
+      947,
+      953,
+      967
+    ],
+    "pair_count": 6,
+    "task_count": 12,
+    "launch": false,
+    "hosted": false
+  },
+  "expected": {
+    "configuration_count": 1,
+    "standalone_source_count": 2,
+    "pair_count": 4,
+    "task_count": 8,
+    "gpu_count": 8,
+    "maximum_concurrent_tasks": 8,
+    "waves": 1
+  },
+  "successor_policy": "If and only if every four-seed confirmation gate passes, materialize a six-seed paired final replication without launching it. Otherwise stop. Never access development/OOD or create hosted jobs."
+}
