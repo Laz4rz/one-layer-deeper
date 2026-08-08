@@ -1,0 +1,282 @@
+{
+  "campaign": {
+    "artifact_manifests": {
+      "stage0a_superseded_pre_repair": {
+        "entries": 125,
+        "expected_repair_mismatches": [
+          "configs/stage0b-graph.json",
+          "configs/stage0b-tasks.tsv",
+          "status/stage0b-cpu-contracts.json"
+        ],
+        "passed": 122
+      },
+      "stage0b_and_materialized_stage1": {
+        "entries": 1069,
+        "manifest_sha256": "25f1af93bc52c832e34faa77126347e50d61ed8cf68060073c35e20c1a3ccc29",
+        "passed": 1069
+      },
+      "stage0b_post_repair_baseline": {
+        "entries": 125,
+        "manifest_sha256": "34f97fdd1d26c77016989fe939ee825e82bcfb40d382e8171d1f5fad55e52810",
+        "passed": 125
+      },
+      "stage1_development_output": {
+        "entries": 971,
+        "manifest_sha256": "b2a9af05ab307a8a4ff95f6db4a73bf086ac6cb75572826940dfcfd484ff80c0",
+        "passed": 971
+      }
+    },
+    "decision": {
+      "advanced_cells": 0,
+      "confirmation_authorized": false,
+      "hosted_authorized": false,
+      "lifecycle": "completed:passed-no-cell-advanced",
+      "ood_authorized": false,
+      "pad_rate_followup_warranted": false,
+      "strict_gate_eligible_cells": 0
+    },
+    "id": "current-contract-pure-p1-vs-loopholing-p1",
+    "immutable_hashes": {
+      "loopholing_source": "d2c986f59da9d6e123af85f70737b7f681bc8615c08b583e174c4607f884f57f",
+      "plain_source": "9ec14174243a8a87239df25bc7d916ed3d5f844b49ef0c8cf42524842fe69044",
+      "prespecification": "34a90b10e02bc8be7607c2016089142b004cc0414371f2f1728970e0cc72ce4b",
+      "stage0a_graph": "2a7eca4f358c51ffe82a7065fb0878d7640702836a8ed068c871af0b440f4f33",
+      "stage0a_tasks": "c2dcccc8ed06949493aba8261d7c7b5b4d199c3a9c3d88d813a3fb0881e7e579",
+      "stage0b_graph": "8bc36eab2a349e561c3b21a5bcfff134cfb71535839a1ae894f3175e5dac8212",
+      "stage0b_policy": "1c5b313d8069e078499d4a2441083373ed4da701fafbeb42d9d9d6ad458f8efc",
+      "stage0b_selection": "3c1f4256e2a2abaaad724ab178223203a9b3cab459a081fec3d762e4beb98f64",
+      "stage0b_tasks": "d4d4a17c6f0c9d993bd050ae027925e9bdff7e6ba10ab27575af56dae843637d",
+      "stage1_development_launch_graph": "cacb5de20341f6cf525a805478523a1394f27036a2215a80c9d2360026c000aa",
+      "stage1_development_policy": "238cd2cef64fc71832b9ad50e22ed094b09275d77fb01b58785387dfd351271f",
+      "stage1_development_tasks": "b6afa1dbf244ab0f1f8070575b2130d8b79bd76ffee338759a8ab3908ea2586e",
+      "stage1_materialized_graph": "248d662e68344bc4e40130e918628f23fd3b2c24287be8cb0ec1a3d627631beb",
+      "stage1_materialized_tasks": "118e3b7d195d54d8fe9cc50c0d4f6eb273a71b37d2449526a48ac4a2b1902fac"
+    },
+    "immutable_root": "/fsx/mikolaj/runs/one-layer-deeper/dlms-p1-loopholing-p1-stage0a-20260808T200055Z",
+    "isolation": {
+      "confirmation_accessed": false,
+      "hosted_accessed": false,
+      "ood_accessed": false,
+      "runtime_data_files": {
+        "stage0a_stage0b": [
+          "dataset_config.json",
+          "train.jsonl",
+          "train_probe.jsonl"
+        ],
+        "stage1_development": [
+          "dataset_config.json",
+          "test.jsonl",
+          "train.jsonl"
+        ]
+      },
+      "states": {
+        "status/confirmation.execution-state.txt": "not-materialized:not-launched",
+        "status/hosted.execution-state.txt": "not-submitted",
+        "status/ood.execution-state.txt": "not-materialized:not-launched",
+        "status/stage0a.execution-state.txt": "completed:passed-stage0b-materialized-not-submitted",
+        "status/stage0b.execution-state.txt": "completed:passed-stage1-materialized-not-submitted",
+        "status/stage1-development.execution-state.txt": "completed:passed-no-cell-advanced",
+        "status/stage1-pad-rate-followup.execution-state.txt": "not-warranted:not-materialized:not-launched",
+        "status/stage1.execution-state.txt": "materialized:not-submitted"
+      },
+      "status": "passed"
+    },
+    "official_contract_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+    "raw_recomputation": {
+      "common_training_draw_pairs": "104/104 passed",
+      "cpu_source_optimizer_contracts": "104/104 passed",
+      "cuda_source_optimizer_contracts": "104/104 passed",
+      "fresh_analysis_byte_matches": {
+        "analysis/stage0a-operational-summary.json": "efc8ef954b0562cfbfc82578df4e6c10a4439ddffcc21739118ed20479f8aa54",
+        "analysis/stage0b-train-only-summary.json": "0ce3ab00e9c1356ea2ef704544181798b9f4c35d0bd1b161f8b3d979f03de3ec",
+        "analysis/stage1-development-summary.json": "7ff828da87bd51871c685a7e99ee04ad307b3f2811943ec5ded430b618b0aad0",
+        "configs/stage0a-frozen-horizons.json": "e4fde0b2164c72cf97eaebfd3e8e5c71c932ebd13d6b96053755ed93ee385d74",
+        "configs/stage0b-selected-systems.json": "3c1f4256e2a2abaaad724ab178223203a9b3cab459a081fec3d762e4beb98f64"
+      },
+      "paired_runs": {
+        "stage0a": 8,
+        "stage0b": 48,
+        "stage1_development": 48,
+        "total": 104
+      },
+      "source_configurations": 104,
+      "source_hashes_and_attestations_verified": "104/104",
+      "stage1_posthoc_common_random_mode_pairs": "288/288 passed",
+      "successful_runs": {
+        "stage0a": 16,
+        "stage0b": 96,
+        "stage1_development": 96,
+        "total": 208
+      }
+    },
+    "repair_evidence": {
+      "stage0b_cuda_preflight": {
+        "evidence_sha256": "b2e9ff1e72a1b8b6c1551393a31c10c135004bbb12ca98f658fa82d624f77e38",
+        "failed_configurations": 12,
+        "job": 20283,
+        "timed_training_runs_started": 0
+      },
+      "stage1_diagnostic_seed": {
+        "attempt_outputs_archived": true,
+        "evidence_sha256": "5cc34a9af29a2560ce125ee73cb6a5b6ada0b6e213a8637a27840e4afa298dac",
+        "full_graph_rerun": true,
+        "job": 20287
+      },
+      "stage1_metric_serialization": {
+        "evidence_sha256": "e380797c0bccfa18f80ad4fc67815391a73b4da9f3c5f43bf4008875193cae6e",
+        "job": 20289,
+        "selection_or_gate_changed": false,
+        "training_rerun": false,
+        "workers_reused": "96/96"
+      },
+      "stage1_socket_path": {
+        "attempt_outputs_archived": true,
+        "evidence_sha256": "ebfec0d07d0d2e0cd303b382e8e31b932da85c3cfeb2b3a6e9adcbd1763130ee",
+        "full_graph_rerun": true,
+        "job": 20288
+      },
+      "status": "passed"
+    },
+    "stage1_development_result": {
+      "accuracy": {
+        "loopholing": {
+          "correct_of_4800": 97,
+          "mean_accuracy": 0.02020833333333333
+        },
+        "plain": {
+          "correct_of_4800": 149,
+          "mean_accuracy": 0.031041666666666665
+        }
+      },
+      "advanced_cells": 0,
+      "common_draw_pairs": 48,
+      "diagnostic_correct_of_4800": {
+        "native-call-ancestral-carry-off": {
+          "loopholing": 47,
+          "plain": 43
+        },
+        "native-call-ancestral-carry-on": {
+          "loopholing": 46,
+          "plain": 43
+        },
+        "ten-call-adaptive-carry-off": {
+          "loopholing": 159,
+          "plain": 162
+        },
+        "ten-call-adaptive-carry-on": {
+          "loopholing": 170,
+          "plain": 162
+        },
+        "ten-call-ancestral-carry-off": {
+          "loopholing": 72,
+          "plain": 68
+        },
+        "ten-call-ancestral-carry-on": {
+          "loopholing": 79,
+          "plain": 68
+        }
+      },
+      "eligible_cells": 0,
+      "gate_pass_cells_of_24": {
+        "fit_each_seed": 12,
+        "fit_mean": 13,
+        "native_accuracy_aggregate": 6,
+        "native_accuracy_each_seed": 1,
+        "throughput_each_seed": 24,
+        "two_seed_coverage": 24
+      },
+      "mean_final_train_loss": {
+        "loopholing": 0.11708941209750871,
+        "plain": 0.12336448184214532
+      },
+      "mean_steps_per_second": {
+        "loopholing": 23.06776912825673,
+        "plain": 23.75645897114131
+      },
+      "pad_rate_followup_warranted": false,
+      "posthoc_common_random_mode_pairs": 288
+    },
+    "train_only_stage0b_selection": {
+      "confirmation_accessed": false,
+      "development_accessed": false,
+      "ood_accessed": false,
+      "selected_systems": [
+        "b128-a-budget-cosine",
+        "b64-a-budget-cosine",
+        "b64-m-0010",
+        "b64-n-0006"
+      ]
+    }
+  },
+  "repository": {
+    "base_commit": "4a3d42e519d34fc0eeea6607c4a9b59f123720da",
+    "checks": {
+      "fresh_raw_analyzers": "Stage 0A, Stage 0B, and Stage 1 development passed and all five regenerated JSON artifacts byte-matched immutable originals",
+      "fsx_independent_pytest": "8 passed in tests/test_dlms_p1_campaign_tooling.py",
+      "json": "campaign config, Stage 0B policy, and this validation record parse with duplicate-free standard JSON",
+      "license": "19/19 source/test files have SPDX Apache-2.0; licensecheck recognized 16/16 supported source extensions; project license is Apache-2.0 and LICENSE SHA-256 is cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "pytest": "11 passed: tests/test_dlms_p1_campaign_tooling.py + tests/test_official_contract_harness.py",
+      "python_ast": "11 Python files passed compile/AST parsing",
+      "ruff": "11 Python files passed ruff check and ruff format --check",
+      "secrets": "high-confidence credential scan of all 22 commit-scope files found 0 matches",
+      "shell_syntax": "8 shell/sbatch files passed bash -n",
+      "whitespace": "git diff --check passed"
+    },
+    "commands": {
+      "manifests": "sha256sum -c on env/stage0b-post-repair-baseline-sha256.txt, env/stage0b-and-materialized-stage1-output-sha256.txt, and env/stage1-development-output-sha256.txt",
+      "raw_analysis": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=scripts/slurm /usr/bin/python3.10 scripts/slurm/analyze-dlms-p1-stage{0a,0b,1-development}.py with the immutable root, bound policy arguments, and scratch outputs under /tmp/dlms-p1-independent-audit",
+      "tests": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /usr/local/bin/pytest -p no:cacheprovider -q tests/test_dlms_p1_campaign_tooling.py tests/test_official_contract_harness.py"
+    },
+    "commit_ready": true,
+    "implementation_scope_without_this_record": {
+      "file_count": 21,
+      "paths": [
+        "scripts/slurm/analyze-dlms-p1-stage0a.py",
+        "scripts/slurm/analyze-dlms-p1-stage0b.py",
+        "scripts/slurm/analyze-dlms-p1-stage1-development.py",
+        "scripts/slurm/configs/dlms-p1-campaign.json",
+        "scripts/slurm/configs/dlms-p1-stage0b-policy.json",
+        "scripts/slurm/dlms-p1-stage0a.sbatch",
+        "scripts/slurm/dlms-p1-stage0b.sbatch",
+        "scripts/slurm/dlms-p1-stage1-development.sbatch",
+        "scripts/slurm/dlms_p1_campaign.py",
+        "scripts/slurm/dlms_p1_stage1_telemetry.py",
+        "scripts/slurm/dlms_p1_telemetry.py",
+        "scripts/slurm/generate-dlms-p1-campaign.py",
+        "scripts/slurm/materialize-dlms-p1-stage1.py",
+        "scripts/slurm/prepare-dlms-p1-stage1-development.py",
+        "scripts/slurm/run-dlms-p1-stage0b-worker.sh",
+        "scripts/slurm/run-dlms-p1-stage1-worker.sh",
+        "scripts/slurm/run-dlms-p1-worker.sh",
+        "scripts/slurm/submit-dlms-p1-campaign.sh",
+        "scripts/slurm/submit-dlms-p1-stage1-development.sh",
+        "scripts/slurm/validate-dlms-p1-campaign.py",
+        "tests/test_dlms_p1_campaign_tooling.py"
+      ],
+      "sha256_manifest": "5acffeed1606370b13199f9599226e91d48a60d91f15b0cc954c684f56e724cc",
+      "sha256_manifest_algorithm": "SHA-256 of concatenated lines sorted by repository-relative path: <file_sha256><two spaces><repository_relative_path><LF>"
+    },
+    "resolved_fixes": [
+      "removed the one-off NAdam repair utility; durable exact float32 capturable-state restoration remains in the general source transformer",
+      "removed user/FSX/job defaults from launchers and derived Stage-1 predecessor hashes and selected systems from bound materialized graphs",
+      "required exact finite evaluator round(value, 3) serialization for final trajectory metrics instead of an absolute tolerance",
+      "bound all 104 CPU/CUDA contract records to exact configuration IDs and generated source hashes; Stage 0A now validates logs, traces, manifests, monitors, and finite JSON like later stages",
+      "made failure traps nonzero, decision-specific final lifecycle states, and future output manifests include final overall/lifecycle files",
+      "added eight FSX-independent campaign tests and Apache-2.0 SPDX headers"
+    ],
+    "tooling_commit": "883afd171c85b9ae57ca436c98de6d7c6b8af0d9",
+    "tooling_short": "883afd1",
+    "tooling_tree": "41a50bf9205597d8fc32c7dace4453d08c318651",
+    "unrelated_worktree_paths_excluded": [
+      "submissions/diffusion_gidd/submission.py",
+      "submissions/diffusion_gidd_uniform_official/submission.py",
+      "docs/experiments/hosted-cross-tier-validation-2026-08-07/",
+      "docs/experiments/hosted-easy-adaptive-p0-replication-2026-08-08/",
+      "slurm-20166.out",
+      "tests/test_adaptive_gidd.py",
+      "tests/test_uniform_p1_layout.py"
+    ]
+  },
+  "schema_version": 1,
+  "status": "passed-commit-ready"
+}
