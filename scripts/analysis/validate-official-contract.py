@@ -28,10 +28,12 @@ EXPECTED_SUBMISSIONS = (
     "diffusion_gidd_uniform_official",
     "dlms",
     "loopholing_dlms",
+    "nextlat_dlms",
+    "nextlat_dlms_p0",
     "recurrent_dlms",
     "recurrent_forward",
 )
-DEFERRED_OBJECTIVES = frozenset(EXPECTED_SUBMISSIONS[1:7])
+DEFERRED_OBJECTIVES = frozenset(EXPECTED_SUBMISSIONS[1:9])
 CUSTOM_OBJECTIVES = frozenset(EXPECTED_SUBMISSIONS[1:])
 
 
@@ -238,7 +240,7 @@ def _worker(name: str, source: Path, archive: Path) -> dict:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--submission", action="append", help="name or comma-separated names (default: all eight)")
+    parser.add_argument("--submission", action="append", help="name or comma-separated names (default: all ten)")
     parser.add_argument("--json", action="store_true", help="emit only the machine-readable summary")
     parser.add_argument("--archive", type=Path, help="verified archive cache path")
     parser.add_argument("--worker", choices=EXPECTED_SUBMISSIONS, help=argparse.SUPPRESS)

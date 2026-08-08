@@ -18,6 +18,8 @@ EXPECTED = (
     "diffusion_gidd_uniform_official",
     "dlms",
     "loopholing_dlms",
+    "nextlat_dlms",
+    "nextlat_dlms_p0",
     "recurrent_dlms",
     "recurrent_forward",
 )
