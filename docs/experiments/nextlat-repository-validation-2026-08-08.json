@@ -1,0 +1,763 @@
+{
+  "decision": {
+    "conclusion": "no NextLat 1/1 efficacy candidate",
+    "p0_candidate": false,
+    "p1_candidate": false,
+    "wide_p1_candidate": false
+  },
+  "generated_utc": "2026-08-08T09:05:31Z",
+  "immutable_artifacts": {
+    "hosted_p1": {
+      "completed_steps": 421,
+      "examples_per_second": 1789.3510915497197,
+      "final_manifest_sha256": "008c4091e7e9601a32ec9daa82e6792b7e66eb28b5066fc12754e1dbae13b042",
+      "final_train_loss": 0.15846888720989227,
+      "mean_exact_accuracy": 0.03333333320915699,
+      "mean_loss": 2.751874327659607,
+      "modal_call_id": "fc-01KZFSVFHQWV6V5D04QKHMBFFH",
+      "ood": {
+        "correct_examples": 4,
+        "exact_accuracy": 0.03999999910593033,
+        "example_count": 100,
+        "loss": 2.7345316410064697
+      },
+      "root": "/fsx/mikolaj/runs/one-layer-deeper/hosted-nextlat-e1-20260808T042330Z",
+      "run_id": "a1e8742c-6c6e-4f9a-b6d1-9e548c25a537",
+      "submission_id": "1ac465de-1aec-422a-9110-68c6d63556e4",
+      "test": {
+        "correct_examples": 4,
+        "exact_accuracy": 0.02666666731238365,
+        "example_count": 150,
+        "loss": 2.769217014312744
+      },
+      "training_seconds": 60.231891052
+    },
+    "p0_sanity": {
+      "final_output_manifest_sha256": "a3056a0eaf701b9c127b33f33805dab4b1f383bec12956e6ad321a830c715442",
+      "immutable_manifest_sha256": "bea9ff0bfd385b3f0e31db89329ea79558833e0532943b08d74a9786ac30b462",
+      "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-p0-e1-sanity-20260808T050444Z",
+      "status": "passed"
+    },
+    "p0_sweep": {
+      "conclusion": "none",
+      "final_output_manifest_sha256": "152adc1c122b1c1aa155368404a116c8301f88fb076aee84038e0e1364399d8f",
+      "id_test_correct_full_zero": [
+        10,
+        17
+      ],
+      "immutable_manifest_sha256": "8df84f2cfa74b405501a015834dc4b0ee7275685f263ea75641f1da0ae89366c",
+      "mean_id_test_accuracy_delta_full_minus_zero": -0.011666666666666665,
+      "operational_status": "passed",
+      "positive_seeds": 1,
+      "promotion_pass": false,
+      "replication_seeds": [
+        101,
+        211,
+        307,
+        401
+      ],
+      "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-p0-size-lr-e1-20260808T050645Z",
+      "screen_pairs": 12,
+      "selected_pair": "b2d128h4-lr1em3",
+      "sem_id_test_accuracy_delta_full_minus_zero": 0.008333333333333333,
+      "viable_screen_pairs": 12
+    },
+    "p1_sanity": {
+      "final_output_manifest_sha256": "98635833e1ef0336afd85e96726e019a28980ddb1af4457d0961ccd3b43c0e81",
+      "immutable_manifest_sha256": "a91a220583267446b15e85f4f0db94cac7dcb782c6bc966ea46ab4e1859fb0cd",
+      "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-e1-sanity-20260808T040924Z",
+      "status": "passed"
+    },
+    "p1_sweep": {
+      "conclusion": "none",
+      "final_output_manifest_sha256": "f99192e713f1dc1ab426bd4f07c51d954aee0354baa4c9b412505549944e3b4a",
+      "id_test_correct_full_zero": [
+        16,
+        13
+      ],
+      "immutable_manifest_sha256": "3e3c86d0b61fd98562d922778cd3ef4d5995cc9f29a5cb81a90955b91b98d230",
+      "mean_id_test_accuracy_delta_full_minus_zero": 0.005,
+      "operational_status": "passed",
+      "positive_seeds": 2,
+      "promotion_pass": false,
+      "replication_seeds": [
+        101,
+        211,
+        307,
+        401
+      ],
+      "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-size-lr-e1-20260808T043048Z",
+      "screen_pairs": 12,
+      "selected_pair": "b4d512h8-lr3em4",
+      "sem_id_test_accuracy_delta_full_minus_zero": 0.004999999999999999,
+      "viable_screen_pairs": 12
+    },
+    "wide_p1_campaign": {
+      "audit_status": "passed_scientific_record_with_revised_tooling_verified",
+      "campaign_id": "nextlat-wide-p1-e1",
+      "completed_scientific_artifacts_modified": false,
+      "conclusion": "no-candidate",
+      "design": {
+        "data_manifest_seed": 45,
+        "endpoint": "p1",
+        "remedy_levels": [
+          "R0",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "sizes": [
+          "M:3x192h6",
+          "D:4x256h4",
+          "L:4x512h8"
+        ],
+        "stage1_factor_pairs": {
+          "remedy": 15,
+          "repeat": 3,
+          "system": 30,
+          "total": 72,
+          "weight": 24
+        },
+        "stage2_cross": "3 advancing sizes x top-2 weight x top-2 system x top-2 remedy x 2 seeds x 2 variants",
+        "stage3_replication": "one ID-selected cell x 4 fresh seeds x 2 variants",
+        "stage_run_counts": {
+          "stage0": 16,
+          "stage1": 144,
+          "stage2": 96,
+          "stage3": 8
+        },
+        "stage_seeds": {
+          "stage0": [
+            503
+          ],
+          "stage1": [
+            509
+          ],
+          "stage2": [
+            521,
+            523
+          ],
+          "stage3": [
+            541,
+            547,
+            557,
+            563
+          ]
+        },
+        "system_levels": [
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "training_budget_seconds": 60,
+        "weight_levels": [
+          "W01",
+          "W03",
+          "W10",
+          "W30",
+          "WL10",
+          "WK10",
+          "WB10",
+          "WB30"
+        ]
+      },
+      "hashes": {
+        "base_immutable_manifest_sha256": "db30a926795fc7d38e13de7b7f3806fd47ff98ccc81373a52134b5bf98e20303",
+        "base_source_sha256": "feef559a7d661a0cf32a91a9bf378ce45534c3a8391c8b2c25b36f4b3606e066",
+        "frozen_horizons_sha256": "620bff2674572af995474996dd25db14447c37a3a949b161713a480d816e9a2c",
+        "id_redacted_evidence_sha256": {
+          "stage1": "56dc99fc19a28151346680075197a8cd56ff75727497edeba57bbfd4c4cdc6f2",
+          "stage2": "5822aedf862aa38fc2db0d3f339a9b5dbf59376ca7f4fb4c5b020cb6e3ecb1b8"
+        },
+        "materialized_manifest_sha256": {
+          "stage1": "0b30eae5ed1c4ead80369eff6bb9a66a259e4304d62f9b5d8fbdbbe41c9bbd26",
+          "stage2": "2a4c7f67941caa340fb9f3ef9578b6bc64545bc6c733cb766f271e7287d15ff2",
+          "stage3": "d2a70e2d62143efff17d35995d48e28d4aebca4d4f305157e029fcacce8526b8"
+        },
+        "output_manifest_sha256": {
+          "stage0": "0f776739946ac497890c4b77300c61516c61d1df678132bd329f9eb42c6bb207",
+          "stage1": "de43ea5104b82a971f3b503f0a2a587ad518474d9f02e67fa44913d1f485a965",
+          "stage2": "cda8c3b287d5890a13ef7091263fca117c522d2f65c422d6b562b48c198c2435",
+          "stage3_final": "5a94b7b6a5bfa0eaf8af3bfcfce2bf6977d6384ec108f06a325a21c474fb4116"
+        },
+        "phase_tooling_manifest_sha256": {
+          "v1": "1204129282e4cbc6da3247be201d46178e2cca94004d4ca35c72da0648a4c550",
+          "v2": "32fc9acc8188ec15eb01e7599a375108ad8006ae677e382b1778babd84b1cae4"
+        },
+        "prespecification_sha256": "54bb4f678795e0e2e21c7489bffe9fe1edfdcdb32761246f1905ee0d614979ba",
+        "revised_repository_wide_tooling_sha256": {
+          "scripts/slurm/analyze-nextlat-wide-p1-stage.py": "738a544afa60be06896b3467f286b351c9f27047ac9eacec70d707a5a66972e8",
+          "scripts/slurm/analyze-nextlat-wide-p1-stage0.py": "c9c256a3a27b42954b097dbf561bd4caea030c6114f98c3c12bc74f5722d9161",
+          "scripts/slurm/generate-nextlat-wide-p1-e1.py": "884d93a25852fc3fb800440626924172e4b351db7871f27ab0c16a727a26f73a",
+          "scripts/slurm/nextlat-wide-p1-stage.sbatch": "ee447e7fccb54a7c94ba16b00ca4500ab64379251c5213bdbfe62783e6433908",
+          "scripts/slurm/nextlat-wide-p1-stage0.sbatch": "b03e58fba81a87932ec0d1cc5d0c652365498b0896a58f211cb5c05220aa991f",
+          "scripts/slurm/nextlat-wide-p1-telemetry.py": "774454eef7b51e2846c02a07c5638abab9629d994cea026c085bda438c9d81af",
+          "scripts/slurm/run-nextlat-wide-p1-worker.sh": "41f7c3fcce3abefb330c1977dd97bd132c6ccfd64b51e4334d5e21bee2a4c15c",
+          "scripts/slurm/submit-nextlat-wide-p1-stage.sh": "78ee9f6899086040dfc22d6b2e5e47679a5ca81969570cd1b41f8fa6efb99f82",
+          "tests/test_nextlat_wide_p1_tooling.py": "3179c10bcbe85207935d1c8ac67dc642270fddde4e095313e599d51afa19e5c8"
+        },
+        "revised_scratch_reanalysis_sha256": {
+          "frozen_horizons": "620bff2674572af995474996dd25db14447c37a3a949b161713a480d816e9a2c",
+          "stage0_analysis": "a6682537b9b35aaac784872a7a48decbc99701389ee9e093b35bbe78183a71e4",
+          "stage1_id_redacted_evidence": "56dc99fc19a28151346680075197a8cd56ff75727497edeba57bbfd4c4cdc6f2",
+          "stage1_selection": "d073b0649f9fd4ed906ddc5b577dc13fbaaae637f93af3321a477f081c357d4f",
+          "stage2_id_redacted_evidence": "5822aedf862aa38fc2db0d3f339a9b5dbf59376ca7f4fb4c5b020cb6e3ecb1b8",
+          "stage2_selection": "8ad9c822b208eadc6cd3fc0b67d5e48e5709912a1102637629248db67d0888d1",
+          "stage3_selection": "0837778d40c0310737dab1e8e6b6adcdc186c214d290607e37645e9e922aad62"
+        },
+        "selection_sha256": {
+          "stage1": "30e0a0ea9b209b18b38dfb78440660d8f076a967c4b0ccd2bdb55498a60238bf",
+          "stage2": "1c71fd8b825dae31a50a7ef97746ec6d989f70464c088035f3038ca0adf7e96f",
+          "stage3": "92bfaaa1cd49a3088143a9595ecd68cdb2758bee4e5389cb12e9bd4ae5c94e60"
+        },
+        "task_graph_sha256": "c39ce18053bd95109e524f4d606d600783fb2487dbc7a55f7319f737d6c81929",
+        "tasks_sha256": {
+          "stage0": "ed440430b4d40a58850f41248043123c9deaf9c989ff8fb7619ad8b397354b38",
+          "stage1": "dda9014596083ba249616a7fd9800e42d28ae0546782236c0ecccaddd562be54",
+          "stage2": "e2fca71b612c7f76f4cc060783f45cd98bf9952c8bf1e01dc2f605d0e500cfde",
+          "stage3": "ff4d124731b4427565bde66815ba490ff1c4d1ed1ff8c64d8236ffaaae6f5695"
+        }
+      },
+      "hosted_submission_created": false,
+      "lifecycle": {
+        "completed_jobs": {
+          "stage0": 20181,
+          "stage1_retry": 20183,
+          "stage2": 20191,
+          "stage3": 20198
+        },
+        "completed_training_runs": 264,
+        "stage1_initial_launch_job": {
+          "effect": "worker path resolution failed before training; phase aborted fail-closed and produced no run artifacts",
+          "exit_code": "1:0",
+          "job_id": 20182,
+          "state": "FAILED"
+        }
+      },
+      "manifest_verification": {
+        "empty_stage3_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical_output_lifecycle_differences": {
+          "stage0": [
+            "logs/batch.log finalized after manifest",
+            "logs/slurm-20181.out finalized after manifest"
+          ],
+          "stage1": [
+            "status/stage2.execution-state.txt changed from not-launched to completed:selected"
+          ],
+          "stage2": [
+            "status/stage3.execution-state.txt changed from not-launched to completed:no-candidate"
+          ]
+        },
+        "known_good_entry_counts": {
+          "base_immutable": 123,
+          "phase_tooling_v1": 7,
+          "phase_tooling_v2": 7,
+          "stage1_materialized": 145,
+          "stage2_materialized": 97,
+          "stage3_final_output": 2209,
+          "stage3_materialized": 9
+        },
+        "missing_historical_paths": 0,
+        "revised_stage0_live_streams_excluded": [
+          "logs/batch.log",
+          "logs/slurm-*.out",
+          "logs/slurm-*.err"
+        ],
+        "revised_stage0_manifest_written_after_complete_lifecycle": true,
+        "stage3_final_batch_stdout_sha256": "3cbc86d6f1821be8e7dcf442021e1d889a1d2952d1617f87fd456407a422cccf",
+        "stage3_live_slurm_streams_excluded": true
+      },
+      "ood_sealing": {
+        "completed_campaign_historical_predecision_loader_checked_ood_support_validity": true,
+        "completed_campaign_historical_raw_telemetry_collected_ood": true,
+        "completed_campaign_historical_strict_literal_ood_sealing": false,
+        "completed_campaign_scientific_effect": "none; the ID-only decisions and no-candidate conclusion reproduce without OOD access",
+        "revised_analyzers_project_and_validate_exactly": [
+          "train",
+          "test"
+        ],
+        "revised_ood_access_eligible_only_after_frozen_promotion": true,
+        "revised_predecision_ood_access": false,
+        "revised_predecision_ood_support_checks": false,
+        "revised_telemetry_loader_opens_exactly": [
+          "train",
+          "test"
+        ],
+        "scratch_reanalysis_ood_accessed": false,
+        "stage3_no_candidate_means_revised_ood_access_remains_forbidden": true
+      },
+      "operational_status": "completed",
+      "revised_tooling_attestation": {
+        "conclusion": "no-candidate",
+        "first_step_unweighted_and_common_draw_pair_contracts": "128/128",
+        "gpu_monitor_csv_records_schema_validated": "264/264",
+        "gpu_monitor_status_records": "scratch overlay generated from immutable historical CSVs; future workers publish gating status atomically",
+        "optimizer_group_contract_exact_all_runs": true,
+        "predecessor_worker_analysis_overall_and_execution_lifecycle_required": true,
+        "scientific_decision_fields_equal_to_historical_outputs": {
+          "stage1": true,
+          "stage2": true,
+          "stage3": true
+        },
+        "scratch_stage_run_counts": {
+          "stage0": 16,
+          "stage1": 144,
+          "stage2": 96,
+          "stage3": 8
+        },
+        "selection_to_materialization_and_immutable_manifest_lineage_required": true,
+        "task_configuration_exact_all_nextlat_runs": true
+      },
+      "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-wide-p1-e1-stage0-20260808T063741Z",
+      "run_count": 264,
+      "selected_at_stage2_rejected_at_stage3": {
+        "rejected_full_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+        "remedy": {
+          "gradient_scale": 1.0,
+          "id": "R2",
+          "schedule": "linear_1_250"
+        },
+        "size": {
+          "d_model": 512,
+          "id": "L",
+          "num_blocks": 4,
+          "num_heads": 8
+        },
+        "system": {
+          "batch_size": 256,
+          "beta2": 0.98,
+          "id": "S9",
+          "learning_rate": 0.0003,
+          "optimizer": "adamw",
+          "schedule": "budget_cosine",
+          "scheduler_horizon": 555
+        },
+        "weight": {
+          "decoder_kl": 0.1,
+          "id": "WK10",
+          "latent": 0.0
+        },
+        "zero_control_source_sha256": "701ff160cbb55b2cab1f12d27894602a1f77a7ab7d86f8c04fb00ca8a5635b40"
+      },
+      "stage0": {
+        "calibration_pair_coverage": "4/4",
+        "frozen_horizons": {
+          "D-b128": 809,
+          "D-b256": 547,
+          "D-b512": 389,
+          "L-b128": 846,
+          "L-b256": 555,
+          "L-b512": 422,
+          "M-b128": 881,
+          "M-b256": 557,
+          "M-b512": 439
+        },
+        "horizon_rule": "canonical zero-control completed steps; no loss or accuracy consulted",
+        "status": "passed",
+        "task_coverage": "16/16"
+      },
+      "stage1": {
+        "advancing_levels": {
+          "D": {
+            "remedy": [
+              "R4",
+              "R5"
+            ],
+            "system": [
+              "S7",
+              "S6"
+            ],
+            "weight": [
+              "WK10",
+              "W10"
+            ]
+          },
+          "L": {
+            "remedy": [
+              "R2",
+              "R3"
+            ],
+            "system": [
+              "S9",
+              "S3"
+            ],
+            "weight": [
+              "WK10",
+              "W10"
+            ]
+          },
+          "M": {
+            "remedy": [
+              "R3",
+              "R1"
+            ],
+            "system": [
+              "S9",
+              "S3"
+            ],
+            "weight": [
+              "WL10",
+              "WB10"
+            ]
+          }
+        },
+        "pair_coverage": "72/72",
+        "status": "selected",
+        "task_coverage": "144/144"
+      },
+      "stage2": {
+        "crossed_cells": 24,
+        "eligible_cells": 7,
+        "selected_cell": {
+          "remedy_id": "R2",
+          "size_id": "L",
+          "system_id": "S9",
+          "weight_id": "WK10"
+        },
+        "selected_id_evidence": {
+          "aggregate_correct_delta_full_minus_zero": 5,
+          "mean_id_loss_delta_full_minus_zero": -0.009854970727478207,
+          "mean_tail_diffusion_delta_full_minus_zero": -0.0007404834032058716,
+          "positive_seeds": 2,
+          "train_correct_full_zero": [
+            51,
+            45
+          ]
+        },
+        "status": "selected",
+        "task_coverage": "96/96"
+      },
+      "stage3": {
+        "exploratory_post_decision_ood_correct_full_zero": [
+          9,
+          10
+        ],
+        "failed_promotion_gates": [
+          "positive_mean_strict_id_accuracy_delta",
+          "positive_strict_id_on_at_least_three_seeds",
+          "more_aggregate_id_correct",
+          "tail_diffusion_nonworse_on_at_least_three_seeds"
+        ],
+        "id_test_correct_aggregate_full_zero": [
+          19,
+          20
+        ],
+        "id_test_correct_by_seed_full_zero": {
+          "541": [
+            2,
+            1
+          ],
+          "547": [
+            8,
+            6
+          ],
+          "557": [
+            7,
+            7
+          ],
+          "563": [
+            2,
+            6
+          ]
+        },
+        "mean_id_loss_delta_full_minus_zero": -0.015128880070332085,
+        "mean_length_match_delta_full_minus_zero": 0.031666666666666676,
+        "mean_syntax_validity_delta_full_minus_zero": 0.01833333333333334,
+        "mean_tail_diffusion_delta_full_minus_zero": -0.0003142841160297394,
+        "positive_id_seeds": 2,
+        "seeds": [
+          541,
+          547,
+          557,
+          563
+        ],
+        "status": "no-candidate",
+        "tail_diffusion_nonworse_seeds": 2,
+        "task_coverage": "8/8",
+        "train_correct_full_zero": [
+          206,
+          219
+        ]
+      },
+      "treatment_attestation": {
+        "common_draw_fingerprint_matches": "128/128",
+        "estimated_clipping_coefficient_range": [
+          0.0547417339233387,
+          1.0
+        ],
+        "first_step_unweighted_component_matches_at_1e-6": "128/128",
+        "gradient_remedy_run_counts": {
+          "R0": 124,
+          "R1": 22,
+          "R2": 30,
+          "R3": 38,
+          "R4": 24,
+          "R5": 24
+        },
+        "maximum_component_sum_error": 2.2199004856560123e-07,
+        "maximum_objective_total_error": 0.0,
+        "maximum_zero_total_error": 0.0,
+        "nextlat_batch_run_counts": {
+          "128": 41,
+          "256": 212,
+          "512": 9
+        },
+        "optimizer_variant_run_counts": {
+          "adamw": 240,
+          "adamw_transition_lr3x": 22
+        },
+        "paired_seed_comparisons": 128,
+        "preclip_global_gradient_norm_range": [
+          0.08976811170578003,
+          18.267597198486328
+        ],
+        "scale_zero_full_runs_have_zero_shared_backbone_auxiliary_gradient": true,
+        "source_pairs_differ_only_in_auxiliary_weights": "128/128",
+        "support_invalid_outputs_all_splits": 0
+      }
+    }
+  },
+  "official_evaluator_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "record_type": "nextlat_repository_validation",
+  "repository_validation": [
+    {
+      "check": "p1_analyzer_reanalysis_on_scratch_overlay",
+      "conclusion": "none",
+      "replication_pairs": 4,
+      "selected_pair": "b4d512h8-lr3em4",
+      "status": "passed",
+      "viable_pairs": "12/12"
+    },
+    {
+      "check": "p0_analyzer_reanalysis_on_scratch_overlay",
+      "conclusion": "none",
+      "matched_endpoint_rows": 24,
+      "replication_pairs": 4,
+      "selected_pair": "b2d128h4-lr1em3",
+      "status": "passed",
+      "viable_pairs": "12/12"
+    },
+    {
+      "check": "missing_telemetry_and_incomplete_screen_fail_closed",
+      "observed_viable_pairs": "11/12",
+      "status": "passed"
+    },
+    {
+      "check": "p0_sanity_analyzer_reanalysis_on_scratch_overlay",
+      "runs": 8,
+      "status": "passed"
+    },
+    {
+      "check": "tooling_fail_closed_static_and_telemetry_probes",
+      "status": "passed"
+    },
+    {
+      "check": "focused_pytest",
+      "status": "passed",
+      "tests": 32
+    },
+    {
+      "check": "broader_pytest",
+      "status": "passed",
+      "subtests": 46,
+      "tests": 136
+    },
+    {
+      "check": "all_ten_pinned_official_validator",
+      "status": "passed",
+      "submissions": 10
+    },
+    {
+      "check": "nextlat_script_ruff",
+      "files": 10,
+      "python_scripts": 9,
+      "status": "passed",
+      "test_files": 1
+    },
+    {
+      "check": "nextlat_shell_syntax",
+      "shell_scripts": 13,
+      "status": "passed"
+    },
+    {
+      "check": "prerequisite_sha256_manifests",
+      "manifest_entry_counts": {
+        "p0_sanity_final": 59,
+        "p0_sanity_immutable": 101,
+        "p1_sweep_final": 260,
+        "p1_sweep_immutable": 127
+      },
+      "status": "passed"
+    },
+    {
+      "check": "all_immutable_fsx_sha256_manifests",
+      "entry_counts": {
+        "hosted_final": 45,
+        "p0_sanity_final": 59,
+        "p0_sanity_immutable": 101,
+        "p0_sweep_final": 260,
+        "p0_sweep_immutable": 135,
+        "p1_sanity_final": 58,
+        "p1_sanity_immutable": 108,
+        "p1_sweep_final": 260,
+        "p1_sweep_immutable": 127
+      },
+      "status": "passed"
+    },
+    {
+      "check": "json_parse",
+      "files": 564,
+      "scope": "repository NextLat JSON plus wide-p1 FSX JSON",
+      "status": "passed"
+    },
+    {
+      "check": "credential_scan",
+      "current_changed_files": 10,
+      "dirty_text_files": 77,
+      "hits": 0,
+      "status": "passed"
+    },
+    {
+      "check": "git_diff_check",
+      "current_changed_files_checked": 10,
+      "status": "passed",
+      "untracked_nextlat_files_checked": 31
+    },
+    {
+      "check": "wide_p1_independent_raw_artifact_audit",
+      "conclusion": "no-candidate",
+      "paired_seed_comparisons": 128,
+      "runs": 264,
+      "stage_counts": "16/144/96/8",
+      "status": "passed"
+    },
+    {
+      "check": "wide_p1_scratch_stage3_reanalysis",
+      "conclusion": "no-candidate",
+      "missing_telemetry_failed_closed": true,
+      "ood_accessed": false,
+      "result": "scientific decision fields exact; revised run-contract and lineage attestations added",
+      "status": "passed"
+    },
+    {
+      "check": "wide_p1_sha256_manifests",
+      "entry_counts": {
+        "base_immutable": 123,
+        "phase_tooling_v1": 7,
+        "phase_tooling_v2": 7,
+        "stage1_materialized": 145,
+        "stage2_materialized": 97,
+        "stage3_final_output": 2209,
+        "stage3_materialized": 9
+      },
+      "status": "passed"
+    },
+    {
+      "ast_and_official_policy_linted_sources": 264,
+      "check": "wide_p1_source_static_validation",
+      "status": "passed",
+      "task_rows": 264
+    },
+    {
+      "check": "repository_nextlat_static_ast_and_policy",
+      "python_scripts_ast_parsed": 9,
+      "status": "passed",
+      "submission_sources_policy_linted": 2
+    },
+    {
+      "check": "wide_p1_five_audit_remediations",
+      "pytest_fail_closed_tests": 14,
+      "requirements": {
+        "gpu_monitor_gating_schema": "passed",
+        "predecessor_lifecycle_and_materialization_lineage": "passed",
+        "stage0_live_stream_manifest_exclusion": "passed",
+        "stage1_to_stage3_optimizer_unweighted_task_attestation": "passed",
+        "strict_post_promotion_ood_access": "passed"
+      },
+      "scientific_conclusion_unchanged": "no-candidate",
+      "scratch_runs_reanalyzed": 264,
+      "status": "passed"
+    }
+  ],
+  "schema_version": 3,
+  "submission_sources": {
+    "p0": {
+      "path": "submissions/nextlat_dlms_p0/submission.py",
+      "sha256": "c32b0f0dfe18d25ae8dc75b4b98b3e640851dbbd5d8205206c796223e3e8553b"
+    },
+    "p1": {
+      "path": "submissions/nextlat_dlms/submission.py",
+      "sha256": "feef559a7d661a0cf32a91a9bf378ce45534c3a8391c8b2c25b36f4b3606e066"
+    }
+  },
+  "tooling_review": {
+    "known_good": [
+      "worker success is atomically published only after runner, tee, result, trace, telemetry, checkpoint, and gating GPU-monitor checks",
+      "pre-promotion loaders and analyzers expose only train/test; no OOD support or efficacy field is checked",
+      "every NextLat run attests exact task configuration and optimizer grouping, and every full/zero pair attests common draws and first-step unweighted components",
+      "successor submission and execution require complete predecessor lifecycle, predecessor output hash verification, and selection/materialization immutable lineage",
+      "Stage 0 output manifests exclude still-open batch and Slurm streams",
+      "task graph counts, ID-only ranking, and raw Stage 3 no-candidate decision reproduce"
+    ],
+    "resolved_fixes": [
+      {
+        "fail_closed_test": "test_ood_is_not_loaded_or_projected_before_promotion",
+        "id": "strict_ood_sealing",
+        "paths": [
+          "scripts/slurm/nextlat-wide-p1-telemetry.py",
+          "scripts/slurm/analyze-nextlat-wide-p1-stage0.py",
+          "scripts/slurm/analyze-nextlat-wide-p1-stage.py"
+        ],
+        "resolution": "custom pre-promotion loader opens only train/test; analyzers retain only ID projections; OOD becomes eligible only after frozen promotion"
+      },
+      {
+        "fail_closed_test": "test_stage1_to_stage3_pair_attestations_fail_closed",
+        "id": "stage1_to_stage3_pair_attestation",
+        "paths": [
+          "scripts/slurm/analyze-nextlat-wide-p1-stage0.py",
+          "scripts/slurm/analyze-nextlat-wide-p1-stage.py"
+        ],
+        "resolution": "all stages validate exact task configuration and optimizer groups; all pairs validate optimizer equality, common draws, and first-step unweighted components"
+      },
+      {
+        "fail_closed_tests": [
+          "test_successor_requires_every_predecessor_lifecycle_status",
+          "test_successor_requires_materialization_lineage_and_manifest"
+        ],
+        "id": "predecessor_lifecycle_gate",
+        "paths": [
+          "scripts/slurm/generate-nextlat-wide-p1-e1.py",
+          "scripts/slurm/submit-nextlat-wide-p1-stage.sh",
+          "scripts/slurm/nextlat-wide-p1-stage.sbatch"
+        ],
+        "resolution": "submission and execution verify worker/analysis/overall/execution lifecycle, predecessor output manifest, exact selection lineage, task/source manifest coverage, and not-launched state"
+      },
+      {
+        "fail_closed_test": "test_stage0_manifest_excludes_every_live_batch_and_slurm_stream",
+        "id": "stage0_output_manifest_lifecycle",
+        "path": "scripts/slurm/nextlat-wide-p1-stage0.sbatch",
+        "resolution": "final lifecycle is written first; open batch and Slurm stdout/stderr streams are excluded and the closed-file manifest is immediately verified"
+      },
+      {
+        "fail_closed_test": "test_gpu_monitor_is_schema_validated_and_gating",
+        "id": "gpu_monitor_fail_open",
+        "paths": [
+          "scripts/slurm/run-nextlat-wide-p1-worker.sh",
+          "scripts/slurm/analyze-nextlat-wide-p1-stage0.py"
+        ],
+        "resolution": "monitor process failures propagate; worker publishes strict gating status JSON and validates CSV schema/samples; every analyzer requires both records and hashes"
+      }
+    ],
+    "status": "audit_requirements_addressed_and_verified"
+  }
+}
