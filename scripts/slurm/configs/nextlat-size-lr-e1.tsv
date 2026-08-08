@@ -1,0 +1,5 @@
+# size_id	num_blocks	d_model	num_heads	size_order
+b2d128h4	2	128	4	0
+b3d192h6	3	192	6	1
+b4d256h4	4	256	4	2
+b4d512h8	4	512	8	3

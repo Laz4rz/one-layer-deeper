@@ -1,0 +1,9 @@
+# slot	run_id	mode	variant	source
+0	official-plain-p0	official	plain-p0	submissions/plain-p0.py
+1	official-nextlat-zero	official	nextlat-zero	submissions/nextlat-zero.py
+2	official-nextlat-full	official	nextlat-full	submissions/nextlat-full.py
+3	official-loopholing-p0	official	loopholing-p0	submissions/loopholing-p0.py
+4	telemetry-plain-p0	telemetry	plain-p0	submissions/plain-p0.py
+5	telemetry-nextlat-zero	telemetry	nextlat-zero	submissions/nextlat-zero.py
+6	telemetry-nextlat-full	telemetry	nextlat-full	submissions/nextlat-full.py
+7	telemetry-loopholing-p0	telemetry	loopholing-p0	submissions/loopholing-p0.py
