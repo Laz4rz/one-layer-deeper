@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "stage": "stage0b",
+  "task_count": 96,
+  "unique_source_count": 48,
+  "methods": ["plain", "loopholing"],
+  "batches": [64, 128, 256],
+  "seeds": [1019, 1021],
+  "recipe_ids": [
+    "A-legacy",
+    "A-constant",
+    "A-budget-cosine",
+    "A-budget-wsd",
+    "N-0006",
+    "N-0010",
+    "M-0006",
+    "M-0010"
+  ],
+  "data_policy": {
+    "physical_files": ["dataset_config.json", "train.jsonl", "train_probe.jsonl"],
+    "development_loaded": false,
+    "confirmation_loaded": false,
+    "ood_loaded": false
+  },
+  "operational_gates": {
+    "isolated_cuda_contracts_before_training": "48/48",
+    "official_training_seconds_range": [59.5, 61.5],
+    "minimum_relative_same_method_batch_throughput": 0.8,
+    "throughput_reference": "stage0a frozen mean completed steps divided by 60 seconds",
+    "fixed_step_rule": "largest positive multiple of 100 not exceeding 80% of the frozen same-method/batch horizon",
+    "fixed_step_trajectory": "every official train metric through the fixed step must be finite; fixed-step loss must be below step-1 loss",
+    "common_draw_prefix_calls": 32,
+    "loopholing_rate": 0.9,
+    "loopholing_rate_absolute_tolerance": 0.03,
+    "loopholing_carry": "finite and nonzero",
+    "optimizer_state": "complete, finite, on-device, and state-dict roundtrip exact"
+  },
+  "system_definition": "batch size plus optimizer/LR/schedule recipe; both methods and both seeds are required",
+  "selection": {
+    "eligible_input": "train-only fixed-step metrics from four safe runs per system",
+    "family_caps": {
+      "adamw": 2,
+      "capturable_nadam": 1,
+      "native_muon": 1
+    },
+    "rank_order_within_family": [
+      "mean four-run fixed-step train loss ascending",
+      "maximum four-run fixed-step train loss ascending",
+      "system ID ascending"
+    ],
+    "development_metrics_used": false,
+    "confirmation_metrics_used": false,
+    "ood_metrics_used": false
+  },
+  "stage1_materialization": {
+    "status": "materialize-after-passing-stage0b-analysis-but-do-not-launch",
+    "seeds": [1031, 1033],
+    "architecture_grid": [
+      {"depth": 2, "width": 128, "heads": 4},
+      {"depth": 2, "width": 256, "heads": 4},
+      {"depth": 2, "width": 512, "heads": 4},
+      {"depth": 4, "width": 128, "heads": 4},
+      {"depth": 4, "width": 256, "heads": 4},
+      {"depth": 4, "width": 512, "heads": 4}
+    ],
+    "pad_loss_weight": 1.0,
+    "loopholing_rate": 0.9,
+    "maximum_selected_systems": 4,
+    "maximum_tasks": 96,
+    "data": "same physically sealed train plus 32-example train_probe only"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "campaign_id": "dlms-p1-versus-loopholing-p1-staged-20260808",
+  "official_commit": "8a3c78d6eae4047b07cd8c617c1b311f544a0e9f",
+  "source_sha256": {
+    "plain": "9ec14174243a8a87239df25bc7d916ed3d5f844b49ef0c8cf42524842fe69044",
+    "loopholing": "d2c986f59da9d6e123af85f70737b7f681bc8615c08b583e174c4607f884f57f"
+  },
+  "endpoint": "p1",
+  "training_budget_seconds": 60,
+  "stage0a_seeds": [1009, 1013],
+  "stage0b_seeds": [1019, 1021],
+  "batch_sizes": [64, 128, 256],
+  "expected": {
+    "stage0a_tasks": 16,
+    "stage0a_unique_sources": 8,
+    "stage0b_tasks": 96,
+    "stage0b_unique_sources": 48,
+    "maximum_campaign_training_runs": 324
+  },
+  "stage0a": {
+    "calibration_architecture": {"depth": 2, "width": 128, "heads": 4},
+    "pad_loss_weight": 1.0,
+    "loopholing_rate": 0.9,
+    "optimizer": "current AdamW",
+    "learning_rate": 0.0003,
+    "schedule": "legacy cosine horizon 100000",
+    "train_only_probe_examples": 32,
+    "common_draw_prefix_calls": 32,
+    "horizon_rule": "nearest integer to two-seed arithmetic mean completed updates separately by method and batch; x.5 upward"
+  },
+  "stage0b": {
+    "status_policy": "materialize and CPU-validate after a complete Stage-0A operational pass; never automatically submit",
+    "recipe_count": 8,
+    "methods": ["plain", "loopholing"],
+    "loopholing_rate": 0.9
+  },
+  "transformation_allowlist": {
+    "assignments": [
+      "D_MODEL", "NUM_BLOCKS", "NUM_HEADS", "TRAIN_BATCH_SIZE",
+      "PAD_LOSS_WEIGHT", "LOOPHOLE_SELF_COND_RATE", "LEARNING_RATE",
+      "LR_SCHEDULE", "SCHEDULER_TOTAL_STEPS"
+    ],
+    "optimizers": ["adamw", "capturable_nadam", "native_muon"],
+    "schedules": ["constant", "cosine", "wsd"],
+    "pad_loss_weights": [0.0, 0.3, 1.0],
+    "loopholing_rates": [0.0, 0.5, 0.9],
+    "architectures": {"depths": [2, 4], "widths": [128, 256, 512]}
+  },
+  "split_policy": {
+    "stage0_loaded": ["train", "train_probe"],
+    "development_loaded": false,
+    "confirmation_loaded": false,
+    "ood_loaded": false
+  },
+  "pairing": {
+    "plain_alignment": "one unused on-device scalar draw after each plain objective",
+    "shared_fingerprints": ["initial shared parameters", "labels", "time", "noisy", "replace_mask", "corruption_probability"]
+  }
+}
