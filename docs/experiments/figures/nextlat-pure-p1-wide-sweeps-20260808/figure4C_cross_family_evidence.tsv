@@ -1,0 +1,18 @@
+label	family	evidence_class	correct_delta	denominator	delta_pp	notes
+initial p1	NextLat full − zero	reused test	3	600	0.5	
+initial p0	NextLat full − zero	reused test	-7	600	-1.1666666666666667	
+wide stage 3	NextLat full − zero	reused test	-1	600	-0.16666666666666666	
+minimal Lion L1	NextLat full − zero	confirmation	-1	200	-0.5	
+wave N1-k010	NextLat full − zero	confirmation	1	200	0.5	
+wave U1-k010	NextLat full − zero	confirmation	1	200	0.5	
+batch Muon	NextLat full − zero	confirmation	-4	200	-2.0	
+formulation F11	NextLat full − zero	fresh development	3	200	1.5	failed fit/health
+routing M1	NextLat full − zero	development	-1	200	-0.5	
+routing M6	NextLat full − zero	development	-1	200	-0.5	
+routing M3	NextLat full − zero	development	2	200	1.0	M3 ineligible control
+DLMS campaign sum	Loopholing − plain	development	-52	4800	-1.0833333333333333	same 100 examples reused
+inference alternating	sampler − baseline	repeated-draw evaluation	-3	12800	-0.0234375	not independent examples
+inference blend-025	sampler − baseline	repeated-draw evaluation	-4	12800	-0.03125	not independent examples
+inference blend-050	sampler − baseline	repeated-draw evaluation	-11	12800	-0.0859375	not independent examples
+inference carry-2	sampler − baseline	repeated-draw evaluation	-19	12800	-0.1484375	not independent examples
+inference midpoint	sampler − baseline	repeated-draw evaluation	2	12800	0.015625	not independent examples

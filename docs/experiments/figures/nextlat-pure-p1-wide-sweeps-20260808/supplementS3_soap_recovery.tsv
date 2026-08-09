@@ -1,0 +1,5 @@
+evidence	count	steps	efficacy_ranked
+SOAP full nonfinite	6	7/8	false
+SOAP zero completed	6	completed	false
+partial successes excluded	78	mixed	false
+fresh non-SOAP rerun	72	completed	true

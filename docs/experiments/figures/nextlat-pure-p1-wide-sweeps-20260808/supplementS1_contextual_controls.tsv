@@ -1,0 +1,5 @@
+endpoint	run_id	role	seed	train_correct	id_correct	ood_correct	matched_to_nextlat
+p1	control-dlms-s74	control-dlms-s74	74	29	2	6	false
+p1	control-loopholing-s74	control-loopholing-s74	74	32	3	5	false
+p0	control-dlms-p0-s74	control-dlms-p0-s74	74	204	1	2	false
+p0	control-loopholing-p0-s74	control-loopholing-p0-s74	74	207	1	2	false

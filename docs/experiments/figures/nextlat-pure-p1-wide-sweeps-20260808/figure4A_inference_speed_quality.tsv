@@ -1,0 +1,11 @@
+method	family	strict_correct_delta	denominator	delta_pp	cuda_p50_speedup	quality_passed	baseline_correct	candidate_correct
+alternating	direct-latent-kl	-7	6400	-0.109375	1.4519339259742938	false	103	96
+alternating	wide-kl-r2	4	6400	0.0625	1.4518363234586436	false	98	102
+blend-025	direct-latent-kl	-4	6400	-0.0625	0.8482312972773774	false	103	99
+blend-025	wide-kl-r2	0	6400	0.0	0.8496216278115857	false	98	98
+blend-050	direct-latent-kl	-7	6400	-0.109375	0.8483565823056339	false	103	96
+blend-050	wide-kl-r2	-4	6400	-0.0625	0.8495118323488015	false	98	94
+carry-2	direct-latent-kl	-14	6400	-0.21875	1.7137894592244496	false	103	89
+carry-2	wide-kl-r2	-5	6400	-0.078125	1.7137258782455806	false	98	93
+midpoint	direct-latent-kl	0	6400	0.0	1.033600125136522	false	103	103
+midpoint	wide-kl-r2	2	6400	0.03125	1.0344375261951602	false	98	100

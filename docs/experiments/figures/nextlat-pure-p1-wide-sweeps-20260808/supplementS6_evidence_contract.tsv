@@ -1,0 +1,9 @@
+campaign	stage	seeds	partition	denominator	pairing	status
+initial p1	screen / replication	74 / 101,211,307,401	ID 150 + OOD 100	150; rep 600/400	full vs zero	no promotion
+initial p0	screen / replication	74 / 101,211,307,401	ID 150 + OOD 100	150; rep 600/400	full vs zero	no promotion
+wide p1	0–3	503;509;521/523;541/547/557/563	reused ID; OOD context	150 per run	full vs zero	no candidate
+minimal optimizer	dev / confirm	613/617;619/631/641/643	dev 100 / confirm 50	200 each variant	full vs zero	failed
+wave-2 optimizer	dev / confirm	757/761;769/773/787/797	dev 100 / confirm 50	200 each variant	full vs zero	none passed
+routing/formulation/batch	development branches	branch-specific	dev 100	100 or 200 / variant	full vs zero	stopped
+inference reuse	evaluation only	8 checkpoints ×16 draws	dev 100 reused	12,800 repeated draws	CRN evaluation	no candidate
+pure p1 / Loopholing	train-only / dev	1009–1033 by stage	train-only then dev 100	200/cell; 4,800 sum	plain vs Loopholing	no cell advanced

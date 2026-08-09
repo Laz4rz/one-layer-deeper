@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="518.4pt" height="655.2pt" viewBox="0 0 518.4 655.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>plot-nextlat-pure-p1-conference.py</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 655.2 
+L 518.4 655.2 
+L 518.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 41.472 117.886115 
+L 502.848 117.886115 
+L 502.848 94.128784 
+L 41.472 94.128784 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #f8fafc; stroke: #f8fafc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 41.472 145.894758 
+L 502.848 145.894758 
+L 502.848 122.137427 
+L 41.472 122.137427 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #ffffff; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 41.472 173.903401 
+L 502.848 173.903401 
+L 502.848 150.14607 
+L 41.472 150.14607 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #f8fafc; stroke: #f8fafc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 41.472 201.912043 
+L 502.848 201.912043 
+L 502.848 178.154713 
+L 41.472 178.154713 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #ffffff; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 41.472 229.920686 
+L 502.848 229.920686 
+L 502.848 206.163355 
+L 41.472 206.163355 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #f8fafc; stroke: #f8fafc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 41.472 257.929329 
+L 502.848 257.929329 
+L 502.848 234.171998 
+L 41.472 234.171998 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #ffffff; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 41.472 285.937972 
+L 502.848 285.937972 
+L 502.848 262.180641 
+L 41.472 262.180641 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #f8fafc; stroke: #f8fafc; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 41.472 313.946614 
+L 502.848 313.946614 
+L 502.848 290.189284 
+L 41.472 290.189284 
+z
+" clip-path="url(#pc9f28f975c)" style="fill: #ffffff; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="103.493173" transform="rotate(-0 46.08576 103.493173)">initial p1</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="103.189236" transform="rotate(-0 142.97472 103.189236)">screen / replication · seeds 74 / 101,211,307,401</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="113.192323" transform="rotate(-0 142.97472 113.192323)">ID 150 + OOD 100 · 150; rep 600/400 · full vs zero</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="103.341205" transform="rotate(-0 498.23424 103.341205)">no promotion</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="131.501816" transform="rotate(-0 46.08576 131.501816)">initial p0</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="131.197879" transform="rotate(-0 142.97472 131.197879)">screen / replication · seeds 74 / 101,211,307,401</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="141.200965" transform="rotate(-0 142.97472 141.200965)">ID 150 + OOD 100 · 150; rep 600/400 · full vs zero</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="131.349847" transform="rotate(-0 498.23424 131.349847)">no promotion</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="159.510459" transform="rotate(-0 46.08576 159.510459)">wide p1</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="159.206521" transform="rotate(-0 142.97472 159.206521)">0–3 · seeds 503;509;521/523;541/547/557/563</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="169.209608" transform="rotate(-0 142.97472 169.209608)">reused ID; OOD context · 150 per run · full vs zero</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="159.35849" transform="rotate(-0 498.23424 159.35849)">no candidate</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="187.519102" transform="rotate(-0 46.08576 187.519102)">minimal optimizer</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="187.215164" transform="rotate(-0 142.97472 187.215164)">dev / confirm · seeds 613/617;619/631/641/643</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="197.218251" transform="rotate(-0 142.97472 197.218251)">dev 100 / confirm 50 · 200 each variant · full vs zero</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="187.367133" transform="rotate(-0 498.23424 187.367133)">failed</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="215.527744" transform="rotate(-0 46.08576 215.527744)">wave-2 optimizer</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="215.223807" transform="rotate(-0 142.97472 215.223807)">dev / confirm · seeds 757/761;769/773/787/797</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="225.226894" transform="rotate(-0 142.97472 225.226894)">dev 100 / confirm 50 · 200 each variant · full vs zero</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="215.375776" transform="rotate(-0 498.23424 215.375776)">none passed</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="243.536387" transform="rotate(-0 46.08576 243.536387)">routing/formulation/batch</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="243.23245" transform="rotate(-0 142.97472 243.23245)">development branches · seeds branch-specific</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="253.235536" transform="rotate(-0 142.97472 253.235536)">dev 100 · 100 or 200 / variant · full vs zero</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="243.384418" transform="rotate(-0 498.23424 243.384418)">stopped</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="271.54503" transform="rotate(-0 46.08576 271.54503)">inference reuse</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="271.241092" transform="rotate(-0 142.97472 271.241092)">evaluation only · seeds 8 checkpoints ×16 draws</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="281.244179" transform="rotate(-0 142.97472 281.244179)">dev 100 reused · 12,800 repeated draws · CRN evaluation</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="271.393061" transform="rotate(-0 498.23424 271.393061)">no candidate</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="46.08576" y="299.553673" transform="rotate(-0 46.08576 299.553673)">pure p1 / Loopholing</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="142.97472" y="299.249735" transform="rotate(-0 142.97472 299.249735)">train-only / dev · seeds 1009–1033 by stage</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="142.97472" y="309.252822" transform="rotate(-0 142.97472 309.252822)">train-only then dev 100 · 200/cell; 4,800 sum · plain vs Loopholing</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 6.2px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #d55e00" x="498.23424" y="299.401704" transform="rotate(-0 498.23424 299.401704)">no cell advanced</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="41.472" y="73.624" transform="rotate(-0 41.472 73.624)">a   Evidence contract: partitions and denominators</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m7029163d11" d="M 0 1.732051 
+C 0.459345 1.732051 0.899939 1.549551 1.224745 1.224745 
+C 1.549551 0.899939 1.732051 0.459345 1.732051 0 
+C 1.732051 -0.459345 1.549551 -0.899939 1.224745 -1.224745 
+C 0.899939 -1.549551 0.459345 -1.732051 0 -1.732051 
+C -0.459345 -1.732051 -0.899939 -1.549551 -1.224745 -1.224745 
+C -1.549551 -0.899939 -1.732051 -0.459345 -1.732051 0 
+C -1.732051 0.459345 -1.549551 0.899939 -1.224745 1.224745 
+C -0.899939 1.549551 -0.459345 1.732051 0 1.732051 
+z
+" style="stroke: #d55e00"/>
+    </defs>
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#m7029163d11" x="48.39264" y="432.349222" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#m7029163d11" x="48.39264" y="448.648894" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="mc4b4016dd4" d="M 0 1.732051 
+C 0.459345 1.732051 0.899939 1.549551 1.224745 1.224745 
+C 1.549551 0.899939 1.732051 0.459345 1.732051 0 
+C 1.732051 -0.459345 1.549551 -0.899939 1.224745 -1.224745 
+C 0.899939 -1.549551 0.459345 -1.732051 0 -1.732051 
+C -0.459345 -1.732051 -0.899939 -1.549551 -1.224745 -1.224745 
+C -1.549551 -0.899939 -1.732051 -0.459345 -1.732051 0 
+C -1.732051 0.459345 -1.549551 0.899939 -1.224745 1.224745 
+C -0.899939 1.549551 -0.459345 1.732051 0 1.732051 
+z
+" style="stroke: #0072b2"/>
+    </defs>
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#mc4b4016dd4" x="48.39264" y="464.948567" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#mc4b4016dd4" x="48.39264" y="481.248239" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#mc4b4016dd4" x="48.39264" y="497.547912" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#mc4b4016dd4" x="48.39264" y="513.847584" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#mc4b4016dd4" x="48.39264" y="530.147257" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#m7029163d11" x="48.39264" y="546.446929" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="PathCollection_9">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#mc4b4016dd4" x="48.39264" y="562.746602" style="fill: #0072b2; stroke: #0072b2"/>
+    </g>
+   </g>
+   <g id="PathCollection_10">
+    <g clip-path="url(#pc12f242a2d)">
+     <use xlink:href="#m7029163d11" x="48.39264" y="579.046274" style="fill: #d55e00; stroke: #d55e00"/>
+    </g>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="41.472" y="412.700302" transform="rotate(-0 41.472 412.700302)">repository validation</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #202124" x="152.20224" y="412.700302" transform="rotate(-0 152.20224 412.700302)">0090484ac9435135…</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="295.2288" y="412.700302" transform="rotate(-0 295.2288 412.700302)">DLMS validation</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 6.3px; font-family: 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', 'Computer Modern Typewriter', 'Andale Mono', 'Nimbus Mono L', 'Courier New', 'Courier', 'Fixed', 'Terminal', monospace; text-anchor: start; fill: #202124" x="392.11776" y="412.700302" transform="rotate(-0 392.11776 412.700302)">985b7ff2fed43921…</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="433.534245" transform="rotate(-0 57.62016 433.534245)">NextLat-zero retains the NextLat head and is not plain DLMS.</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="449.833918" transform="rotate(-0 57.62016 449.833918)">p0 and p1 are separate endpoint campaigns, not a paired causal contrast.</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #202124" transform="translate(57.62016 459.83359)">Initial replication and wide stages reuse the same ID test examples; they are fresh-seed replications, not</text>
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; fill: #202124" transform="translate(57.62016 466.71484)">untouched holdouts.</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="482.433263" transform="rotate(-0 57.62016 482.433263)">Development, confirmation, ID, OOD, and repeated-draw evaluation are never pooled.</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="498.732935" transform="rotate(-0 57.62016 498.732935)">Minimal Stage 0 and DLMS Stages 0A/0B are operational/train-only, not efficacy evidence.</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="515.032608" transform="rotate(-0 57.62016 515.032608)">SOAP partial successes are failure/recovery evidence only and are never efficacy-ranked.</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="531.33228" transform="rotate(-0 57.62016 531.33228)">Formulation Stage 2A is fresh-seed development, not confirmation.</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="547.631953" transform="rotate(-0 57.62016 547.631953)">DLMS /4,800 and inference /12,800 reuse physical examples; no independent-binomial interpretation is made.</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="563.931625" transform="rotate(-0 57.62016 563.931625)">Contextual plain/Loopholing controls are unmatched and remain separate.</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="57.62016" y="580.506454" transform="rotate(-0 57.62016 580.506454)">No candidate, hosted successor, confirmation successor, or OOD claim was authorized.</text>
+   </g>
+   <g id="text_48">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="41.472" y="387.604815" transform="rotate(-0 41.472 387.604815)">b   All 56 sources pinned; claim boundary</text>
+   </g>
+  </g>
+  <g id="text_49">
+   <text style="font-weight: 700; font-size: 11.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #202124" x="12.96" y="13.979803" transform="rotate(-0 12.96 13.979803)">S6 · Evidence contract and immutable provenance</text>
+  </g>
+  <g id="text_50">
+   <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #6b7280" transform="translate(12.96 33.64515)">All source root IDs, relative paths, and SHA-256 values are exported in panel TSV and provenance.json; configured absolute</text>
+   <text style="font-size: 7.2px; font-family: 'DejaVu Sans'; fill: #6b7280" transform="translate(12.96 41.92515)">roots are recorded separately.</text>
+  </g>
+  <g id="text_51">
+   <text style="font-size: 6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #6b7280" x="12.96" y="648.314025" transform="rotate(-0 12.96 648.314025)">Generator validates the closed manifest, schemas, coverage, paired identities, denominators, and no-successor lifecycle before staging artwork.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc9f28f975c">
+   <rect x="41.472" y="78.624" width="461.376" height="250.077167"/>
+  </clipPath>
+  <clipPath id="pc12f242a2d">
+   <rect x="41.472" y="392.604815" width="461.376" height="223.283185"/>
+  </clipPath>
+ </defs>
+</svg>

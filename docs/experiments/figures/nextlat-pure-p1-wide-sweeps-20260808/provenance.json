@@ -1,0 +1,1246 @@
+{
+  "assertions": {
+    "all_consumed_inputs_manifest_verified": true,
+    "all_consumed_inputs_schema_validated": true,
+    "any_lifecycle_successor_authorized": false,
+    "consumed_inputs": 56,
+    "dlms_pairs": 104,
+    "extended_training_pairs": 195,
+    "inference_checkpoints": 8,
+    "inference_draws_each": 16,
+    "initial_replication_pairs": 8,
+    "initial_screen_pairs": 24,
+    "manifest_verified_inputs": 56,
+    "no_lifecycle_successor_authorized": true,
+    "schema_validated_inputs": 56,
+    "wide_pairs_by_stage": {
+      "stage1": 72,
+      "stage2": 48,
+      "stage3": 4
+    }
+  },
+  "canonical_manifest_hashes": {
+    "closed_consumed_input_manifest": {
+      "batch_confirmation": "e9c5bd4ef6b24081fa789ea4843917f1c8d3af38007aabf3f01a017b0705668b",
+      "batch_dev": "6fc8054e45c0878bf06f9d293aec8eb0b9ef2b4662952d0289fa275b1c1b19f6",
+      "dlms_dev": "7ff828da87bd51871c685a7e99ee04ad307b3f2811943ec5ded430b618b0aad0",
+      "dlms_stage0a": "efc8ef954b0562cfbfc82578df4e6c10a4439ddffcc21739118ed20479f8aa54",
+      "dlms_train": "0ce3ab00e9c1356ea2ef704544181798b9f4c35d0bd1b161f8b3d979f03de3ec",
+      "formulation": "0dd172665ff718a9aca108916ec0bcdcea15b1a09e052871d8cd4935306c8a40",
+      "formulation_fresh": "64e7dc2b0d4d2957cd1d8c7c7ad5c9bdb0774ab34177b836e39a24f375ef4821",
+      "inference": "2cc576a42afb1e99ca64292b260f38ae9db3e32ae2faf9a15db2ebd9c4dc4884",
+      "minimal_confirmation": "498da981193c31cf4f93b36bf7bbd1748b984f5314978fb4995d9ef435047940",
+      "minimal_dev": "4b6ff027dd587964c580fb111fef3db5c1903bd7ceef4e2f2b777bbc96f663df",
+      "p0_campaign_runs": "31139d357545d6dcb9af12d8d37e5f23cc418037562564252643ea5961418e3f",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s101_telemetry": "d65c6ed425e13abfefe8767fc9963a54f07b67315e01526ec7876bb4516755ac",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s101_trace": "26b7374d0f77081fad3421c322d583173d170604bba6b8865cbaf22a483635e3",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s211_telemetry": "2e4f3d02261193e69a13e991e326fae3b81f1c69fd880aff848cdc0b809ed568",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s211_trace": "444bf91c9e14ab4874a3344e6709c19e34b2277bbd2dd62b91c912550f333dcf",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s307_telemetry": "46fb3c375bcc5024dec9bce622c65c98cdb24fb5af2333e4788c60c2a6865de2",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s307_trace": "040fa0b1bc710c2fc28523da873c89426d330e635f8780da25eaac4595ea2e98",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s401_telemetry": "982143c129bce12770126212cf76672388ff7dceb82427998a12aed4dbe6eebc",
+      "p0_rep-b2d128h4-lr1em3-nextlat-full-s401_trace": "778bb4c72dc1ca62ec158e18f3d52b92aa3c9ec6f27b2deb723015ab6a92f4e7",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s101_telemetry": "58fe661cca7d55df78e6f1cad596d9e281a40c0b8c8bff623e77401ec115fc60",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s101_trace": "e949b00af690ee47160d1c3b916dc56adbd1c8af0a30284abc8f52858da97d4e",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s211_telemetry": "40fbff1e02a05f1b73407fe1b9e657e190969ffc76d67e7cdb05e1941c5d6eb3",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s211_trace": "e2a10e564bf1f137129820390b91391e36ef6293f03e670de68abcace9c12f4a",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s307_telemetry": "e81681d47709a1ecf98e85fb8c4843220ad7d5458630ea994a1e3519245cf067",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s307_trace": "f5cf74885e28bcc110396fa20f850dae22852130d2b6ff68e3ee56d5389ab42f",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s401_telemetry": "7c4990e58436d87a380b6502966cb8931da5c168cc00264b4b329f5c46c0d564",
+      "p0_rep-b2d128h4-lr1em3-nextlat-zero-s401_trace": "dee842c95fba7c9c062a61d0f1b0485f23858b1ddd33a9cdfcdff188f6aa9a31",
+      "p0_summary": "835707c11b50e4b5b0caa124891f3842bf01e0c4a5b494a5e57484d3ce8ec01c",
+      "p1_campaign_runs": "9af496f8f2e278332b22e63cee813151567deb29ab72c377f0d50516d4e48ec2",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s101_telemetry": "c74897e5c7c5762ec43f002fd68a2bc19b493e3c573185a0bb7cadee2cbbb756",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s101_trace": "8aa0d954897f57bd85f835bc70de19bc51b9b415b6e617cdb2d66d7aa0fd1b8c",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s211_telemetry": "0d04f91c66d7659068efd8cd6a7509e01dada02f2846e4bd98252ce3f6e64fc7",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s211_trace": "0ad43613836ba64e6c0ca02d6ca70282cf1c4c846cafa8169fed9c313d8b64b2",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s307_telemetry": "b2164c6c1cab08135e41c38bcad24d510884cba5fa4f77a1a3798ee645fc3122",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s307_trace": "9d1dbbdba51dca571af64d3fcf5eabd0a9997d5b7b19381b640cb8fe35dc3edb",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s401_telemetry": "168929bbc6b3d4b243c1070f0a669d7ad49402244016708c25a01dd88db706fa",
+      "p1_rep-b4d512h8-lr3em4-nextlat-full-s401_trace": "cbeab92d67fa10232959fa9e881b7af547873fd3fd1bfe40298b024e24b84c1f",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s101_telemetry": "4c7fcbf8f5e8174ddf59cb7dbbde84ed08b17ff607eead9bf2aa9ba5026fd88f",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s101_trace": "3c88b9783167e40f29c5a79777e18391a2b4d97a8bbe2dadc51824cd2d6fac3c",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s211_telemetry": "c03954b97680ceb811f8e236b925e5b6d0386d6dbe3b74d4fe54ce52f7c72294",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s211_trace": "0584df3fabc1b520d2771a8f288a46fd12cf78363f0d151868a33561dc795369",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s307_telemetry": "f459c585fd23d8e1be2e2f12cc5e99f5a8fd6986930f92f4c3a8fbe54e191d70",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s307_trace": "e21fb588a5b46111bcdd9a9d455be3d0eaba2e1306500fa0e2bb1a535617b09b",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s401_telemetry": "45d0d9c173d6db8d76401c76c130c69062abf39050c9df79551687db4869ac75",
+      "p1_rep-b4d512h8-lr3em4-nextlat-zero-s401_trace": "5f77cd36b1e025b238f9e04c3813ef08a5908e44a0f559cd2b383d0e28897d10",
+      "p1_summary": "8f4910ee6e2bb7a0f154810393e8d2f67266e76f04bee44b70fb421b8486f20b",
+      "repo_dlms": "985b7ff2fed43921fc3193774ca83fce5a6cb0ab580b6fad95c902f4befdc45e",
+      "repo_nextlat": "0090484ac9435135b159e8984d84657978d2d67a2b0cc11a87774e2a3b1ec1c9",
+      "routing": "f9fcabde357e09eebe3a75f0c35a105f3783302fdf619d77090b3d5979f732f1",
+      "wave_confirmation": "c8767eaadb2ffdb97d664c30c417e4f22452992106389db25f5e2f7ea7f1241b",
+      "wave_dev": "2f04759ae25f0cea49cea4792f1386a55f3554095088c6ef622e0cc8b53b9b06",
+      "wide_s1": "30e0a0ea9b209b18b38dfb78440660d8f076a967c4b0ccd2bdb55498a60238bf",
+      "wide_s1_evidence": "56dc99fc19a28151346680075197a8cd56ff75727497edeba57bbfd4c4cdc6f2",
+      "wide_s2": "1c71fd8b825dae31a50a7ef97746ec6d989f70464c088035f3038ca0adf7e96f",
+      "wide_s2_evidence": "5822aedf862aa38fc2db0d3f339a9b5dbf59376ca7f4fb4c5b020cb6e3ecb1b8",
+      "wide_s3": "92bfaaa1cd49a3088143a9595ecd68cdb2758bee4e5389cb12e9bd4ae5c94e60"
+    },
+    "dlms_artifact_manifests": {
+      "stage0a_superseded_pre_repair": {
+        "entries": 125,
+        "expected_repair_mismatches": [
+          "configs/stage0b-graph.json",
+          "configs/stage0b-tasks.tsv",
+          "status/stage0b-cpu-contracts.json"
+        ],
+        "passed": 122
+      },
+      "stage0b_and_materialized_stage1": {
+        "entries": 1069,
+        "manifest_sha256": "25f1af93bc52c832e34faa77126347e50d61ed8cf68060073c35e20c1a3ccc29",
+        "passed": 1069
+      },
+      "stage0b_post_repair_baseline": {
+        "entries": 125,
+        "manifest_sha256": "34f97fdd1d26c77016989fe939ee825e82bcfb40d382e8171d1f5fad55e52810",
+        "passed": 125
+      },
+      "stage1_development_output": {
+        "entries": 971,
+        "manifest_sha256": "b2a9af05ab307a8a4ff95f6db4a73bf086ac6cb75572826940dfcfd484ff80c0",
+        "passed": 971
+      }
+    },
+    "dlms_immutable_hashes": {
+      "loopholing_source": "d2c986f59da9d6e123af85f70737b7f681bc8615c08b583e174c4607f884f57f",
+      "plain_source": "9ec14174243a8a87239df25bc7d916ed3d5f844b49ef0c8cf42524842fe69044",
+      "prespecification": "34a90b10e02bc8be7607c2016089142b004cc0414371f2f1728970e0cc72ce4b",
+      "stage0a_graph": "2a7eca4f358c51ffe82a7065fb0878d7640702836a8ed068c871af0b440f4f33",
+      "stage0a_tasks": "c2dcccc8ed06949493aba8261d7c7b5b4d199c3a9c3d88d813a3fb0881e7e579",
+      "stage0b_graph": "8bc36eab2a349e561c3b21a5bcfff134cfb71535839a1ae894f3175e5dac8212",
+      "stage0b_policy": "1c5b313d8069e078499d4a2441083373ed4da701fafbeb42d9d9d6ad458f8efc",
+      "stage0b_selection": "3c1f4256e2a2abaaad724ab178223203a9b3cab459a081fec3d762e4beb98f64",
+      "stage0b_tasks": "d4d4a17c6f0c9d993bd050ae027925e9bdff7e6ba10ab27575af56dae843637d",
+      "stage1_development_launch_graph": "cacb5de20341f6cf525a805478523a1394f27036a2215a80c9d2360026c000aa",
+      "stage1_development_policy": "238cd2cef64fc71832b9ad50e22ed094b09275d77fb01b58785387dfd351271f",
+      "stage1_development_tasks": "b6afa1dbf244ab0f1f8070575b2130d8b79bd76ffee338759a8ab3908ea2586e",
+      "stage1_materialized_graph": "248d662e68344bc4e40130e918628f23fd3b2c24287be8cb0ec1a3d627631beb",
+      "stage1_materialized_tasks": "118e3b7d195d54d8fe9cc50c0d4f6eb273a71b37d2449526a48ac4a2b1902fac"
+    },
+    "extended": {
+      "batch-by-optimizer": {
+        "confirmation_immutable": "cb7e55f677af4a6bf089ffc1b39170ad4e58cfa42f711dc63eebd423ad7523d1",
+        "confirmation_output": "62c649cf43d1592ba87de1a3230d97a76a55819eb0fcb0cd1433e979ea8af66f",
+        "screen_immutable": "3405612aafc790b7114b0323121f652bcdfba0ad5ecd35a93031634dcfb7481b",
+        "screen_resolved_output": "17257c68871bceb2ab284ecd329721798f293d3f84fe26bef9d3954aec67743c"
+      },
+      "formulation-oa-and-fresh-seeds": {
+        "fresh_immutable": "bcaf076f19d99a65189291a07e7feaa6bdd63a9b515f15dc19ed2bfe431ef9c4",
+        "fresh_output": "ba0aed8e600b4d84b3249e7a79f09c0f099acc80dcf145a4a46d54570411b918",
+        "oa_immutable": "795b98b72f891d6c0fd8f5d25b702bbfb40373bb8959dc0d4b3c47a0a9b00da5",
+        "oa_output": "5eb507206620b1e4ee88588c5857ca6e63094b326601cc30097790de4223e855"
+      },
+      "inference-use": {
+        "external_inputs": "1ba22de18a0b5e16e77f441cd5b4fac52aac8a6b9452333c287277b291acf56e",
+        "immutable": "7ecc4ec6713c3a9b43132ace0d52c8c14a5d3157ec8019718f5c21f1d88c434c",
+        "output": "a4926a8b67b3c68d680d851fb13a7c384af05fdfe18738af23f4143653d7858d"
+      },
+      "minimal-optimizer": {
+        "confirmation_immutable": "6a31ee08578f142de69be5c585149dafd630af4054519f5571b1ddcb26e9f81b",
+        "confirmation_output": "06a70d08e1ac058e2a71c1c8e58c0259e1c2e1f56382f8deb1615a4dca685b65",
+        "stage0_immutable": "e434ce37b8f523e27cd7ae8ecf8789e17cd7eed4a820fa9ac6514c73494c3df7",
+        "stage0_output": "e2e060c06ddbc7f1deebb828a9e69e049bd73872cc0d12244d226da2e7643abb",
+        "stage1_immutable": "6b90ae8734db8676c3112ee8acae159a2b5609ace9b90e8561657dbe0ebaf377",
+        "stage1_output": "015b6840467e9379fa1361995117e3fa51fd7026a7603c2ea10f86d1b7492a4a"
+      },
+      "objective-routing": {
+        "immutable": "b411faef2bfecb0a79532e500bc3b730de7f76bb8441cca6d4b017d10e7bae1c",
+        "output": "2ac34fe09c1e3d44905c84018a83961ebc8afb7afa74d0f427afa5879f65e241"
+      },
+      "wave2-optimizer": {
+        "confirmation_immutable": "e168e05bd48c62221ea5d02de41d4b2f822a7dfa19aa78bd57f6bd76e3cd37a1",
+        "confirmation_output": "ffa312c697bf812ae79a90de1775f8218c01bc6a23727859a76cc1742ae781ca",
+        "fresh_stage1_immutable": "f646760c5246f6c487968c11da5971ada6c20b8e42d92bf32bba637ad4241ccb",
+        "fresh_stage1_output": "00b41396e0738d2b309cee4c206c4dc333b8294654d0e8286e95ef76feafa70d",
+        "soap_failed_immutable": "8fd8e2e8ac509a353adfd5959455b5b272d333c3ee326f363597a68a60d2242c",
+        "stage0_immutable": "c2121d4a57d6592b8b51979572c86d47a016263018e8e4a359d9b7f62f97d6a4"
+      }
+    },
+    "initial_and_wide": {
+      "hosted_p1": {
+        "completed_steps": 421,
+        "examples_per_second": 1789.3510915497197,
+        "final_manifest_sha256": "008c4091e7e9601a32ec9daa82e6792b7e66eb28b5066fc12754e1dbae13b042",
+        "final_train_loss": 0.15846888720989227,
+        "mean_exact_accuracy": 0.03333333320915699,
+        "mean_loss": 2.751874327659607,
+        "modal_call_id": "fc-01KZFSVFHQWV6V5D04QKHMBFFH",
+        "ood": {
+          "correct_examples": 4,
+          "exact_accuracy": 0.03999999910593033,
+          "example_count": 100,
+          "loss": 2.7345316410064697
+        },
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/hosted-nextlat-e1-20260808T042330Z",
+        "run_id": "a1e8742c-6c6e-4f9a-b6d1-9e548c25a537",
+        "submission_id": "1ac465de-1aec-422a-9110-68c6d63556e4",
+        "test": {
+          "correct_examples": 4,
+          "exact_accuracy": 0.02666666731238365,
+          "example_count": 150,
+          "loss": 2.769217014312744
+        },
+        "training_seconds": 60.231891052
+      },
+      "p0_sanity": {
+        "final_output_manifest_sha256": "a3056a0eaf701b9c127b33f33805dab4b1f383bec12956e6ad321a830c715442",
+        "immutable_manifest_sha256": "bea9ff0bfd385b3f0e31db89329ea79558833e0532943b08d74a9786ac30b462",
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-p0-e1-sanity-20260808T050444Z",
+        "status": "passed"
+      },
+      "p0_sweep": {
+        "conclusion": "none",
+        "final_output_manifest_sha256": "152adc1c122b1c1aa155368404a116c8301f88fb076aee84038e0e1364399d8f",
+        "id_test_correct_full_zero": [
+          10,
+          17
+        ],
+        "immutable_manifest_sha256": "8df84f2cfa74b405501a015834dc4b0ee7275685f263ea75641f1da0ae89366c",
+        "mean_id_test_accuracy_delta_full_minus_zero": -0.011666666666666665,
+        "operational_status": "passed",
+        "positive_seeds": 1,
+        "promotion_pass": false,
+        "replication_seeds": [
+          101,
+          211,
+          307,
+          401
+        ],
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-p0-size-lr-e1-20260808T050645Z",
+        "screen_pairs": 12,
+        "selected_pair": "b2d128h4-lr1em3",
+        "sem_id_test_accuracy_delta_full_minus_zero": 0.008333333333333333,
+        "viable_screen_pairs": 12
+      },
+      "p1_sanity": {
+        "final_output_manifest_sha256": "98635833e1ef0336afd85e96726e019a28980ddb1af4457d0961ccd3b43c0e81",
+        "immutable_manifest_sha256": "a91a220583267446b15e85f4f0db94cac7dcb782c6bc966ea46ab4e1859fb0cd",
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-e1-sanity-20260808T040924Z",
+        "status": "passed"
+      },
+      "p1_sweep": {
+        "conclusion": "none",
+        "final_output_manifest_sha256": "f99192e713f1dc1ab426bd4f07c51d954aee0354baa4c9b412505549944e3b4a",
+        "id_test_correct_full_zero": [
+          16,
+          13
+        ],
+        "immutable_manifest_sha256": "3e3c86d0b61fd98562d922778cd3ef4d5995cc9f29a5cb81a90955b91b98d230",
+        "mean_id_test_accuracy_delta_full_minus_zero": 0.005,
+        "operational_status": "passed",
+        "positive_seeds": 2,
+        "promotion_pass": false,
+        "replication_seeds": [
+          101,
+          211,
+          307,
+          401
+        ],
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-size-lr-e1-20260808T043048Z",
+        "screen_pairs": 12,
+        "selected_pair": "b4d512h8-lr3em4",
+        "sem_id_test_accuracy_delta_full_minus_zero": 0.004999999999999999,
+        "viable_screen_pairs": 12
+      },
+      "wide_p1_campaign": {
+        "audit_status": "passed_scientific_record_with_revised_tooling_verified",
+        "campaign_id": "nextlat-wide-p1-e1",
+        "completed_scientific_artifacts_modified": false,
+        "conclusion": "no-candidate",
+        "design": {
+          "data_manifest_seed": 45,
+          "endpoint": "p1",
+          "remedy_levels": [
+            "R0",
+            "R1",
+            "R2",
+            "R3",
+            "R4",
+            "R5"
+          ],
+          "sizes": [
+            "M:3x192h6",
+            "D:4x256h4",
+            "L:4x512h8"
+          ],
+          "stage1_factor_pairs": {
+            "remedy": 15,
+            "repeat": 3,
+            "system": 30,
+            "total": 72,
+            "weight": 24
+          },
+          "stage2_cross": "3 advancing sizes x top-2 weight x top-2 system x top-2 remedy x 2 seeds x 2 variants",
+          "stage3_replication": "one ID-selected cell x 4 fresh seeds x 2 variants",
+          "stage_run_counts": {
+            "stage0": 16,
+            "stage1": 144,
+            "stage2": 96,
+            "stage3": 8
+          },
+          "stage_seeds": {
+            "stage0": [
+              503
+            ],
+            "stage1": [
+              509
+            ],
+            "stage2": [
+              521,
+              523
+            ],
+            "stage3": [
+              541,
+              547,
+              557,
+              563
+            ]
+          },
+          "system_levels": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8",
+            "S9",
+            "S10"
+          ],
+          "training_budget_seconds": 60,
+          "weight_levels": [
+            "W01",
+            "W03",
+            "W10",
+            "W30",
+            "WL10",
+            "WK10",
+            "WB10",
+            "WB30"
+          ]
+        },
+        "hashes": {
+          "base_immutable_manifest_sha256": "db30a926795fc7d38e13de7b7f3806fd47ff98ccc81373a52134b5bf98e20303",
+          "base_source_sha256": "feef559a7d661a0cf32a91a9bf378ce45534c3a8391c8b2c25b36f4b3606e066",
+          "frozen_horizons_sha256": "620bff2674572af995474996dd25db14447c37a3a949b161713a480d816e9a2c",
+          "id_redacted_evidence_sha256": {
+            "stage1": "56dc99fc19a28151346680075197a8cd56ff75727497edeba57bbfd4c4cdc6f2",
+            "stage2": "5822aedf862aa38fc2db0d3f339a9b5dbf59376ca7f4fb4c5b020cb6e3ecb1b8"
+          },
+          "materialized_manifest_sha256": {
+            "stage1": "0b30eae5ed1c4ead80369eff6bb9a66a259e4304d62f9b5d8fbdbbe41c9bbd26",
+            "stage2": "2a4c7f67941caa340fb9f3ef9578b6bc64545bc6c733cb766f271e7287d15ff2",
+            "stage3": "d2a70e2d62143efff17d35995d48e28d4aebca4d4f305157e029fcacce8526b8"
+          },
+          "output_manifest_sha256": {
+            "stage0": "0f776739946ac497890c4b77300c61516c61d1df678132bd329f9eb42c6bb207",
+            "stage1": "de43ea5104b82a971f3b503f0a2a587ad518474d9f02e67fa44913d1f485a965",
+            "stage2": "cda8c3b287d5890a13ef7091263fca117c522d2f65c422d6b562b48c198c2435",
+            "stage3_final": "5a94b7b6a5bfa0eaf8af3bfcfce2bf6977d6384ec108f06a325a21c474fb4116"
+          },
+          "phase_tooling_manifest_sha256": {
+            "v1": "1204129282e4cbc6da3247be201d46178e2cca94004d4ca35c72da0648a4c550",
+            "v2": "32fc9acc8188ec15eb01e7599a375108ad8006ae677e382b1778babd84b1cae4"
+          },
+          "prespecification_sha256": "54bb4f678795e0e2e21c7489bffe9fe1edfdcdb32761246f1905ee0d614979ba",
+          "revised_repository_wide_tooling_sha256": {
+            "scripts/slurm/analyze-nextlat-wide-p1-stage.py": "738a544afa60be06896b3467f286b351c9f27047ac9eacec70d707a5a66972e8",
+            "scripts/slurm/analyze-nextlat-wide-p1-stage0.py": "c9c256a3a27b42954b097dbf561bd4caea030c6114f98c3c12bc74f5722d9161",
+            "scripts/slurm/generate-nextlat-wide-p1-e1.py": "884d93a25852fc3fb800440626924172e4b351db7871f27ab0c16a727a26f73a",
+            "scripts/slurm/nextlat-wide-p1-stage.sbatch": "ee447e7fccb54a7c94ba16b00ca4500ab64379251c5213bdbfe62783e6433908",
+            "scripts/slurm/nextlat-wide-p1-stage0.sbatch": "b03e58fba81a87932ec0d1cc5d0c652365498b0896a58f211cb5c05220aa991f",
+            "scripts/slurm/nextlat-wide-p1-telemetry.py": "774454eef7b51e2846c02a07c5638abab9629d994cea026c085bda438c9d81af",
+            "scripts/slurm/run-nextlat-wide-p1-worker.sh": "41f7c3fcce3abefb330c1977dd97bd132c6ccfd64b51e4334d5e21bee2a4c15c",
+            "scripts/slurm/submit-nextlat-wide-p1-stage.sh": "78ee9f6899086040dfc22d6b2e5e47679a5ca81969570cd1b41f8fa6efb99f82",
+            "tests/test_nextlat_wide_p1_tooling.py": "3179c10bcbe85207935d1c8ac67dc642270fddde4e095313e599d51afa19e5c8"
+          },
+          "revised_scratch_reanalysis_sha256": {
+            "frozen_horizons": "620bff2674572af995474996dd25db14447c37a3a949b161713a480d816e9a2c",
+            "stage0_analysis": "a6682537b9b35aaac784872a7a48decbc99701389ee9e093b35bbe78183a71e4",
+            "stage1_id_redacted_evidence": "56dc99fc19a28151346680075197a8cd56ff75727497edeba57bbfd4c4cdc6f2",
+            "stage1_selection": "d073b0649f9fd4ed906ddc5b577dc13fbaaae637f93af3321a477f081c357d4f",
+            "stage2_id_redacted_evidence": "5822aedf862aa38fc2db0d3f339a9b5dbf59376ca7f4fb4c5b020cb6e3ecb1b8",
+            "stage2_selection": "8ad9c822b208eadc6cd3fc0b67d5e48e5709912a1102637629248db67d0888d1",
+            "stage3_selection": "0837778d40c0310737dab1e8e6b6adcdc186c214d290607e37645e9e922aad62"
+          },
+          "selection_sha256": {
+            "stage1": "30e0a0ea9b209b18b38dfb78440660d8f076a967c4b0ccd2bdb55498a60238bf",
+            "stage2": "1c71fd8b825dae31a50a7ef97746ec6d989f70464c088035f3038ca0adf7e96f",
+            "stage3": "92bfaaa1cd49a3088143a9595ecd68cdb2758bee4e5389cb12e9bd4ae5c94e60"
+          },
+          "task_graph_sha256": "c39ce18053bd95109e524f4d606d600783fb2487dbc7a55f7319f737d6c81929",
+          "tasks_sha256": {
+            "stage0": "ed440430b4d40a58850f41248043123c9deaf9c989ff8fb7619ad8b397354b38",
+            "stage1": "dda9014596083ba249616a7fd9800e42d28ae0546782236c0ecccaddd562be54",
+            "stage2": "e2fca71b612c7f76f4cc060783f45cd98bf9952c8bf1e01dc2f605d0e500cfde",
+            "stage3": "ff4d124731b4427565bde66815ba490ff1c4d1ed1ff8c64d8236ffaaae6f5695"
+          }
+        },
+        "hosted_submission_created": false,
+        "lifecycle": {
+          "completed_jobs": {
+            "stage0": 20181,
+            "stage1_retry": 20183,
+            "stage2": 20191,
+            "stage3": 20198
+          },
+          "completed_training_runs": 264,
+          "stage1_initial_launch_job": {
+            "effect": "worker path resolution failed before training; phase aborted fail-closed and produced no run artifacts",
+            "exit_code": "1:0",
+            "job_id": 20182,
+            "state": "FAILED"
+          }
+        },
+        "manifest_verification": {
+          "empty_stage3_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "historical_output_lifecycle_differences": {
+            "stage0": [
+              "logs/batch.log finalized after manifest",
+              "logs/slurm-20181.out finalized after manifest"
+            ],
+            "stage1": [
+              "status/stage2.execution-state.txt changed from not-launched to completed:selected"
+            ],
+            "stage2": [
+              "status/stage3.execution-state.txt changed from not-launched to completed:no-candidate"
+            ]
+          },
+          "known_good_entry_counts": {
+            "base_immutable": 123,
+            "phase_tooling_v1": 7,
+            "phase_tooling_v2": 7,
+            "stage1_materialized": 145,
+            "stage2_materialized": 97,
+            "stage3_final_output": 2209,
+            "stage3_materialized": 9
+          },
+          "missing_historical_paths": 0,
+          "revised_stage0_live_streams_excluded": [
+            "logs/batch.log",
+            "logs/slurm-*.out",
+            "logs/slurm-*.err"
+          ],
+          "revised_stage0_manifest_written_after_complete_lifecycle": true,
+          "stage3_final_batch_stdout_sha256": "3cbc86d6f1821be8e7dcf442021e1d889a1d2952d1617f87fd456407a422cccf",
+          "stage3_live_slurm_streams_excluded": true
+        },
+        "ood_sealing": {
+          "completed_campaign_historical_predecision_loader_checked_ood_support_validity": true,
+          "completed_campaign_historical_raw_telemetry_collected_ood": true,
+          "completed_campaign_historical_strict_literal_ood_sealing": false,
+          "completed_campaign_scientific_effect": "none; the ID-only decisions and no-candidate conclusion reproduce without OOD access",
+          "revised_analyzers_project_and_validate_exactly": [
+            "train",
+            "test"
+          ],
+          "revised_ood_access_eligible_only_after_frozen_promotion": true,
+          "revised_predecision_ood_access": false,
+          "revised_predecision_ood_support_checks": false,
+          "revised_telemetry_loader_opens_exactly": [
+            "train",
+            "test"
+          ],
+          "scratch_reanalysis_ood_accessed": false,
+          "stage3_no_candidate_means_revised_ood_access_remains_forbidden": true
+        },
+        "operational_status": "completed",
+        "revised_tooling_attestation": {
+          "conclusion": "no-candidate",
+          "first_step_unweighted_and_common_draw_pair_contracts": "128/128",
+          "gpu_monitor_csv_records_schema_validated": "264/264",
+          "gpu_monitor_status_records": "scratch overlay generated from immutable historical CSVs; future workers publish gating status atomically",
+          "optimizer_group_contract_exact_all_runs": true,
+          "predecessor_worker_analysis_overall_and_execution_lifecycle_required": true,
+          "scientific_decision_fields_equal_to_historical_outputs": {
+            "stage1": true,
+            "stage2": true,
+            "stage3": true
+          },
+          "scratch_stage_run_counts": {
+            "stage0": 16,
+            "stage1": 144,
+            "stage2": 96,
+            "stage3": 8
+          },
+          "selection_to_materialization_and_immutable_manifest_lineage_required": true,
+          "task_configuration_exact_all_nextlat_runs": true
+        },
+        "root": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-wide-p1-e1-stage0-20260808T063741Z",
+        "run_count": 264,
+        "selected_at_stage2_rejected_at_stage3": {
+          "rejected_full_source_sha256": "884cbf62f3174b82faf5393bfefa006d410db97f7fcf5a8bc98f0bac71bbe59f",
+          "remedy": {
+            "gradient_scale": 1.0,
+            "id": "R2",
+            "schedule": "linear_1_250"
+          },
+          "size": {
+            "d_model": 512,
+            "id": "L",
+            "num_blocks": 4,
+            "num_heads": 8
+          },
+          "system": {
+            "batch_size": 256,
+            "beta2": 0.98,
+            "id": "S9",
+            "learning_rate": 0.0003,
+            "optimizer": "adamw",
+            "schedule": "budget_cosine",
+            "scheduler_horizon": 555
+          },
+          "weight": {
+            "decoder_kl": 0.1,
+            "id": "WK10",
+            "latent": 0.0
+          },
+          "zero_control_source_sha256": "701ff160cbb55b2cab1f12d27894602a1f77a7ab7d86f8c04fb00ca8a5635b40"
+        },
+        "stage0": {
+          "calibration_pair_coverage": "4/4",
+          "frozen_horizons": {
+            "D-b128": 809,
+            "D-b256": 547,
+            "D-b512": 389,
+            "L-b128": 846,
+            "L-b256": 555,
+            "L-b512": 422,
+            "M-b128": 881,
+            "M-b256": 557,
+            "M-b512": 439
+          },
+          "horizon_rule": "canonical zero-control completed steps; no loss or accuracy consulted",
+          "status": "passed",
+          "task_coverage": "16/16"
+        },
+        "stage1": {
+          "advancing_levels": {
+            "D": {
+              "remedy": [
+                "R4",
+                "R5"
+              ],
+              "system": [
+                "S7",
+                "S6"
+              ],
+              "weight": [
+                "WK10",
+                "W10"
+              ]
+            },
+            "L": {
+              "remedy": [
+                "R2",
+                "R3"
+              ],
+              "system": [
+                "S9",
+                "S3"
+              ],
+              "weight": [
+                "WK10",
+                "W10"
+              ]
+            },
+            "M": {
+              "remedy": [
+                "R3",
+                "R1"
+              ],
+              "system": [
+                "S9",
+                "S3"
+              ],
+              "weight": [
+                "WL10",
+                "WB10"
+              ]
+            }
+          },
+          "pair_coverage": "72/72",
+          "status": "selected",
+          "task_coverage": "144/144"
+        },
+        "stage2": {
+          "crossed_cells": 24,
+          "eligible_cells": 7,
+          "selected_cell": {
+            "remedy_id": "R2",
+            "size_id": "L",
+            "system_id": "S9",
+            "weight_id": "WK10"
+          },
+          "selected_id_evidence": {
+            "aggregate_correct_delta_full_minus_zero": 5,
+            "mean_id_loss_delta_full_minus_zero": -0.009854970727478207,
+            "mean_tail_diffusion_delta_full_minus_zero": -0.0007404834032058716,
+            "positive_seeds": 2,
+            "train_correct_full_zero": [
+              51,
+              45
+            ]
+          },
+          "status": "selected",
+          "task_coverage": "96/96"
+        },
+        "stage3": {
+          "exploratory_post_decision_ood_correct_full_zero": [
+            9,
+            10
+          ],
+          "failed_promotion_gates": [
+            "positive_mean_strict_id_accuracy_delta",
+            "positive_strict_id_on_at_least_three_seeds",
+            "more_aggregate_id_correct",
+            "tail_diffusion_nonworse_on_at_least_three_seeds"
+          ],
+          "id_test_correct_aggregate_full_zero": [
+            19,
+            20
+          ],
+          "id_test_correct_by_seed_full_zero": {
+            "541": [
+              2,
+              1
+            ],
+            "547": [
+              8,
+              6
+            ],
+            "557": [
+              7,
+              7
+            ],
+            "563": [
+              2,
+              6
+            ]
+          },
+          "mean_id_loss_delta_full_minus_zero": -0.015128880070332085,
+          "mean_length_match_delta_full_minus_zero": 0.031666666666666676,
+          "mean_syntax_validity_delta_full_minus_zero": 0.01833333333333334,
+          "mean_tail_diffusion_delta_full_minus_zero": -0.0003142841160297394,
+          "positive_id_seeds": 2,
+          "seeds": [
+            541,
+            547,
+            557,
+            563
+          ],
+          "status": "no-candidate",
+          "tail_diffusion_nonworse_seeds": 2,
+          "task_coverage": "8/8",
+          "train_correct_full_zero": [
+            206,
+            219
+          ]
+        },
+        "treatment_attestation": {
+          "common_draw_fingerprint_matches": "128/128",
+          "estimated_clipping_coefficient_range": [
+            0.0547417339233387,
+            1.0
+          ],
+          "first_step_unweighted_component_matches_at_1e-6": "128/128",
+          "gradient_remedy_run_counts": {
+            "R0": 124,
+            "R1": 22,
+            "R2": 30,
+            "R3": 38,
+            "R4": 24,
+            "R5": 24
+          },
+          "maximum_component_sum_error": 2.2199004856560123e-07,
+          "maximum_objective_total_error": 0.0,
+          "maximum_zero_total_error": 0.0,
+          "nextlat_batch_run_counts": {
+            "128": 41,
+            "256": 212,
+            "512": 9
+          },
+          "optimizer_variant_run_counts": {
+            "adamw": 240,
+            "adamw_transition_lr3x": 22
+          },
+          "paired_seed_comparisons": 128,
+          "preclip_global_gradient_norm_range": [
+            0.08976811170578003,
+            18.267597198486328
+          ],
+          "scale_zero_full_runs_have_zero_shared_backbone_auxiliary_gradient": true,
+          "source_pairs_differ_only_in_auxiliary_weights": "128/128",
+          "support_invalid_outputs_all_splits": 0
+        }
+      }
+    }
+  },
+  "caveats": [
+    "NextLat-zero retains the NextLat head and is not plain DLMS.",
+    "p0 and p1 are separate endpoint campaigns, not a paired causal contrast.",
+    "Initial replication and wide stages reuse the same ID test examples; they are fresh-seed replications, not untouched holdouts.",
+    "Development, confirmation, ID, OOD, and repeated-draw evaluation are never pooled.",
+    "Minimal Stage 0 and DLMS Stages 0A/0B are operational/train-only, not efficacy evidence.",
+    "SOAP partial successes are failure/recovery evidence only and are never efficacy-ranked.",
+    "Formulation Stage 2A is fresh-seed development, not confirmation.",
+    "DLMS /4,800 and inference /12,800 reuse physical examples; no independent-binomial interpretation is made.",
+    "Contextual plain/Loopholing controls are unmatched and remain separate.",
+    "No candidate, hosted successor, confirmation successor, or OOD claim was authorized."
+  ],
+  "conclusions": [
+    "Initial p1 screen advantage weakened to +3/600 over four seeds; p0 reversed to -7/600.",
+    "Wide p1 replicated at -1/600 in Stage 3.",
+    "Minimal, wave-2, and batch candidates failed confirmation gates.",
+    "Pure-p1 plain DLMS descriptively exceeded Loopholing 149/4,800 to 97/4,800; no cell advanced.",
+    "Inference midpoint was +2/12,800 with about 1.034x CUDA-p50 speedup; mechanism gate failed.",
+    "No candidate or successor was authorized."
+  ],
+  "contracts": [
+    {
+      "campaign": "initial p1",
+      "denominator": "150; rep 600/400",
+      "pairing": "full vs zero",
+      "partition": "ID 150 + OOD 100",
+      "seeds": "74 / 101,211,307,401",
+      "stage": "screen / replication",
+      "status": "no promotion"
+    },
+    {
+      "campaign": "initial p0",
+      "denominator": "150; rep 600/400",
+      "pairing": "full vs zero",
+      "partition": "ID 150 + OOD 100",
+      "seeds": "74 / 101,211,307,401",
+      "stage": "screen / replication",
+      "status": "no promotion"
+    },
+    {
+      "campaign": "wide p1",
+      "denominator": "150 per run",
+      "pairing": "full vs zero",
+      "partition": "reused ID; OOD context",
+      "seeds": "503;509;521/523;541/547/557/563",
+      "stage": "0\u20133",
+      "status": "no candidate"
+    },
+    {
+      "campaign": "minimal optimizer",
+      "denominator": "200 each variant",
+      "pairing": "full vs zero",
+      "partition": "dev 100 / confirm 50",
+      "seeds": "613/617;619/631/641/643",
+      "stage": "dev / confirm",
+      "status": "failed"
+    },
+    {
+      "campaign": "wave-2 optimizer",
+      "denominator": "200 each variant",
+      "pairing": "full vs zero",
+      "partition": "dev 100 / confirm 50",
+      "seeds": "757/761;769/773/787/797",
+      "stage": "dev / confirm",
+      "status": "none passed"
+    },
+    {
+      "campaign": "routing/formulation/batch",
+      "denominator": "100 or 200 / variant",
+      "pairing": "full vs zero",
+      "partition": "dev 100",
+      "seeds": "branch-specific",
+      "stage": "development branches",
+      "status": "stopped"
+    },
+    {
+      "campaign": "inference reuse",
+      "denominator": "12,800 repeated draws",
+      "pairing": "CRN evaluation",
+      "partition": "dev 100 reused",
+      "seeds": "8 checkpoints \u00d716 draws",
+      "stage": "evaluation only",
+      "status": "no candidate"
+    },
+    {
+      "campaign": "pure p1 / Loopholing",
+      "denominator": "200/cell; 4,800 sum",
+      "pairing": "plain vs Loopholing",
+      "partition": "train-only then dev 100",
+      "seeds": "1009\u20131033 by stage",
+      "stage": "train-only / dev",
+      "status": "no cell advanced"
+    }
+  ],
+  "date": "20260808",
+  "generator": {
+    "normalized_complete_invocation": [
+      ".venv/bin/python",
+      "scripts/analysis/plot-nextlat-pure-p1-conference.py",
+      "--fsx-root",
+      "/fsx/mikolaj/runs/one-layer-deeper",
+      "--repo-root",
+      "/admin/home/mikolaj/src/diff_old/one-layer-deeper",
+      "--output-dir",
+      "<OUTPUT_DIR>",
+      "--force"
+    ],
+    "output_path_policy": "<OUTPUT_DIR> is deliberately normalized so equivalent renders have identical provenance regardless of destination.",
+    "path": "scripts/analysis/plot-nextlat-pure-p1-conference.py",
+    "sha256": "8ab03770f1ddd1ad4ac28ed8d8a9d991f7cbfd494162751714f5a8222d5cef3d"
+  },
+  "inputs": [
+    {
+      "id": "batch_confirmation",
+      "manifest_verified": true,
+      "relative_path": "analysis/batch-optimizer-confirmation.json",
+      "root_id": "batch_confirmation",
+      "sha256": "e9c5bd4ef6b24081fa789ea4843917f1c8d3af38007aabf3f01a017b0705668b"
+    },
+    {
+      "id": "batch_dev",
+      "manifest_verified": true,
+      "relative_path": "analysis/batch-optimizer-selection.json",
+      "root_id": "batch_dev",
+      "sha256": "6fc8054e45c0878bf06f9d293aec8eb0b9ef2b4662952d0289fa275b1c1b19f6"
+    },
+    {
+      "id": "dlms_dev",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage1-development-summary.json",
+      "root_id": "dlms",
+      "sha256": "7ff828da87bd51871c685a7e99ee04ad307b3f2811943ec5ded430b618b0aad0"
+    },
+    {
+      "id": "dlms_stage0a",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage0a-operational-summary.json",
+      "root_id": "dlms",
+      "sha256": "efc8ef954b0562cfbfc82578df4e6c10a4439ddffcc21739118ed20479f8aa54"
+    },
+    {
+      "id": "dlms_train",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage0b-train-only-summary.json",
+      "root_id": "dlms",
+      "sha256": "0ce3ab00e9c1356ea2ef704544181798b9f4c35d0bd1b161f8b3d979f03de3ec"
+    },
+    {
+      "id": "formulation",
+      "manifest_verified": true,
+      "relative_path": "analysis/formulation-stage1-selection.json",
+      "root_id": "formulation",
+      "sha256": "0dd172665ff718a9aca108916ec0bcdcea15b1a09e052871d8cd4935306c8a40"
+    },
+    {
+      "id": "formulation_fresh",
+      "manifest_verified": true,
+      "relative_path": "analysis/formulation-stage2a-selection.json",
+      "root_id": "formulation_fresh",
+      "sha256": "64e7dc2b0d4d2957cd1d8c7c7ad5c9bdb0774ab34177b836e39a24f375ef4821"
+    },
+    {
+      "id": "inference",
+      "manifest_verified": true,
+      "relative_path": "results/development-selection.json",
+      "root_id": "inference",
+      "sha256": "2cc576a42afb1e99ca64292b260f38ae9db3e32ae2faf9a15db2ebd9c4dc4884"
+    },
+    {
+      "id": "minimal_confirmation",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage2-confirmation.json",
+      "root_id": "minimal_confirmation",
+      "sha256": "498da981193c31cf4f93b36bf7bbd1748b984f5314978fb4995d9ef435047940"
+    },
+    {
+      "id": "minimal_dev",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage1-paired-selection.json",
+      "root_id": "minimal_dev",
+      "sha256": "4b6ff027dd587964c580fb111fef3db5c1903bd7ceef4e2f2b777bbc96f663df"
+    },
+    {
+      "id": "p0_campaign_runs",
+      "manifest_verified": true,
+      "relative_path": "results/campaign-runs.tsv",
+      "root_id": "p0",
+      "sha256": "31139d357545d6dcb9af12d8d37e5f23cc418037562564252643ea5961418e3f"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s101_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-full-s101.json",
+      "root_id": "p0",
+      "sha256": "d65c6ed425e13abfefe8767fc9963a54f07b67315e01526ec7876bb4516755ac"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s101_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-full-s101.jsonl",
+      "root_id": "p0",
+      "sha256": "26b7374d0f77081fad3421c322d583173d170604bba6b8865cbaf22a483635e3"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s211_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-full-s211.json",
+      "root_id": "p0",
+      "sha256": "2e4f3d02261193e69a13e991e326fae3b81f1c69fd880aff848cdc0b809ed568"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s211_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-full-s211.jsonl",
+      "root_id": "p0",
+      "sha256": "444bf91c9e14ab4874a3344e6709c19e34b2277bbd2dd62b91c912550f333dcf"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s307_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-full-s307.json",
+      "root_id": "p0",
+      "sha256": "46fb3c375bcc5024dec9bce622c65c98cdb24fb5af2333e4788c60c2a6865de2"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s307_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-full-s307.jsonl",
+      "root_id": "p0",
+      "sha256": "040fa0b1bc710c2fc28523da873c89426d330e635f8780da25eaac4595ea2e98"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s401_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-full-s401.json",
+      "root_id": "p0",
+      "sha256": "982143c129bce12770126212cf76672388ff7dceb82427998a12aed4dbe6eebc"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-full-s401_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-full-s401.jsonl",
+      "root_id": "p0",
+      "sha256": "778bb4c72dc1ca62ec158e18f3d52b92aa3c9ec6f27b2deb723015ab6a92f4e7"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s101_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-zero-s101.json",
+      "root_id": "p0",
+      "sha256": "58fe661cca7d55df78e6f1cad596d9e281a40c0b8c8bff623e77401ec115fc60"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s101_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-zero-s101.jsonl",
+      "root_id": "p0",
+      "sha256": "e949b00af690ee47160d1c3b916dc56adbd1c8af0a30284abc8f52858da97d4e"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s211_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-zero-s211.json",
+      "root_id": "p0",
+      "sha256": "40fbff1e02a05f1b73407fe1b9e657e190969ffc76d67e7cdb05e1941c5d6eb3"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s211_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-zero-s211.jsonl",
+      "root_id": "p0",
+      "sha256": "e2a10e564bf1f137129820390b91391e36ef6293f03e670de68abcace9c12f4a"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s307_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-zero-s307.json",
+      "root_id": "p0",
+      "sha256": "e81681d47709a1ecf98e85fb8c4843220ad7d5458630ea994a1e3519245cf067"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s307_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-zero-s307.jsonl",
+      "root_id": "p0",
+      "sha256": "f5cf74885e28bcc110396fa20f850dae22852130d2b6ff68e3ee56d5389ab42f"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s401_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b2d128h4-lr1em3-nextlat-zero-s401.json",
+      "root_id": "p0",
+      "sha256": "7c4990e58436d87a380b6502966cb8931da5c168cc00264b4b329f5c46c0d564"
+    },
+    {
+      "id": "p0_rep-b2d128h4-lr1em3-nextlat-zero-s401_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b2d128h4-lr1em3-nextlat-zero-s401.jsonl",
+      "root_id": "p0",
+      "sha256": "dee842c95fba7c9c062a61d0f1b0485f23858b1ddd33a9cdfcdff188f6aa9a31"
+    },
+    {
+      "id": "p0_summary",
+      "manifest_verified": true,
+      "relative_path": "results/campaign-summary.json",
+      "root_id": "p0",
+      "sha256": "835707c11b50e4b5b0caa124891f3842bf01e0c4a5b494a5e57484d3ce8ec01c"
+    },
+    {
+      "id": "p1_campaign_runs",
+      "manifest_verified": true,
+      "relative_path": "results/campaign-runs.tsv",
+      "root_id": "p1",
+      "sha256": "9af496f8f2e278332b22e63cee813151567deb29ab72c377f0d50516d4e48ec2"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s101_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-full-s101.json",
+      "root_id": "p1",
+      "sha256": "c74897e5c7c5762ec43f002fd68a2bc19b493e3c573185a0bb7cadee2cbbb756"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s101_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-full-s101.jsonl",
+      "root_id": "p1",
+      "sha256": "8aa0d954897f57bd85f835bc70de19bc51b9b415b6e617cdb2d66d7aa0fd1b8c"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s211_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-full-s211.json",
+      "root_id": "p1",
+      "sha256": "0d04f91c66d7659068efd8cd6a7509e01dada02f2846e4bd98252ce3f6e64fc7"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s211_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-full-s211.jsonl",
+      "root_id": "p1",
+      "sha256": "0ad43613836ba64e6c0ca02d6ca70282cf1c4c846cafa8169fed9c313d8b64b2"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s307_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-full-s307.json",
+      "root_id": "p1",
+      "sha256": "b2164c6c1cab08135e41c38bcad24d510884cba5fa4f77a1a3798ee645fc3122"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s307_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-full-s307.jsonl",
+      "root_id": "p1",
+      "sha256": "9d1dbbdba51dca571af64d3fcf5eabd0a9997d5b7b19381b640cb8fe35dc3edb"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s401_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-full-s401.json",
+      "root_id": "p1",
+      "sha256": "168929bbc6b3d4b243c1070f0a669d7ad49402244016708c25a01dd88db706fa"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-full-s401_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-full-s401.jsonl",
+      "root_id": "p1",
+      "sha256": "cbeab92d67fa10232959fa9e881b7af547873fd3fd1bfe40298b024e24b84c1f"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s101_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-zero-s101.json",
+      "root_id": "p1",
+      "sha256": "4c7fcbf8f5e8174ddf59cb7dbbde84ed08b17ff607eead9bf2aa9ba5026fd88f"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s101_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-zero-s101.jsonl",
+      "root_id": "p1",
+      "sha256": "3c88b9783167e40f29c5a79777e18391a2b4d97a8bbe2dadc51824cd2d6fac3c"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s211_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-zero-s211.json",
+      "root_id": "p1",
+      "sha256": "c03954b97680ceb811f8e236b925e5b6d0386d6dbe3b74d4fe54ce52f7c72294"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s211_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-zero-s211.jsonl",
+      "root_id": "p1",
+      "sha256": "0584df3fabc1b520d2771a8f288a46fd12cf78363f0d151868a33561dc795369"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s307_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-zero-s307.json",
+      "root_id": "p1",
+      "sha256": "f459c585fd23d8e1be2e2f12cc5e99f5a8fd6986930f92f4c3a8fbe54e191d70"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s307_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-zero-s307.jsonl",
+      "root_id": "p1",
+      "sha256": "e21fb588a5b46111bcdd9a9d455be3d0eaba2e1306500fa0e2bb1a535617b09b"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s401_telemetry",
+      "manifest_verified": true,
+      "relative_path": "telemetry/runs/rep-b4d512h8-lr3em4-nextlat-zero-s401.json",
+      "root_id": "p1",
+      "sha256": "45d0d9c173d6db8d76401c76c130c69062abf39050c9df79551687db4869ac75"
+    },
+    {
+      "id": "p1_rep-b4d512h8-lr3em4-nextlat-zero-s401_trace",
+      "manifest_verified": true,
+      "relative_path": "telemetry/components/rep-b4d512h8-lr3em4-nextlat-zero-s401.jsonl",
+      "root_id": "p1",
+      "sha256": "5f77cd36b1e025b238f9e04c3813ef08a5908e44a0f559cd2b383d0e28897d10"
+    },
+    {
+      "id": "p1_summary",
+      "manifest_verified": true,
+      "relative_path": "results/campaign-summary.json",
+      "root_id": "p1",
+      "sha256": "8f4910ee6e2bb7a0f154810393e8d2f67266e76f04bee44b70fb421b8486f20b"
+    },
+    {
+      "id": "repo_dlms",
+      "manifest_verified": true,
+      "relative_path": "docs/experiments/dlms-p1-campaign-repository-validation-2026-08-08.json",
+      "root_id": "repo",
+      "sha256": "985b7ff2fed43921fc3193774ca83fce5a6cb0ab580b6fad95c902f4befdc45e"
+    },
+    {
+      "id": "repo_nextlat",
+      "manifest_verified": true,
+      "relative_path": "docs/experiments/nextlat-repository-validation-2026-08-08.json",
+      "root_id": "repo",
+      "sha256": "0090484ac9435135b159e8984d84657978d2d67a2b0cc11a87774e2a3b1ec1c9"
+    },
+    {
+      "id": "routing",
+      "manifest_verified": true,
+      "relative_path": "analysis/objective-routing-stage1-selection.json",
+      "root_id": "routing",
+      "sha256": "f9fcabde357e09eebe3a75f0c35a105f3783302fdf619d77090b3d5979f732f1"
+    },
+    {
+      "id": "wave_confirmation",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage2-wave2-confirmation.json",
+      "root_id": "wave_confirmation",
+      "sha256": "c8767eaadb2ffdb97d664c30c417e4f22452992106389db25f5e2f7ea7f1241b"
+    },
+    {
+      "id": "wave_dev",
+      "manifest_verified": true,
+      "relative_path": "analysis/stage1-wave2-paired-selection.json",
+      "root_id": "wave_dev",
+      "sha256": "2f04759ae25f0cea49cea4792f1386a55f3554095088c6ef622e0cc8b53b9b06"
+    },
+    {
+      "id": "wide_s1",
+      "manifest_verified": true,
+      "relative_path": "results/stage1-selection.json",
+      "root_id": "wide",
+      "sha256": "30e0a0ea9b209b18b38dfb78440660d8f076a967c4b0ccd2bdb55498a60238bf"
+    },
+    {
+      "id": "wide_s1_evidence",
+      "manifest_verified": true,
+      "relative_path": "results/stage1-id-redacted-evidence.json",
+      "root_id": "wide",
+      "sha256": "56dc99fc19a28151346680075197a8cd56ff75727497edeba57bbfd4c4cdc6f2"
+    },
+    {
+      "id": "wide_s2",
+      "manifest_verified": true,
+      "relative_path": "results/stage2-selection.json",
+      "root_id": "wide",
+      "sha256": "1c71fd8b825dae31a50a7ef97746ec6d989f70464c088035f3038ca0adf7e96f"
+    },
+    {
+      "id": "wide_s2_evidence",
+      "manifest_verified": true,
+      "relative_path": "results/stage2-id-redacted-evidence.json",
+      "root_id": "wide",
+      "sha256": "5822aedf862aa38fc2db0d3f339a9b5dbf59376ca7f4fb4c5b020cb6e3ecb1b8"
+    },
+    {
+      "id": "wide_s3",
+      "manifest_verified": true,
+      "relative_path": "results/stage3-selection.json",
+      "root_id": "wide",
+      "sha256": "92bfaaa1cd49a3088143a9595ecd68cdb2758bee4e5389cb12e9bd4ae5c94e60"
+    }
+  ],
+  "omissions": [
+    "No total/objective-loss full-vs-zero comparison.",
+    "No p0-vs-p1 paired contrast.",
+    "No grand effect across adaptive stages/campaigns.",
+    "No efficacy ranking of operational Stage 0 or partial SOAP successes.",
+    "No independent-binomial interval for reused development examples or inference draws.",
+    "No authorized OOD or hosted claim."
+  ],
+  "output_install": {
+    "force_required_for_nonempty_destination": true,
+    "fresh_install_atomic_rename": true,
+    "rollback_whole_directory_fallback_on_unsupported_filesystems": true,
+    "single_syscall_atomic_exchange_when_supported": true,
+    "symlinks_and_foreign_directories_refused": true,
+    "transactional_staging": true
+  },
+  "record_type": "nextlat_pure_p1_wide_sweep_figure_provenance",
+  "render": {
+    "deterministic_metadata": true,
+    "font": "DejaVu Sans",
+    "formats": [
+      "PDF vector",
+      "SVG vector",
+      "PNG 400 dpi"
+    ],
+    "minimum_font_points": 6.0,
+    "palette": "Okabe-Ito, pale derivatives, and neutral ink",
+    "regression_checks": [
+      "rendered text canvas boundaries",
+      "rendered PNG boundary ink",
+      "substantial text-text overlap",
+      "minimum artist and serialized SVG font size",
+      "format dimensions",
+      "one-page PDFs"
+    ],
+    "width_inches": 7.2
+  },
+  "schema_version": 2,
+  "source_roots": {
+    "batch_confirmation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-batch-optimizer-confirmation-20260808T-final",
+    "batch_dev": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-batch-optimizer-interaction-dryrun-20260808T-final",
+    "dlms": "/fsx/mikolaj/runs/one-layer-deeper/dlms-p1-loopholing-p1-stage0a-20260808T200055Z",
+    "formulation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-formulation-p1-stage1-20260808T170000Z",
+    "formulation_fresh": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-formulation-p1-stage2a-20260808T190000Z",
+    "fsx": "/fsx/mikolaj/runs/one-layer-deeper",
+    "inference": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-inference-use-development-attempt3-20260808T161500Z",
+    "minimal_confirmation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage2-confirmation-20260808T114958Z",
+    "minimal_dev": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-minimal-optimizer-p1-e1-stage1-20260808T113220Z",
+    "p0": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-p0-size-lr-e1-20260808T050645Z",
+    "p1": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-size-lr-e1-20260808T043048Z",
+    "repo": "/admin/home/mikolaj/src/diff_old/one-layer-deeper",
+    "routing": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-a1-objective-routing-p1-stage1-20260808T150000Z",
+    "soap_failed": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-20260808T140500Z",
+    "wave_confirmation": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage2-confirmation-20260808T133704Z",
+    "wave_dev": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-optimizer-p1-wave2-stage1-soap-excluded-20260808T131000Z",
+    "wide": "/fsx/mikolaj/runs/one-layer-deeper/nextlat-wide-p1-e1-stage0-20260808T063741Z"
+  }
+}

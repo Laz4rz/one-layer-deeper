@@ -1,0 +1,12 @@
+lane	stage	cells	seeds_per_cell	pairs	partition
+initial p1	screen	12	1	12	reused ID test
+initial p1	replication	1	4	4	same ID test
+initial p0	screen	12	1	12	reused ID test
+initial p0	replication	1	4	4	same ID test
+wide p1	calibration	4	1	4	operational + ID
+wide p1	stage 1	72	1	72	reused ID test
+wide p1	stage 2	24	2	48	reused ID test
+wide p1	stage 3	1	4	4	reused ID test
+pure/Loopholing	calibration	4	2	8	train-only
+pure/Loopholing	system screen	24	2	48	train-only
+pure/Loopholing	development	24	2	48	development

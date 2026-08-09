@@ -1,0 +1,39 @@
+candidate	stage	evidence_class	partition	seed	correct_delta	denominator	delta_pp	loss_delta	authorized	notes
+wide L/WK10/S9/R2	stage 2	reused-test replication	ID test	521	2	150	1.3333333333333333	0.009254512644170543	false	
+wide L/WK10/S9/R2	stage 2	reused-test replication	ID test	523	3	150	2.0	-0.028964454099126957	false	
+wide L/WK10/S9/R2	stage 3	reused-test replication	ID test	541	1	150	0.6666666666666666	-0.02334891530938288	false	
+wide L/WK10/S9/R2	stage 3	reused-test replication	ID test	547	2	150	1.3333333333333333	-0.003786919420199819	false	
+wide L/WK10/S9/R2	stage 3	reused-test replication	ID test	557	0	150	0.0	-0.007481296758104605	false	
+wide L/WK10/S9/R2	stage 3	reused-test replication	ID test	563	-4	150	-2.6666666666666665	-0.025898388793641036	false	
+minimal Lion L1	development	development	development	613	-1	100	-1.0	-0.07256458210495254	false	
+minimal Lion L1	development	development	development	617	2	100	2.0	0.009363944575471628	false	
+minimal Lion L1	confirmation	confirmation	confirmation	619	0	50	0.0	-0.003812902113971006	false	
+minimal Lion L1	confirmation	confirmation	confirmation	631	0	50	0.0	0.012308906106387685	false	
+minimal Lion L1	confirmation	confirmation	confirmation	641	-1	50	-2.0	-0.0462415358599495	false	
+minimal Lion L1	confirmation	confirmation	confirmation	643	0	50	0.0	0.03605674294864425	false	
+wave-2 N1-k010	development	development	development	757	4	100	4.0	-0.0706082326061317	false	
+wave-2 N1-k010	development	development	development	761	-2	100	-2.0	-0.005590359669811029	false	
+wave-2 N1-k010	confirmation	confirmation	confirmation	769	0	50	0.0	-0.013289956485524002	false	
+wave-2 N1-k010	confirmation	confirmation	confirmation	773	0	50	0.0	0.029411764705882693	false	
+wave-2 N1-k010	confirmation	confirmation	confirmation	787	1	50	2.0	-0.0462415358599495	false	
+wave-2 N1-k010	confirmation	confirmation	confirmation	797	0	50	0.0	-0.0028320761287914387	false	
+wave-2 U1-k010	development	development	development	757	3	100	3.0	0.0012299159787731995	false	
+wave-2 U1-k010	development	development	development	761	3	100	3.0	-0.04651316516804238	false	
+wave-2 U1-k010	confirmation	confirmation	confirmation	769	1	50	2.0	-0.006644978242762001	false	
+wave-2 U1-k010	confirmation	confirmation	confirmation	773	-1	50	-2.0	-0.05882352941176494	false	
+wave-2 U1-k010	confirmation	confirmation	confirmation	787	1	50	2.0	0.04057760799632337	false	
+wave-2 U1-k010	confirmation	confirmation	confirmation	797	0	50	0.0	0.03676470588235281	false	
+batch Muon U-b128-lr06	development	development	development	881	1	100	1.0	-0.026918576798349303	false	
+batch Muon U-b128-lr06	development	development	development	883	1	100	1.0	0.009727391656839668	false	
+batch Muon U-b128-lr06	confirmation	confirmation	confirmation	887	-2	50	-4.0	-0.004521089441635873	false	
+batch Muon U-b128-lr06	confirmation	confirmation	confirmation	907	0	50	0.0	0.03605674294864469	false	
+batch Muon U-b128-lr06	confirmation	confirmation	confirmation	911	0	50	0.0	0.010184792911304807	false	
+batch Muon U-b128-lr06	confirmation	confirmation	confirmation	919	-2	50	-4.0	0.010892755845013813	false	
+formulation F11	fresh development	fresh-seed development	same development	827	1	100	1.0	-0.019091105910967077	false	fit failed both; length failed seed 827
+formulation F11	fresh development	fresh-seed development	same development	829	2	100	2.0	0.010090838738207708	false	fit failed both; length failed seed 827
+routing M1	development	development	development	809	-2	100	-2.0	0.021188181751179425	false	
+routing M1	development	development	development	811	1	100	1.0	0.013277564858490187	false	
+routing M6	development	development	development	809	0	100	0.0	-0.020098301149764186	false	corrected fit ratio 0.744465
+routing M6	development	development	development	811	-1	100	-1.0	0.02582869619693362	false	corrected fit ratio 0.744465
+routing M3 [control]	development	development	development	809	-1	100	-1.0	0.01886792452830166	false	ineligible head-only control
+routing M3 [control]	development	development	development	811	3	100	3.0	0.0035501732016509635	false	ineligible head-only control

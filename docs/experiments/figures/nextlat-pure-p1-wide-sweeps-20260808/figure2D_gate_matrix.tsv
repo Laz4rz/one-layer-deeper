@@ -1,0 +1,10 @@
+candidate	exact_improvement	positive_seed_gate	loss_gate	fit_gate	auxiliary_gate	throughput_gate	health_gate	authorized
+wide L/WK10/S9/R2	false	false	true	true	true	true	true	false
+Lion L1	false	false	true	true	true	true	true	false
+N1-k010	true	false	true	true	true	true	true	false
+U1-k010	true	false	false	true	true	true	true	false
+U-b128-lr06	false	false	false	false	true	true	true	false
+formulation F11	true	true	true	false	true	true	false	false
+routing M1	false	true	false	false	false	true	true	false
+routing M6	false	false	false	true	true	true	true	false
+routing M3 [control]	true	true	false	false	false	true	true	false

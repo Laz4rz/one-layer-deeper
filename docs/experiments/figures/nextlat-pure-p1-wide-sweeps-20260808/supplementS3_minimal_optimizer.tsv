@@ -1,0 +1,9 @@
+cell_id	seed	correct_delta	aggregate_delta	eligible	family
+A1	613	0	3	false	fused_adamw
+A1	617	3	3	false	fused_adamw
+M1	613	1	-2	false	muon
+M1	617	-3	-2	false	muon
+L1	613	-1	1	true	lion
+L1	617	2	1	true	lion
+R0	613	-3	-5	false	radam
+R0	617	-2	-5	false	radam

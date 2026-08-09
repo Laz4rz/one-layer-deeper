@@ -1,0 +1,15 @@
+method_id	method_slug	seed	correct_delta	denominator	loss_delta	promotion_eligible	eligible	fit_ratio_note
+M0	baseline	809	-2	100	-0.03591907429245289	true	false	
+M0	baseline	811	-4	100	-0.024821731279481174	true	false	
+M1	shared-scale-01	809	-2	100	0.021188181751179425	true	false	
+M1	shared-scale-01	811	1	100	0.013277564858490187	true	false	
+M2	target-detach	809	-2	100	0.028735351562499734	true	false	
+M2	target-detach	811	-2	100	0.07583514519457513	true	false	
+M3	head-only	809	-1	100	0.01886792452830166	false	false	
+M3	head-only	811	3	100	0.0035501732016509635	false	false	
+M4	priority-pcgrad	809	-2	100	-0.004863465507075393	true	false	
+M4	priority-pcgrad	811	-2	100	0.03795903043926874	true	false	
+M5	clipped-ratio	809	-2	100	0.02482173127948073	true	false	
+M5	clipped-ratio	811	-3	100	0.03091534308667443	true	false	
+M6	learned-uncertainty	809	0	100	-0.020098301149764186	true	false	0.744465 corrected
+M6	learned-uncertainty	811	-1	100	0.02582869619693362	true	false	0.744465 corrected
